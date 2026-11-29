@@ -190,6 +190,59 @@ export async function imageFileToDataUrl(file: File, maxSize = 512, maxChars = 2
   }
 }
 
+/**
+ * A photo (event page background) as a JPEG data URL: at most `maxSize` px on
+ * the long side, quality and then size lowered until it fits `maxChars`.
+ */
+export async function photoFileToDataUrl(file: File, maxSize = 1600, maxChars = 390_000): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await loadImage(url);
+    const iw = img.width || maxSize;
+    const ih = img.height || maxSize;
+    for (let size = maxSize; size >= 640; size = Math.round(size * 0.8)) {
+      const scale = Math.min(1, size / Math.max(iw, ih));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(iw * scale));
+      canvas.height = Math.max(1, Math.round(ih * scale));
+      const ctx = canvas.getContext("2d");
+      if (!ctx) break;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      for (const quality of [0.82, 0.72, 0.62]) {
+        const data = canvas.toDataURL("image/jpeg", quality);
+        if (data.startsWith("data:image/jpeg") && data.length <= maxChars) return data;
+      }
+    }
+    throw new Error("Görsel çok büyük.");
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/** An icon: centre-cropped to a square of `size` px (transparency kept). */
+export async function iconFileToDataUrl(file: File, size = 320, maxChars = 150_000): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await loadImage(url);
+    const iw = img.width || size;
+    const ih = img.height || size;
+    const side = Math.min(iw, ih);
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    canvas.getContext("2d")?.drawImage(img, (iw - side) / 2, (ih - side) / 2, side, side, 0, 0, size, size);
+    for (const [type, quality] of [["image/png", undefined], ["image/webp", 0.9], ["image/jpeg", 0.85], ["image/jpeg", 0.7]] as const) {
+      const data = canvas.toDataURL(type, quality);
+      if (data.startsWith(`data:${type}`) && data.length <= maxChars) return data;
+    }
+    throw new Error("Görsel çok büyük.");
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 /** A neutral placeholder "photo" for frame previews. */
 export function samplePhoto(width = 1200, height = 900): HTMLCanvasElement {
   const canvas = document.createElement("canvas");

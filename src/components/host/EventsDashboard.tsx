@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 
 import { DriveConnectionCard } from "@/components/host/DriveConnectionCard";
 import { PresetIcon } from "@/components/event/PresetIcon";
+import { EMPTY_APPEARANCE, EventAppearancePicker } from "@/components/host/EventAppearancePicker";
 import { EventTypePicker, ThemeSwatches } from "@/components/host/EventPresetPickers";
 import { ChallengesEditor, ScheduleEditor } from "@/components/host/EventExtrasEditors";
 import { ToggleRow } from "@/components/ui/ToggleRow";
@@ -15,6 +16,7 @@ import { trackEvent } from "@/lib/client/analytics";
 import { apiFetch, errorMessage } from "@/lib/client/api";
 import { newExtraId, type Challenge, type ScheduleItem } from "@/lib/event-extras";
 import { EVENT_PRESETS, presetFor, type EventType, type ThemeId } from "@/lib/event-presets";
+import type { AppearanceInput } from "@/lib/branding";
 import type { Plan } from "@/lib/plans";
 import { ProBadge, ProLock } from "@/components/host/ProGate";
 import type { DriveConnectionStatusDto, HostEventDto, HostEventListItem } from "@/types/domain";
@@ -39,6 +41,7 @@ export function EventsDashboard() {
   // Step 1: the event type. Its preset fills in theme, modules and starter challenges.
   const [eventType, setEventType] = useState<EventType | null>(null);
   const [themeId, setThemeId] = useState<ThemeId>("minimal");
+  const [appearance, setAppearance] = useState<AppearanceInput>(EMPTY_APPEARANCE);
   const [modules, setModules] = useState({ schedule: false, challenges: false, guestbook: true });
   const preset = presetFor(eventType);
 
@@ -55,7 +58,7 @@ export function EventsDashboard() {
   };
   const [coHosts, setCoHosts] = useState<string[]>([]);
   const [coHostDraft, setCoHostDraft] = useState("");
-  const [created, setCreated] = useState<{ id: string; notAdded: string[] } | null>(null);
+  const [created, setCreated] = useState<{ id: string; notAdded: string[]; appearanceFailed: boolean } | null>(null);
 
   const addCoHostDraft = () => {
     const value = coHostDraft.trim().toLocaleLowerCase("tr-TR").slice(0, 64);
@@ -125,9 +128,19 @@ export function EventsDashboard() {
       });
       trackEvent("event_created", { drive: res.event.driveAccount });
       const notAdded = res.coHostsNotAdded ?? [];
-      if (notAdded.length > 0) {
+      // Background and icon are uploaded right after the event exists. If that
+      // fails the event is still there; the host can add them in Settings.
+      let appearanceFailed = false;
+      if (appearance.cover || appearance.icon) {
+        try {
+          await apiFetch(`/api/host/events/${res.event.id}/appearance`, { method: "PUT", json: appearance });
+        } catch {
+          appearanceFailed = true;
+        }
+      }
+      if (notAdded.length > 0 || appearanceFailed) {
         // Let the host read which co-hosts could not be added before moving on.
-        setCreated({ id: res.event.id, notAdded });
+        setCreated({ id: res.event.id, notAdded, appearanceFailed });
         setCreating(false);
         return;
       }
@@ -274,6 +287,16 @@ export function EventsDashboard() {
                 <p className={`mb-2 ${ui.label}`}>{t("Misafir sayfası teması")}</p>
                 <ThemeSwatches value={themeId} onChange={setThemeId} />
               </div>
+              <div className="rounded-xl border border-stone-200 p-3">
+                <p className={`mb-3 ${ui.label}`}>{t("Arka plan ve ikon (isteğe bağlı)")}</p>
+                <EventAppearancePicker
+                  value={appearance}
+                  onChange={setAppearance}
+                  onError={setFormError}
+                  name={form.coupleNames || form.title}
+                  eventType={eventType}
+                />
+              </div>
               <div className="rounded-xl border border-stone-200 px-3 py-1">
                 <ToggleRow
                   checked={modules.schedule}
@@ -354,10 +377,13 @@ export function EventsDashboard() {
               {formError && <p role="alert" className="rounded-xl bg-rose-50 px-3 py-2 text-xs text-rose-700">{formError}</p>}
               {created && (
                 <div role="status" className="space-y-2 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900">
-                  <p>
-                    {t("Etkinlik oluşturuldu, ancak şu kullanıcı adları ortak yönetici olarak eklenemedi:")} <strong>{created.notAdded.join(", ")}</strong>.{" "}
-                    {t("Hesap açtıktan sonra Ayarlar’dan ekleyebilirsiniz.")}
-                  </p>
+                  {created.notAdded.length > 0 && (
+                    <p>
+                      {t("Etkinlik oluşturuldu, ancak şu kullanıcı adları ortak yönetici olarak eklenemedi:")} <strong>{created.notAdded.join(", ")}</strong>.{" "}
+                      {t("Hesap açtıktan sonra Ayarlar’dan ekleyebilirsiniz.")}
+                    </p>
+                  )}
+                  {created.appearanceFailed && <p>{t("Etkinlik oluşturuldu, ancak arka plan ve ikon kaydedilemedi. Ayarlar’dan yeniden ekleyebilirsiniz.")}</p>}
                   <button type="button" onClick={() => router.push(`/dashboard/${created.id}`)} className="rounded-full bg-stone-900 px-3 py-1.5 text-white">
                     {t("Etkinliğe git")}
                   </button>

@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { CoHostsCard } from "@/components/host/CoHostsCard";
 import { BrandKitCard } from "@/components/host/BrandKitCard";
+import { AppearanceCard } from "@/components/host/EventAppearancePicker";
 import { ProLock } from "@/components/host/ProGate";
 import { EventTypePicker, ThemeSwatches } from "@/components/host/EventPresetPickers";
 import { ShareFrameEditor } from "@/components/host/ShareFrameEditor";
@@ -284,6 +285,7 @@ export function SettingsTab({
           {saving && <Loader2 className="h-4 w-4 animate-spin" />} {t("Kaydet")}
         </button>
         {/* Only the brand changes here, so unsaved edits in the form above are kept. */}
+        <AppearanceCard event={event} onSaved={(saved) => onSaved({ ...event, brand: saved.brand })} onMessage={onMessage} />
         <BrandKitCard event={event} onSaved={(saved) => onSaved({ ...event, brand: saved.brand })} onMessage={onMessage} />
         {event.role === "owner" && <CoHostsCard eventId={event.id} onMessage={onMessage} />}
         </fieldset>
