@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 
 import { handleRouteError, jsonError, jsonOk, parseJsonBody } from "@/lib/api/http";
-import { brandingMetaFrom, brandingSchema, readBranding, type BrandingInput } from "@/lib/branding";
+import { APPEARANCE_ASSETS, brandingMetaFrom, brandingSchema, readBranding, type BrandingInput } from "@/lib/branding";
 import { toHostEventDto } from "@/lib/events";
 import { requireEventAccess } from "@/lib/host-auth";
 import { planForUser, proRequired } from "@/lib/host-plan";
@@ -65,13 +65,14 @@ export async function PUT(request: NextRequest, context: Ctx) {
       const { error: upsertError } = await db.from("event_brand_assets").upsert(rows, { onConflict: "event_id,asset" });
       if (upsertError) throw new Error(upsertError.message);
     }
-    const keep = rows.map((row) => row.asset);
+    // The event page look (cover, icon) is saved separately and kept here.
+    const keep = [...rows.map((row) => row.asset), ...APPEARANCE_ASSETS];
     let cleanup = db.from("event_brand_assets").delete().eq("event_id", owned.event.id);
-    if (keep.length > 0) cleanup = cleanup.not("asset", "in", `(${keep.join(",")})`);
+    cleanup = cleanup.not("asset", "in", `(${keep.join(",")})`);
     const { error: deleteError } = await cleanup;
     if (deleteError) throw new Error(deleteError.message);
 
-    const branding = brandingMetaFrom(input, (previous?.version ?? 0) + 1);
+    const branding = brandingMetaFrom(input, (previous?.version ?? 0) + 1, previous);
     const { data, error } = await db.from("events").update({ branding }).eq("id", owned.event.id).select("*").single();
     if (error) throw new Error(error.message);
     return jsonOk<{ event: HostEventDto }>({ event: toHostEventDto(data as EventRow, owned.role, plan) });

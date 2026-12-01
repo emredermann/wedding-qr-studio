@@ -1,7 +1,16 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { brandFor, brandingMetaFrom, brandingSchema, decodeDataUrl, readBranding, readShareFrame } from "../src/lib/branding.ts";
+import {
+  appearanceSchema,
+  brandFor,
+  brandingMetaFrom,
+  brandingMetaWithAppearance,
+  brandingSchema,
+  decodeDataUrl,
+  readBranding,
+  readShareFrame,
+} from "../src/lib/branding.ts";
 import { buildLeaderboard } from "../src/lib/leaderboard.ts";
 import { hasFeature, planFromMetadata } from "../src/lib/plans.ts";
 import { buildReport, type ReportMediaRow } from "../src/lib/report.ts";
@@ -62,6 +71,38 @@ describe("brand kit", () => {
     assert.equal(brandingSchema.safeParse({ ...input, logo: "data:text/html;base64,PGI+" }).success, false);
     assert.equal(decodeDataUrl(PNG)?.mime, "image/png");
     assert.equal(decodeDataUrl("nope"), null);
+  });
+});
+
+describe("event background and icon", () => {
+  it("adds cover and icon URLs without touching the brand kit, and keeps them when the kit is saved", () => {
+    const kit = brandingMetaFrom(brandingSchema.parse({ logo: PNG, sponsors: [], sponsorsLabel: null, showOnLiveWall: false }), 2);
+    const withLook = brandingMetaWithAppearance(kit, { cover: PNG, icon: null });
+    assert.equal(withLook.version, 3);
+    assert.equal(withLook.hasLogo, true);
+    assert.equal(withLook.showOnLiveWall, false);
+    assert.deepEqual(readBranding(withLook), withLook);
+    const brand = brandFor("demo", withLook);
+    assert.equal(brand?.coverUrl, "/api/events/demo/brand?a=cover&v=3");
+    assert.equal(brand?.iconUrl, null);
+
+    const kitAgain = brandingMetaFrom(brandingSchema.parse({ logo: null, sponsors: [], sponsorsLabel: null, showOnLiveWall: true }), 4, withLook);
+    assert.equal(kitAgain.hasCover, true);
+    assert.equal(brandFor("demo", kitAgain)?.coverUrl, "/api/events/demo/brand?a=cover&v=4");
+  });
+
+  it("works without a brand kit, and older metadata has no cover or icon", () => {
+    const only = brandingMetaWithAppearance(null, { cover: null, icon: PNG });
+    assert.equal(brandFor("demo", only)?.iconUrl, "/api/events/demo/brand?a=icon&v=1");
+    assert.equal(brandFor("demo", brandingMetaWithAppearance(only, { cover: null, icon: null })), null);
+    const old = readBranding({ hasLogo: true, sponsors: [], sponsorsLabel: null, showOnLiveWall: true, version: 1 });
+    assert.equal(brandFor("demo", old)?.coverUrl, null);
+  });
+
+  it("only accepts images, and sponsors cannot take the reserved ids", () => {
+    assert.equal(appearanceSchema.safeParse({ cover: "data:text/html;base64,PGI+", icon: null }).success, false);
+    assert.equal(appearanceSchema.safeParse({ cover: PNG, icon: "data:image/png;base64," + "A".repeat(160_000) }).success, false);
+    assert.equal(brandingSchema.safeParse({ logo: null, sponsors: [{ id: "cover", name: "X", logo: PNG }], sponsorsLabel: null, showOnLiveWall: true }).success, false);
   });
 });
 

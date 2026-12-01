@@ -1372,4 +1372,23 @@ export const EN = {
   "Bilgilerimin, talebime dönüş yapılması amacıyla KVKK kapsamında işleneceği konusunda bilgilendirildim.": "I have been informed that my details will be processed under KVKK to reply to my request.",
   "Devam etmek için bilgilendirme kutusunu işaretleyin.": "Tick the notice box to continue.",
   "Kapalıysa misafirler yalnızca kendi yüklediklerini görür.": "When off, guests only see their own uploads.",
+  // ── event background and icon
+  "Görsel okunamadı. JPG, PNG ya da WebP deneyin.": "Couldn't read the image. Try a JPG, PNG or WebP.",
+  "Arka plan görseli": "Background image",
+  "Görsel seç": "Choose image",
+  "Misafir sayfasının arkasında görünür. Dikey ya da kare bir fotoğraf en iyi sonucu verir.": "Shown behind the guest page. A portrait or square photo works best.",
+  "Etkinlik ikonu": "Event icon",
+  "İkon seç": "Choose icon",
+  "Yuvarlak gösterilir; ortadan kare olarak kırpılır. Monogram, çiftin fotoğrafı ya da logo olabilir.": "Shown round, cropped to a square from the centre. A monogram, a photo of the couple or a logo.",
+  "Arka plan ve ikon kaydedildi.": "Background and icon saved.",
+  "Arka plan ve ikon": "Background and icon",
+  "Arka planı ve ikonu kaydet": "Save background and icon",
+  "Arka plan ve ikon (isteğe bağlı)": "Background and icon (optional)",
+  "Etkinlik oluşturuldu, ancak arka plan ve ikon kaydedilemedi. Ayarlar’dan yeniden ekleyebilirsiniz.": "The event was created, but the background and icon could not be saved. You can add them again in Settings.",
+  // ── drive first, pro contact
+  "Pro paketi {brand} ekibi tanımlar. Formu doldurun, size dönelim.": "The {brand} team sets up Pro. Fill in the form and we’ll get back to you.",
+  "Pro için bize ulaşın": "Contact us about Pro",
+  "Önce Google Drive’ınızı bağlayın": "Connect your Google Drive first",
+  "Misafirlerin fotoğraf ve videoları sizin Drive’ınıza kaydedilir. Bağlantı birkaç saniye sürer; ardından buraya dönüp etkinliğin ayrıntılarını doldurursunuz.": "Guests’ photos and videos are saved to your Drive. Connecting takes a few seconds; then you come back here and fill in the event details.",
+  "Drive olmadan başlamak isterseniz yukarıdan “Davetiye ve oturma”yı seçin; albümü sonra açarsınız.": "To start without Drive, choose “Invitations and seating” above; you can open the album later.",
 } as const;

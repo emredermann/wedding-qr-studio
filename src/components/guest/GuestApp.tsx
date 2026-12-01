@@ -133,20 +133,31 @@ export function GuestApp({ slug }: { slug: string }) {
   const tableNo = event.tableNumbers ? scannedTable : null;
   const displayName = event.coupleNames || event.title;
   const dateText = formatDate(event.eventDate, locale);
+  const coverUrl = event.brand?.coverUrl ?? null;
+  const iconUrl = event.brand?.iconUrl ?? null;
+  // Over a background photo, the welcome text sits on a frosted card so it stays readable.
+  const coverCard = coverUrl ? "relative w-full max-w-sm rounded-3xl bg-surface/90 p-6 shadow-xl backdrop-blur-md" : "contents";
 
   // Invitation-only event: the album opens later (usually on the day).
   if (!event.albumOpen) {
     return (
       <main style={accentStyle} {...themeAttrs} className="eqr-safe-top relative flex min-h-dvh flex-col items-center justify-center bg-gradient-to-b from-stone-50 to-stone-100 px-6 py-10 text-center">
+        {coverUrl && <CoverBackdrop url={coverUrl} />}
         <LanguageSwitcher className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4" />
-        <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full text-white shadow-lg" style={{ backgroundColor: "var(--accent)" }}>
-          <Camera className="h-7 w-7" />
-        </span>
-        <h1 className="font-serif text-4xl leading-tight text-stone-900">{displayName}</h1>
-        {dateText && <p className="mt-2 text-sm text-stone-600">{dateText}</p>}
-        <p className="mt-5 max-w-sm text-sm leading-relaxed text-stone-700">
-          {t("Fotoğraf albümü henüz açılmadı. Etkinlik günü bu sayfadan fotoğraf ve videolarınızı paylaşabileceksiniz.")}
-        </p>
+        <div className={coverCard}>
+          {iconUrl ? (
+            <EventIconImage url={iconUrl} className="mx-auto mb-5 h-20 w-20" />
+          ) : (
+            <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full text-white shadow-lg" style={{ backgroundColor: "var(--accent)" }}>
+              <Camera className="h-7 w-7" />
+            </span>
+          )}
+          <h1 className="font-serif text-4xl leading-tight text-stone-900">{displayName}</h1>
+          {dateText && <p className="mt-2 text-sm text-stone-600">{dateText}</p>}
+          <p className="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-stone-700">
+            {t("Fotoğraf albümü henüz açılmadı. Etkinlik günü bu sayfadan fotoğraf ve videolarınızı paylaşabileceksiniz.")}
+          </p>
+        </div>
       </main>
     );
   }
@@ -154,9 +165,12 @@ export function GuestApp({ slug }: { slug: string }) {
   if (!guestName || editingName) {
     return (
       <main style={accentStyle} {...themeAttrs} className="eqr-safe-top relative flex min-h-dvh flex-col items-center justify-center bg-gradient-to-b from-stone-50 to-stone-100 px-6 py-10">
+        {coverUrl && <CoverBackdrop url={coverUrl} />}
         <LanguageSwitcher className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4" />
-        <div className="w-full max-w-sm text-center">
-          {event.brand?.logoUrl ? (
+        <div className={coverUrl ? `${coverCard} text-center` : "w-full max-w-sm text-center"}>
+          {iconUrl ? (
+            <EventIconImage url={iconUrl} className="mx-auto mb-5 h-20 w-20" />
+          ) : event.brand?.logoUrl ? (
             <img src={event.brand.logoUrl} alt="" className="mx-auto mb-5 h-16 max-w-[12rem] object-contain" />
           ) : (
             <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full text-white shadow-lg" style={{ backgroundColor: "var(--accent)" }}>
@@ -217,10 +231,20 @@ export function GuestApp({ slug }: { slug: string }) {
 
   return (
     <main style={accentStyle} {...themeAttrs} className="min-h-dvh bg-stone-50 pb-28">
-      <header className="eqr-safe-top border-b border-stone-200/70 bg-surface/80 backdrop-blur-md">
+      {coverUrl && (
+        <div className="relative h-40 overflow-hidden sm:h-56">
+          <img src={coverUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/10" />
+        </div>
+      )}
+      <header className={`${coverUrl ? "" : "eqr-safe-top "}border-b border-stone-200/70 bg-surface/80 backdrop-blur-md`}>
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex min-w-0 items-center gap-3">
-            {event.brand?.logoUrl && <img src={event.brand.logoUrl} alt="" className="h-8 w-auto max-w-[2.75rem] shrink-0 object-contain sm:h-9 sm:max-w-[4.5rem]" />}
+            {iconUrl ? (
+              <EventIconImage url={iconUrl} className={coverUrl ? "-mt-9 h-14 w-14 sm:-mt-11 sm:h-16 sm:w-16" : "h-10 w-10 sm:h-11 sm:w-11"} />
+            ) : (
+              event.brand?.logoUrl && <img src={event.brand.logoUrl} alt="" className="h-8 w-auto max-w-[2.75rem] shrink-0 object-contain sm:h-9 sm:max-w-[4.5rem]" />
+            )}
             <div className="min-w-0">
             <h1 className="truncate font-serif text-2xl leading-tight text-stone-900">{displayName}</h1>
             {dateText && <p className="text-xs text-stone-500">{dateText}</p>}
@@ -316,4 +340,19 @@ export function GuestApp({ slug }: { slug: string }) {
       <ToastRegion toasts={toasts} onDismiss={dismissToast} />
     </main>
   );
+}
+
+/** Event background photo behind the welcome screens, darkened so the card stands out. */
+function CoverBackdrop({ url }: { url: string }) {
+  return (
+    <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+      <img src={url} alt="" className="h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/25 to-black/55" />
+    </div>
+  );
+}
+
+/** The event's own icon, always round. */
+function EventIconImage({ url, className = "" }: { url: string; className?: string }) {
+  return <img src={url} alt="" className={`shrink-0 rounded-full bg-surface object-cover shadow-md ring-4 ring-white ${className}`} />;
 }
