@@ -12,7 +12,7 @@ import { useT } from "@/lib/i18n/provider";
 import type { MsgKey } from "@/lib/i18n/translate";
 import { ui } from "@/components/ui/styles";
 
-const CONNECT_URL = "/api/host/drive/connect";
+export const CONNECT_URL = "/api/host/drive/connect";
 
 const CALLBACK_ERRORS: Record<string, MsgKey> = {
   denied: "Google izni verilmedi. Bağlantı yapılmadı.",

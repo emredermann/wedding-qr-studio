@@ -1,11 +1,11 @@
 "use client";
 
-import { CalendarHeart, ChevronRight, Images, Loader2, Mail, Plus, X } from "lucide-react";
+import { CalendarHeart, ChevronRight, HardDrive, Images, Loader2, Mail, Plus, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { DriveConnectionCard } from "@/components/host/DriveConnectionCard";
+import { CONNECT_URL, DriveConnectionCard } from "@/components/host/DriveConnectionCard";
 import { PresetIcon } from "@/components/event/PresetIcon";
 import { EMPTY_APPEARANCE, EventAppearancePicker } from "@/components/host/EventAppearancePicker";
 import { EventTypePicker, ThemeSwatches } from "@/components/host/EventPresetPickers";
@@ -177,6 +177,11 @@ export function EventsDashboard() {
             <div className="rounded-3xl border border-dashed border-stone-300 bg-white p-10 text-center text-stone-600">
               <CalendarHeart className="mx-auto mb-3 h-8 w-8 text-stone-400" />
               {plan === "free" ? t("Henüz bir etkinlik yok. Etkinlik oluşturmak için Pro paket gerekir.") : t("Henüz bir etkinlik yok. Formdan ilk etkinliğinizi oluşturun.")}
+              {plan === "free" && (
+                <Link href="/iletisim?kaynak=pro" className="mx-auto mt-4 flex w-fit items-center gap-1.5 rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50">
+                  <Mail className="h-4 w-4" /> {t("Pro için bize ulaşın")}
+                </Link>
+              )}
             </div>
           )}
           <ul className="space-y-3">
@@ -247,6 +252,26 @@ export function EventsDashboard() {
                 ? t("Google Drive’ınızda otomatik olarak Photos / Videos / VoiceNotes klasörleri açılır.")
                 : t("Davetiyeler ve oturma planıyla başlarsınız. Fotoğraf albümünü etkinlik sayfasından istediğiniz zaman açabilirsiniz.")}
             </p>
+            {needsDrive ? (
+              // Connecting Drive leaves the page (Google sign-in), so it comes first:
+              // nothing typed into the form can be lost on the way.
+              <div className="space-y-3 rounded-2xl border border-stone-200 bg-stone-50 p-4">
+                <p className={ui.label}>{t("Önce Google Drive’ınızı bağlayın")}</p>
+                <p className={ui.hint}>
+                  {t("Misafirlerin fotoğraf ve videoları sizin Drive’ınıza kaydedilir. Bağlantı birkaç saniye sürer; ardından buraya dönüp etkinliğin ayrıntılarını doldurursunuz.")}
+                </p>
+                <a
+                  href={CONNECT_URL}
+                  onClick={() => trackEvent("drive_connect_started")}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-3 text-sm font-semibold text-white"
+                >
+                  <HardDrive className="h-4 w-4" /> {t("Google Drive’ı bağla")}
+                </a>
+                <p className="text-[11px] leading-snug text-stone-500">
+                  {t("Drive olmadan başlamak isterseniz yukarıdan “Davetiye ve oturma”yı seçin; albümü sonra açarsınız.")}
+                </p>
+              </div>
+            ) : (
             <div className="space-y-3">
               <div>
                 <p className={`mb-2 ${ui.label}`}>{t("1 · Etkinlik türü")}</p>
@@ -389,13 +414,11 @@ export function EventsDashboard() {
                   </button>
                 </div>
               )}
-              {needsDrive && (
-                <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900">{t("Etkinlik oluşturmak için önce “Google Drive depolama” kartından Drive’ınızı bağlayın.")}</p>
-              )}
-              <button type="submit" disabled={creating || needsDrive || created !== null || !eventType} className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-3 text-sm font-semibold text-white disabled:opacity-60">
+              <button type="submit" disabled={creating || created !== null || !eventType} className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-3 text-sm font-semibold text-white disabled:opacity-60">
                 {creating && <Loader2 className="h-4 w-4 animate-spin" />} {t("Oluştur")}
               </button>
             </div>
+            )}
           </form>
           )}
         </aside>

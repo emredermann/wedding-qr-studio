@@ -1385,4 +1385,10 @@ export const EN = {
   "Arka planı ve ikonu kaydet": "Save background and icon",
   "Arka plan ve ikon (isteğe bağlı)": "Background and icon (optional)",
   "Etkinlik oluşturuldu, ancak arka plan ve ikon kaydedilemedi. Ayarlar’dan yeniden ekleyebilirsiniz.": "The event was created, but the background and icon could not be saved. You can add them again in Settings.",
+  // ── drive first, pro contact
+  "Pro paketi {brand} ekibi tanımlar. Formu doldurun, size dönelim.": "The {brand} team sets up Pro. Fill in the form and we’ll get back to you.",
+  "Pro için bize ulaşın": "Contact us about Pro",
+  "Önce Google Drive’ınızı bağlayın": "Connect your Google Drive first",
+  "Misafirlerin fotoğraf ve videoları sizin Drive’ınıza kaydedilir. Bağlantı birkaç saniye sürer; ardından buraya dönüp etkinliğin ayrıntılarını doldurursunuz.": "Guests’ photos and videos are saved to your Drive. Connecting takes a few seconds; then you come back here and fill in the event details.",
+  "Drive olmadan başlamak isterseniz yukarıdan “Davetiye ve oturma”yı seçin; albümü sonra açarsınız.": "To start without Drive, choose “Invitations and seating” above; you can open the album later.",
 } as const;

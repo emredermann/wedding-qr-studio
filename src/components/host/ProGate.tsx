@@ -1,6 +1,7 @@
 "use client";
 
-import { Lock, Sparkles } from "lucide-react";
+import { Lock, Mail, Sparkles } from "lucide-react";
+import Link from "next/link";
 
 import { BRAND } from "@/lib/brand";
 import { useT } from "@/lib/i18n/provider";
@@ -17,6 +18,7 @@ export function ProBadge({ className = "" }: { className?: string }) {
 /** Shown instead of a Pro feature on the free package. */
 export function ProLock({ text }: { text: string }) {
   const t = useT();
+  // Without a configured sales link, the contact form takes Pro requests.
   const contact = BRAND.salesContact;
   return (
     <div className="flex items-start gap-3 rounded-2xl border border-dashed border-stone-300 bg-stone-50 p-4">
@@ -36,7 +38,12 @@ export function ProLock({ text }: { text: string }) {
             {t("Pro’ya geçin")}
           </a>
         ) : (
-          <p className="mt-1 text-xs text-stone-500">{t("Pro paketi {brand} ekibi tanımlar; bizimle iletişime geçin.", { brand: BRAND.name })}</p>
+          <>
+            <p className="mt-1 text-xs text-stone-500">{t("Pro paketi {brand} ekibi tanımlar. Formu doldurun, size dönelim.", { brand: BRAND.name })}</p>
+            <Link href="/iletisim?kaynak=pro" className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white">
+              <Mail className="h-3.5 w-3.5" /> {t("Pro için bize ulaşın")}
+            </Link>
+          </>
         )}
       </div>
     </div>
