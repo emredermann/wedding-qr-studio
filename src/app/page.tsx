@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   BookOpen,
   Briefcase,
   Check,
@@ -9,20 +8,19 @@ import {
   GraduationCap,
   HardDrive,
   Heart,
+  ListChecks,
   Minus,
   PartyPopper,
   Plus,
   ScanLine,
   Smartphone,
-  Sparkles,
   Timer,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { BrandLogo, BrandMark } from "@/components/brand/BrandMark";
-import { HeroFlyThrough } from "@/components/landing/HeroFlyThrough";
+import { BrandLogo } from "@/components/brand/BrandMark";
 import { InviteIllustration, SeatingIllustration } from "@/components/landing/InviteVisuals";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { BRAND } from "@/lib/brand";
@@ -59,6 +57,41 @@ const CALLOUTS: Array<{ icon: typeof Smartphone; title: MsgKey; text: MsgKey }> 
   { icon: HardDrive, title: "Sizin Drive’ınız", text: "Dosyalar kendi Google hesabınızda; dilediğiniz an indirin." },
 ];
 
+/**
+ * Tonal stand-ins for guest photographs: the light of each kind of evening,
+ * not illustrations. Swap for real event photos when they are available.
+ */
+const PHOTO = {
+  candle:
+    "radial-gradient(38% 34% at 34% 42%, rgba(244,206,166,0.95) 0%, transparent 72%), radial-gradient(22% 20% at 72% 28%, rgba(255,233,196,0.8) 0%, transparent 70%), linear-gradient(172deg, #7a5442 0%, #3a2620 62%, #1d1411 100%)",
+  dusk: "radial-gradient(60% 38% at 50% 18%, rgba(250,222,176,0.9) 0%, transparent 70%), linear-gradient(180deg, #d1a275 0%, #8f765c 46%, #3f3d31 100%)",
+  dance:
+    "radial-gradient(16% 16% at 24% 30%, rgba(255,214,150,0.85) 0%, transparent 70%), radial-gradient(12% 12% at 72% 22%, rgba(255,236,206,0.75) 0%, transparent 70%), radial-gradient(48% 40% at 50% 92%, rgba(120,92,80,0.7) 0%, transparent 70%), linear-gradient(180deg, #2c2a31 0%, #131316 100%)",
+  dress: "radial-gradient(40% 56% at 52% 62%, rgba(248,245,240,0.95) 0%, transparent 72%), linear-gradient(180deg, #d8d4cc 0%, #9f978a 100%)",
+  flowers:
+    "radial-gradient(26% 26% at 38% 60%, rgba(229,170,152,0.95) 0%, transparent 70%), radial-gradient(22% 22% at 64% 54%, rgba(242,214,194,0.9) 0%, transparent 70%), linear-gradient(180deg, #8a8e77 0%, #474c3c 100%)",
+  flame: "radial-gradient(14% 20% at 50% 44%, rgba(255,226,168,0.95) 0%, transparent 70%), radial-gradient(50% 40% at 50% 60%, rgba(140,84,52,0.55) 0%, transparent 72%), linear-gradient(180deg, #33251d 0%, #120e0c 100%)",
+  sea: "linear-gradient(180deg, #a3b2bf 0%, #d7c4ab 54%, #5e5a52 100%)",
+  portrait: "radial-gradient(32% 44% at 50% 44%, rgba(217,180,154,0.95) 0%, transparent 72%), linear-gradient(180deg, #5d6266 0%, #2b2e30 100%)",
+  stage:
+    "radial-gradient(70% 46% at 50% 0%, rgba(206,214,230,0.75) 0%, transparent 70%), radial-gradient(30% 22% at 50% 88%, rgba(70,80,104,0.8) 0%, transparent 70%), linear-gradient(180deg, #2a3040 0%, #12151d 100%)",
+  party:
+    "radial-gradient(18% 18% at 22% 26%, rgba(255,205,140,0.85) 0%, transparent 70%), radial-gradient(14% 14% at 76% 34%, rgba(240,170,150,0.7) 0%, transparent 70%), linear-gradient(170deg, #3a2a2e 0%, #6e4436 60%, #a8694a 100%)",
+} as const;
+
+/** The contact sheet in the hero: newest first, as they arrive in the Drive folder. */
+const SHEET: Array<{ art: string; by: string; frame: number }> = [
+  { art: PHOTO.dance, by: "Ayşe", frame: 128 },
+  { art: PHOTO.candle, by: "Mert", frame: 127 },
+  { art: PHOTO.dress, by: "Zeynep", frame: 126 },
+  { art: PHOTO.flowers, by: "Selin", frame: 125 },
+  { art: PHOTO.flame, by: "Can", frame: 124 },
+  { art: PHOTO.dusk, by: "Deniz", frame: 123 },
+  { art: PHOTO.portrait, by: "Ece", frame: 122 },
+  { art: PHOTO.sea, by: "Baran", frame: 121 },
+  { art: PHOTO.party, by: "Nil", frame: 120 },
+];
+
 interface Occasion {
   icon: typeof Heart;
   theme: ThemeId;
@@ -67,10 +100,8 @@ interface Occasion {
   chips: MsgKey[];
   sample: string;
   date: string;
-  /** CSS background standing in for a guest photo. */
+  /** CSS background standing in for a guest photo (see PHOTO). */
   art: string;
-  /** Decorative lights on the photo: [x%, y%, size px, colour]. */
-  lights: Array<[number, number, number, string]>;
   module: { eyebrow: MsgKey; line: string | MsgKey; chip: string; translate?: boolean };
 }
 
@@ -83,8 +114,7 @@ const OCCASIONS: Occasion[] = [
     chips: ["Gecenin Akışı", "Anı Defteri", "Zarif kartlar"],
     sample: "Elif & Can",
     date: "12 · 09 · 2026",
-    art: "linear-gradient(165deg, #f6e3d2 0%, #e0b596 42%, #9d7259 78%, #5d4434 100%)",
-    lights: [[18, 22, 34, "rgba(255,244,222,0.75)"], [72, 30, 22, "rgba(255,236,210,0.6)"], [52, 14, 14, "rgba(255,255,255,0.7)"]],
+    art: PHOTO.candle,
     module: { eyebrow: "Gecenin Akışı", line: "İlk dans", chip: "21:00", translate: true },
   },
   {
@@ -95,8 +125,7 @@ const OCCASIONS: Occasion[] = [
     chips: ["Görevler", "Etkinlik Akışı", "Canlı ekran"],
     sample: "Atlas Summit ’26",
     date: "04 · 03 · 2026",
-    art: "radial-gradient(120% 70% at 50% 0%, rgba(160,190,255,0.85) 0%, rgba(47,84,209,0.55) 38%, transparent 70%), linear-gradient(180deg, #121a33 0%, #1c2a57 60%, #0c1124 100%)",
-    lights: [[50, 8, 40, "rgba(220,232,255,0.55)"], [20, 70, 10, "rgba(140,170,255,0.7)"], [80, 66, 12, "rgba(140,170,255,0.6)"]],
+    art: PHOTO.stage,
     module: { eyebrow: "Görevler", line: "Konuşmacıyla bir kare", chip: "2/3", translate: true },
   },
   {
@@ -107,9 +136,8 @@ const OCCASIONS: Occasion[] = [
     chips: ["Görevler", "Gece teması", "En sevilenler"],
     sample: "Deniz 30",
     date: "21 · 06 · 2026",
-    art: "linear-gradient(160deg, #2a0f4a 0%, #5b3bd6 50%, #e86fb8 100%)",
-    lights: [[16, 20, 18, "rgba(255,214,102,0.85)"], [70, 18, 12, "rgba(255,255,255,0.8)"], [84, 54, 22, "rgba(255,140,210,0.7)"], [34, 58, 10, "rgba(173,216,255,0.8)"]],
-    module: { eyebrow: "Liderlik tablosu", line: "🥇 Ayşe", chip: "3/3" },
+    art: PHOTO.party,
+    module: { eyebrow: "Liderlik tablosu", line: "1. Ayşe", chip: "3/3" },
   },
   {
     icon: GraduationCap,
@@ -119,8 +147,7 @@ const OCCASIONS: Occasion[] = [
     chips: ["Canlı ekran", "Sınırsız misafir", "Orijinal kalite"],
     sample: "Mezuniyet 2026",
     date: "28 · 06 · 2026",
-    art: "linear-gradient(170deg, #fde7b0 0%, #f5b46a 40%, #d9774a 70%, #5f7f6e 100%)",
-    lights: [[74, 18, 38, "rgba(255,248,220,0.85)"], [22, 30, 14, "rgba(255,255,255,0.55)"]],
+    art: PHOTO.dusk,
     module: { eyebrow: "Canlı ekran", line: "Yeni kareler salonda", chip: "128" },
   },
 ];
@@ -244,76 +271,38 @@ const FAQ: Array<{ q: MsgKey; a: MsgKey }> = [
 
 /* --------------------------------------------------------------- primitives */
 
+/** Shared classes, so equal things stay equal across the page. */
+const cls = {
+  wrap: "mx-auto max-w-6xl px-6 sm:px-8",
+  section: "py-24 sm:py-32",
+  h2: "font-brand text-[2.5rem] leading-[1.08] sm:text-5xl",
+  h3: "text-[17px] leading-snug font-medium text-stone-900",
+  body: "text-[15px] leading-relaxed text-stone-600",
+  primary:
+    "inline-flex h-12 items-center justify-center rounded-[10px] bg-stone-900 px-6 text-[15px] font-medium text-stone-50 transition-[background-color,transform] duration-150 ease-out hover:bg-stone-800 active:scale-[0.98]",
+  primaryOnDark:
+    "inline-flex h-12 items-center justify-center rounded-[10px] bg-stone-50 px-6 text-[15px] font-medium text-stone-900 transition-[background-color,transform] duration-150 ease-out hover:bg-white active:scale-[0.98]",
+  secondaryOnDark:
+    "inline-flex h-12 items-center justify-center rounded-[10px] border border-stone-700 px-6 text-[15px] text-stone-100 transition-colors duration-150 ease-out hover:border-stone-500",
+  textLink: "text-[15px] text-stone-900 underline decoration-stone-300 transition-colors hover:decoration-stone-900",
+} as const;
+
 function SectionHead({ title, text, dark = false }: { title: ReactNode; text?: string; dark?: boolean }) {
   return (
-    <div className="mb-14 max-w-2xl">
-      <h2 className="font-brand text-5xl leading-[1.04] sm:text-6xl">{title}</h2>
-      {text && <p className={`mt-5 max-w-xl leading-relaxed ${dark ? "text-stone-400" : "text-stone-600"}`}>{text}</p>}
+    <div className="mb-14 max-w-2xl sm:mb-16">
+      <h2 className={cls.h2}>{title}</h2>
+      {text && <p className={`mt-5 max-w-xl text-[17px] leading-relaxed ${dark ? "text-stone-400" : "text-stone-600"}`}>{text}</p>}
     </div>
   );
 }
 
-/** Miniature guest page in an event theme (decorative). */
-/** A guest page in an event theme, shown on a phone that rises out of a soft glow (decorative). */
-function EventScreen({ occasion, t }: { occasion: Occasion; t: T }) {
-  const th = THEMES[occasion.theme];
-  const ink = th.scale["900"];
-  const muted = th.scale["500"];
-  const line = occasion.module.translate ? t(occasion.module.line as MsgKey) : occasion.module.line;
+/** A guest photo stand-in with its frame number: the contact-sheet detail used across the page. */
+function Frame35({ art, frame, by, className = "" }: { art: string; frame?: number; by?: string; className?: string }) {
   return (
-    <div
-      className="relative h-[19rem] overflow-hidden"
-      style={{ background: `radial-gradient(90% 70% at 50% 100%, ${th.accent}33 0%, transparent 70%), ${th.scale["100"]}` }}
-      aria-hidden
-    >
-      <div
-        className="absolute top-7 left-1/2 w-[196px] -translate-x-1/2 rounded-[2rem] p-[7px] shadow-[0_30px_60px_-24px_rgba(0,0,0,0.45)] transition duration-500 group-hover:-translate-y-1.5"
-        style={{ backgroundColor: th.dark ? "#2a2834" : "#ffffff", border: `1px solid ${th.scale["200"]}` }}
-      >
-        <div className="overflow-hidden rounded-[1.55rem]" style={{ backgroundColor: th.scale["50"], color: ink }}>
-          <div className="flex items-center justify-between px-4 pt-2.5 text-[7px] font-semibold" style={{ color: muted }}>
-            <span>9:41</span>
-            <span className="h-1.5 w-8 rounded-full" style={{ backgroundColor: th.scale["200"] }} />
-          </div>
-          <div className="px-3.5 pt-2.5 pb-2">
-            <p className={`truncate text-[15px] leading-tight ${th.heading === "display" ? "font-brand" : "font-semibold tracking-tight"}`}>{occasion.sample}</p>
-            <p className="mt-0.5 text-[7.5px] tracking-[0.18em]" style={{ color: muted }}>
-              {occasion.date}
-            </p>
-          </div>
-          <div className="relative mx-2.5 aspect-[4/3] overflow-hidden rounded-xl" style={{ background: occasion.art }}>
-            {occasion.lights.map(([x, y, size, color], i) => (
-              <span key={i} className="absolute rounded-full blur-[1px]" style={{ left: `${x}%`, top: `${y}%`, width: size, height: size, background: color }} />
-            ))}
-            <span className="absolute inset-x-0 bottom-0 h-1/2" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.38), transparent)" }} />
-            <span className="absolute bottom-1.5 left-2 text-[7px] font-medium text-white/90">Ayşe</span>
-            <span className="absolute right-1.5 bottom-1.5 rounded-full bg-black/40 px-1.5 py-0.5 text-[7px] text-white backdrop-blur-sm">♥ 24</span>
-          </div>
-          <div className="mx-2.5 mt-2 flex items-center gap-2 rounded-xl px-2.5 py-2" style={{ backgroundColor: th.surface, border: `1px solid ${th.scale["200"]}` }}>
-            <span className="h-5 w-5 shrink-0 rounded-lg" style={{ backgroundColor: th.accent }} />
-            <span className="min-w-0 flex-1">
-              <span className="block text-[6px] font-semibold tracking-[0.14em] uppercase" style={{ color: muted }}>
-                {t(occasion.module.eyebrow)}
-              </span>
-              <span className="block truncate text-[8.5px]">{line}</span>
-            </span>
-            <span className="rounded-full px-1.5 py-0.5 text-[7px] tabular-nums" style={{ backgroundColor: th.scale["100"], color: th.scale["700"] }}>
-              {occasion.module.chip}
-            </span>
-          </div>
-          <div className="mx-2.5 mt-2 rounded-xl py-2.5 text-center text-[8.5px] font-semibold text-white" style={{ backgroundColor: th.accent }}>
-            {t("Fotoğraf yükle")}
-          </div>
-          <div className="grid grid-cols-3 gap-[3px] px-2.5 pt-2 pb-3">
-            {[0.9, 0.55, 0.75].map((o, i) => (
-              <span key={i} className="aspect-square rounded-md" style={{ background: occasion.art, opacity: o }} />
-            ))}
-          </div>
-        </div>
-      </div>
-      {/* Fade into the card so the phone reads as rising out of it. */}
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-16" style={{ background: `linear-gradient(to top, ${th.scale["100"]}, transparent)` }} />
-    </div>
+    <span className={`relative block overflow-hidden ${className}`} style={{ background: art }}>
+      {frame !== undefined && <span className="absolute top-1 left-1.5 text-[8px] text-white/70 tabular-nums">{frame}</span>}
+      {by && <span className="absolute bottom-1 left-1.5 text-[8px] font-medium text-white/90">{by}</span>}
+    </span>
   );
 }
 
@@ -348,7 +337,121 @@ function QrGlyph({ className = "h-20 w-20" }: { className?: string }) {
   );
 }
 
-const TILE_TONES = ["bg-stone-300", "bg-amber-200", "bg-stone-400", "bg-stone-200", "bg-amber-100", "bg-stone-300"];
+/**
+ * The hero's one moment: a printed table card on a reception table at night,
+ * and the album it fills — guest photos arriving in the host's Drive folder,
+ * each one developing in as it lands.
+ */
+function HeroTable({ t }: { t: T }) {
+  return (
+    <div
+      className="relative aspect-[6/5] w-full overflow-hidden rounded-2xl bg-stone-900 sm:aspect-[7/6]"
+      style={{
+        background:
+          "radial-gradient(70% 60% at 22% 70%, rgba(232,190,140,0.16) 0%, transparent 70%), linear-gradient(180deg, #1d1f22 0%, #141517 100%)",
+      }}
+      aria-hidden
+    >
+      {/* Table edge: the cloth catches a little light where the card stands. */}
+      <span className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-white/[0.05] to-transparent" />
+
+      {/* Tent card */}
+      <div className="absolute bottom-[9%] left-[6%] w-[34%] -rotate-[3deg]">
+        <div className="relative rounded-[4px] bg-[#fbfbf9] px-[9%] pt-[12%] pb-[10%] text-center text-[#1d1e20] shadow-[0_1px_0_rgba(255,255,255,0.6)_inset,0_24px_40px_-16px_rgba(0,0,0,0.7)]">
+          <span className="absolute inset-x-0 top-0 h-2.5 rounded-t-[4px] bg-gradient-to-b from-black/10 to-transparent" />
+          <p className="font-brand text-[clamp(0.95rem,2.1vw,1.45rem)] leading-none font-medium">Elif &amp; Can</p>
+          <p className="mt-1.5 text-[clamp(0.5rem,0.9vw,0.65rem)] text-[#6b6f73]">{t("Masa {n}", { n: 4 })}</p>
+          <div className="mx-auto mt-[10%] w-[72%] text-[#1d1e20]">
+            <QrGlyph className="h-auto w-full" />
+          </div>
+          <p className="mt-[10%] text-[clamp(0.5rem,0.95vw,0.7rem)] leading-snug text-[#505357]">{t("Kodu okutun, karelerinizi bırakın")}</p>
+        </div>
+        <span className="absolute -bottom-2 left-1/2 h-3 w-[90%] -translate-x-1/2 rounded-[50%] bg-black/50 blur-md" />
+      </div>
+
+      {/* The album it fills */}
+      <div className="absolute top-[7%] right-[5%] w-[49%] rounded-xl bg-white p-[2.5%] shadow-[0_24px_48px_-20px_rgba(0,0,0,0.6)]">
+        <div className="flex items-baseline justify-between gap-2 px-1 pt-0.5 pb-2">
+          <p className="truncate text-[clamp(0.6rem,1vw,0.8rem)] font-medium text-stone-900">Elif &amp; Can</p>
+          <p className="shrink-0 text-[clamp(0.55rem,0.85vw,0.7rem)] text-stone-500 tabular-nums">{t("{n} kare", { n: 128 })}</p>
+        </div>
+        <div className="grid grid-cols-3 gap-[3px] overflow-hidden rounded-[6px]">
+          {SHEET.map((p, i) => (
+            <span key={p.frame} className="mira-develop relative" style={{ animationDelay: `${300 + i * 90}ms` }}>
+              <Frame35 art={p.art} frame={p.frame} by={p.by} className="aspect-[4/5]" />
+              {i === 0 && <span className="absolute inset-0 ring-2 ring-amber-400 ring-inset" />}
+            </span>
+          ))}
+        </div>
+        <div className="flex items-center gap-1.5 px-1 pt-2 text-[clamp(0.55rem,0.85vw,0.7rem)] text-stone-500">
+          <HardDrive className="h-3 w-3 shrink-0" strokeWidth={1.5} />
+          <span className="truncate">{t("Sizin Drive’ınız")}</span>
+          <span className="ml-auto shrink-0 text-amber-700">{t("Az önce")}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** A guest page in an event theme, on a phone standing in the card (decorative). */
+function EventScreen({ occasion, t }: { occasion: Occasion; t: T }) {
+  const th = THEMES[occasion.theme];
+  const ink = th.scale["900"];
+  const muted = th.scale["500"];
+  const line = occasion.module.translate ? t(occasion.module.line as MsgKey) : occasion.module.line;
+  return (
+    <div className="relative h-[19rem] overflow-hidden" style={{ background: th.scale["100"] }} aria-hidden>
+      <div
+        className="absolute top-7 left-1/2 w-[196px] -translate-x-1/2 rounded-[2rem] p-[7px] shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
+        style={{ backgroundColor: th.dark ? "#2a2834" : "#ffffff", border: `1px solid ${th.scale["200"]}` }}
+      >
+        <div className="overflow-hidden rounded-[1.55rem]" style={{ backgroundColor: th.scale["50"], color: ink }}>
+          <div className="flex items-center justify-between px-4 pt-2.5 text-[7px] font-medium" style={{ color: muted }}>
+            <span className="tabular-nums">9:41</span>
+            <span className="h-1.5 w-8 rounded-full" style={{ backgroundColor: th.scale["200"] }} />
+          </div>
+          <div className="px-3.5 pt-2.5 pb-2">
+            <p className={`truncate text-[15px] leading-tight ${th.heading === "display" ? "font-brand font-medium" : "font-medium"}`}>{occasion.sample}</p>
+            <p className="mt-0.5 text-[7.5px] tabular-nums" style={{ color: muted }}>
+              {occasion.date}
+            </p>
+          </div>
+          <Frame35 art={occasion.art} by="Ayşe" className="mx-2.5 aspect-[4/3] rounded-xl" />
+          <div className="mx-2.5 mt-2 flex items-center gap-2 rounded-xl px-2.5 py-2" style={{ backgroundColor: th.surface, border: `1px solid ${th.scale["200"]}` }}>
+            <span className="h-5 w-5 shrink-0 rounded-md" style={{ backgroundColor: th.accent }} />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[6.5px] font-medium" style={{ color: muted }}>
+                {t(occasion.module.eyebrow)}
+              </span>
+              <span className="block truncate text-[8.5px]">{line}</span>
+            </span>
+            <span className="text-[7px] tabular-nums" style={{ color: th.scale["600"] }}>
+              {occasion.module.chip}
+            </span>
+          </div>
+          <div className="mx-2.5 mt-2 rounded-xl py-2.5 text-center text-[8.5px] font-medium text-white" style={{ backgroundColor: th.accent }}>
+            {t("Fotoğraf yükle")}
+          </div>
+          <div className="grid grid-cols-3 gap-[3px] px-2.5 pt-2 pb-3">
+            {[0.9, 0.6, 0.75].map((o, i) => (
+              <span key={i} className="aspect-square rounded-[4px]" style={{ background: occasion.art, opacity: o }} />
+            ))}
+          </div>
+        </div>
+      </div>
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-16" style={{ background: `linear-gradient(to top, ${th.scale["100"]}, transparent)` }} />
+    </div>
+  );
+}
+
+const PHONE_GALLERY: Array<{ art: string; hearts?: number }> = [
+  { art: PHOTO.candle, hearts: 12 },
+  { art: PHOTO.dress, hearts: 8 },
+  { art: PHOTO.dance, hearts: 5 },
+  { art: PHOTO.flowers },
+  { art: PHOTO.dusk },
+  { art: PHOTO.portrait },
+];
 
 /** Decorative guest page: tasks card with progress, upload button, gallery with hearts. */
 function PhoneMock({ t }: { t: T }) {
@@ -358,41 +461,50 @@ function PhoneMock({ t }: { t: T }) {
     ["Günün en komik anı", false],
   ];
   return (
-    <div className="relative mx-auto w-[260px] rounded-[2.4rem] border border-stone-300 bg-white p-2.5 shadow-[0_30px_60px_-30px_rgba(28,27,24,0.35)]" aria-hidden>
+    <div className="relative mx-auto w-[260px] rounded-[2.4rem] border border-stone-300 bg-white p-2.5 shadow-[0_8px_24px_rgba(23,24,26,0.08)]" aria-hidden>
       <div className="overflow-hidden rounded-[1.9rem] bg-stone-50">
         <div className="flex items-center justify-between border-b border-stone-200 bg-white px-4 pt-6 pb-3">
           <div>
-            <p className="font-brand text-lg leading-none">Elif &amp; Can</p>
+            <p className="font-brand text-lg leading-none font-medium">Elif &amp; Can</p>
             <p className="mt-1 text-[8px] text-stone-500">{t("12 Eylül")}</p>
           </div>
-          <span className="rounded-full border border-stone-200 px-2 py-0.5 text-[8px] text-stone-600">Ayşe ✎</span>
+          <span className="rounded-md border border-stone-200 px-2 py-0.5 text-[8px] text-stone-600">Ayşe</span>
         </div>
         <div className="space-y-2.5 p-3">
-          <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+          <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
             <div className="flex items-center gap-2 px-3 py-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-stone-900 text-[10px] text-white">◎</span>
+              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-stone-900 text-white">
+                <ListChecks className="h-3 w-3" strokeWidth={1.75} />
+              </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[7px] font-semibold tracking-wider text-stone-500 uppercase">{t("Görevler")}</p>
+                <p className="text-[7.5px] font-medium text-stone-500">{t("Görevler")}</p>
                 <p className="truncate text-[9px] text-stone-800">{t("Bir görev seçin, anı yakalayın")}</p>
               </div>
-              <span className="rounded-full bg-stone-100 px-1.5 text-[8px] text-stone-600">1/3</span>
+              <span className="text-[8px] text-stone-500 tabular-nums">1/3</span>
             </div>
             <div className="h-0.5 bg-stone-100">
-              <div className="h-full w-1/3 bg-stone-900" />
+              <div className="h-full w-1/3 bg-amber-600" />
             </div>
             {tasks.map(([task, done]) => (
               <div key={task} className="flex items-center gap-2 border-t border-stone-100 px-3 py-1.5">
-                <span className={`flex h-3.5 w-3.5 items-center justify-center rounded-full text-[7px] ${done ? "bg-stone-900 text-white" : "border border-stone-300"}`}>{done ? "✓" : ""}</span>
+                <span className={`flex h-3.5 w-3.5 items-center justify-center rounded-full ${done ? "bg-stone-900 text-white" : "border border-stone-300"}`}>
+                  {done && <Check className="h-2 w-2" strokeWidth={3} />}
+                </span>
                 <span className={`flex-1 truncate text-[8.5px] ${done ? "text-stone-400" : "text-stone-700"}`}>{t(task)}</span>
-                <span className="text-[7.5px] font-semibold text-stone-900">{done ? "" : t("Katıl")}</span>
+                <span className="text-[7.5px] font-medium text-stone-900">{done ? "" : t("Katıl")}</span>
               </div>
             ))}
           </div>
-          <div className="rounded-2xl bg-stone-900 py-3 text-center text-[10px] text-stone-50">{t("Fotoğraf yükle")}</div>
-          <div className="grid grid-cols-3 gap-0.5 overflow-hidden rounded-xl">
-            {TILE_TONES.map((tone, i) => (
-              <div key={i} className={`relative aspect-square ${tone}`}>
-                {i < 3 && <span className="absolute right-0.5 bottom-0.5 rounded-full bg-black/45 px-1 text-[6.5px] text-white">♥ {[12, 8, 5][i]}</span>}
+          <div className="rounded-xl bg-stone-900 py-3 text-center text-[10px] font-medium text-stone-50">{t("Fotoğraf yükle")}</div>
+          <div className="grid grid-cols-3 gap-0.5 overflow-hidden rounded-lg">
+            {PHONE_GALLERY.map((p, i) => (
+              <div key={i} className="relative aspect-square" style={{ background: p.art }}>
+                {p.hearts && (
+                  <span className="absolute right-0.5 bottom-0.5 inline-flex items-center gap-0.5 rounded-sm bg-black/45 px-1 text-[6.5px] text-white tabular-nums">
+                    <Heart className="h-1.5 w-1.5 fill-current" strokeWidth={0} />
+                    {p.hearts}
+                  </span>
+                )}
               </div>
             ))}
           </div>
@@ -406,72 +518,45 @@ function PhoneMock({ t }: { t: T }) {
 function TentCard({ variant, t }: { variant: "wedding" | "party" | "corporate"; t: T }) {
   const face =
     variant === "wedding"
-      ? { bg: "#fbf8f2", fg: "#2b2620", muted: "#9a7b52" }
+      ? { bg: "#fbfaf6", fg: "#2b2620", muted: "#8f7650" }
       : variant === "party"
-        ? { bg: "#17122a", fg: "#f4f0ff", muted: "#c9b2ff" }
+        ? { bg: "#1f1a20", fg: "#f6efe8", muted: "#d9a77f" }
         : { bg: "#ffffff", fg: "#0f1b2d", muted: "#2f54d1" };
   return (
     <div className="relative">
-      <div className="relative overflow-hidden rounded-[6px] shadow-[0_2px_0_rgba(0,0,0,0.04),0_30px_40px_-24px_rgba(40,30,20,0.55)]" style={{ backgroundColor: face.bg, color: face.fg }}>
-        {/* Fold at the top of a tent card. */}
-        <span className="absolute inset-x-0 top-0 h-3" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.12), transparent)" }} />
+      <div className="relative overflow-hidden rounded-[4px] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_24px_32px_-20px_rgba(23,24,26,0.45)]" style={{ backgroundColor: face.bg, color: face.fg }}>
+        <span className="absolute inset-x-0 top-0 h-3" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.1), transparent)" }} />
         <div className="flex aspect-[3/4] flex-col items-center justify-between px-5 pt-7 pb-6 text-center">
-          {variant === "wedding" && (
-            <>
-              <span className="pointer-events-none absolute inset-2.5 rounded-[3px] border" style={{ borderColor: `${face.muted}66` }} />
-              <span className="pointer-events-none absolute inset-[13px] rounded-[2px] border" style={{ borderColor: `${face.muted}33` }} />
-              <svg viewBox="0 0 80 18" className="h-4 w-16" style={{ color: face.muted }} aria-hidden>
-                <path d="M2 9h28M50 9h28" stroke="currentColor" strokeWidth="0.8" />
-                <path d="M40 2c3 3 3 11 0 14c-3-3-3-11 0-14z" fill="currentColor" opacity="0.7" />
-                <circle cx="33" cy="9" r="1.4" fill="currentColor" />
-                <circle cx="47" cy="9" r="1.4" fill="currentColor" />
-              </svg>
-            </>
-          )}
-          {variant === "party" && (
-            <>
-              {[
-                [12, 14, "#ffd166"], [82, 10, "#ff8fd1"], [70, 30, "#9ad7ff"], [20, 44, "#c9b2ff"], [88, 62, "#ffd166"], [10, 78, "#ff8fd1"], [76, 86, "#9ad7ff"],
-              ].map(([x, y, c], k) => (
-                <span key={k} className="absolute h-1.5 w-1.5 rounded-full" style={{ left: `${x}%`, top: `${y}%`, backgroundColor: String(c) }} />
-              ))}
-              <p className="relative font-brand text-3xl italic" style={{ color: "#ffd98a" }}>
-                D · 30
-              </p>
-            </>
-          )}
+          {variant === "wedding" && <span className="pointer-events-none absolute inset-2.5 rounded-[2px] border" style={{ borderColor: `${face.muted}55` }} />}
           {variant === "corporate" && (
             <div className="absolute inset-x-0 top-0 flex h-9 items-center gap-2 px-4" style={{ backgroundColor: face.muted }}>
-              <span className="h-3.5 w-3.5 rounded-[4px] bg-white/90" />
-              <span className="text-[9px] font-bold tracking-[0.2em] text-white">ATLAS</span>
+              <span className="h-3.5 w-3.5 rounded-[3px] bg-white/90" />
+              <span className="text-[10px] font-semibold text-white">Atlas</span>
             </div>
           )}
-          {variant !== "party" && (
-            <p className={`relative text-[8.5px] tracking-[0.28em] uppercase ${variant === "corporate" ? "mt-7" : ""}`} style={{ color: face.muted }}>
-              {t(variant === "wedding" ? "Anılarınızı paylaşın" : "Etkinlik Anılarınız Burada")}
-            </p>
-          )}
-          <div className="relative rounded-md bg-white p-2 text-stone-900 shadow-sm">
+          <p className={`relative text-[9px] ${variant === "corporate" ? "mt-7" : ""}`} style={{ color: face.muted }}>
+            {variant === "wedding" ? t("Anılarınızı paylaşın") : variant === "party" ? t("Parti Anılarınız Burada") : t("Etkinlik Anılarınız Burada")}
+          </p>
+          <div className="relative rounded-[3px] bg-white p-2 text-stone-900">
             <QrGlyph className="h-[4.5rem] w-[4.5rem]" />
           </div>
           <div className="relative">
-            <p className={variant === "corporate" ? "text-[15px] font-semibold tracking-tight" : "font-brand text-xl italic"}>
-              {variant === "wedding" ? "Elif & Can" : variant === "party" ? t("Parti Anılarınız Burada") : "Atlas Summit ’26"}
+            <p className={variant === "corporate" ? "text-[15px] font-medium" : "font-brand text-xl font-medium"}>
+              {variant === "wedding" ? "Elif & Can" : variant === "party" ? "Deniz 30" : "Atlas Summit ’26"}
             </p>
-            <p className="mt-1 text-[9px] tracking-[0.18em] uppercase" style={{ color: face.muted }}>
+            <p className="mt-1 text-[9px]" style={{ color: face.muted }}>
               {variant === "wedding" ? t("Masa {n}", { n: 4 }) : t("Kodu okutun, karelerinizi bırakın")}
             </p>
           </div>
         </div>
       </div>
-      {/* Contact shadow on the table. */}
-      <span className="absolute -bottom-3 left-1/2 h-4 w-[85%] -translate-x-1/2 rounded-[50%] bg-black/20 blur-md" aria-hidden />
+      <span className="absolute -bottom-3 left-1/2 h-4 w-[85%] -translate-x-1/2 rounded-[50%] bg-black/15 blur-md" aria-hidden />
     </div>
   );
 }
 
 function CompareCell({ value, strong = false, t }: { value: Cell; strong?: boolean; t: T }) {
-  if (value === true) return <Check className={`h-4 w-4 ${strong ? "text-stone-900" : "text-stone-500"}`} strokeWidth={1.75} aria-label={t("Var")} />;
+  if (value === true) return <Check className={`h-4 w-4 ${strong ? "text-amber-700" : "text-stone-500"}`} strokeWidth={1.75} aria-label={t("Var")} />;
   if (value === false) return <Minus className="h-4 w-4 text-stone-300" strokeWidth={1.75} aria-label={t("Yok")} />;
   return <span className={strong ? "text-stone-900" : "text-stone-500"}>{t(value)}</span>;
 }
@@ -530,83 +615,73 @@ export default async function HomePage() {
   return (
     <main className="min-h-dvh bg-stone-50 text-stone-900">
       <JsonLd t={t} />
-      {/* Navigation: fixed, blends with whatever is beneath it (ivory page or ink letters). */}
-      <header className="fixed inset-x-0 top-0 z-30 text-stone-50 mix-blend-difference">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5">
+
+      <header className="sticky top-0 z-30 border-b border-stone-900/[0.07] bg-stone-50">
+        <div className={`${cls.wrap} flex h-16 items-center justify-between gap-6`}>
           <Link href="/" aria-label={BRAND.name}>
-            <BrandLogo className="text-base" markClassName="h-6 w-6" />
+            <BrandLogo className="text-base" markClassName="h-5 w-5" />
           </Link>
-          <nav className="hidden items-center gap-8 text-sm md:flex">
+          <nav className="hidden items-center gap-7 text-[14px] text-stone-600 lg:flex">
             {NAV.map((n) => (
-              <a key={n.href} href={n.href} className="opacity-80 transition hover:opacity-100">
+              <a key={n.href} href={n.href} className="transition-colors hover:text-stone-900">
                 {t(n.label)}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher tone="dark" />
-            <Link href="/login" className="rounded-full border border-current px-4 py-1.5 text-sm transition hover:bg-stone-50 hover:text-stone-900">
+          <div className="flex items-center gap-4">
+            <LanguageSwitcher />
+            <Link
+              href="/login"
+              className="inline-flex h-9 items-center rounded-[8px] bg-stone-900 px-4 text-[14px] font-medium text-stone-50 transition-colors hover:bg-stone-800"
+            >
               {t("Giriş")}
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Hero: pinned stage; scrolling flies into the "i" of the wordmark. */}
-      <HeroFlyThrough>
-        <div className="mx-auto flex h-full max-w-6xl flex-col justify-end px-6 pt-24 pb-12">
-
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-xl">
-              {/* The page's single H1: what Mira does, in the words people search for. */}
-              <h1 className="text-lg leading-snug font-normal tracking-[-0.01em] sm:text-xl">
-                <span className="sr-only">{BRAND.name}: </span>
-                {t("Her etkinliğin fotoğrafları ve videoları, tek bir QR kodla.")}
-              </h1>
-              <p className="mt-1.5 text-[13px] leading-relaxed font-light opacity-70">{t("Düğünden konferansa, doğum gününden festivale; misafirleriniz uygulama indirmeden paylaşır.")}</p>
-              {/* The meaning of the name: one quiet, hairline-weight line. */}
-              <p className="mt-4 text-[12px] leading-relaxed font-light tracking-[0.02em] opacity-55">
-                <span className="font-normal">mīrus / mīra</span>
-                <span className="mx-2.5 opacity-60">:</span>
-                {t("hayranlık uyandıran, harika, olağanüstü ve mucizevi")}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-6">
-              <Link
-                href="/login"
-                className="inline-flex items-center gap-2 rounded-full bg-stone-50 px-7 py-3 text-sm text-black transition hover:opacity-85"
-              >
-                {t("Albümünüzü oluşturun")}
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-              </Link>
-              <a href="#nasil-calisir" className="text-sm underline-offset-4 hover:underline">
-                {t("Nasıl çalışır?")}
-              </a>
-            </div>
+      {/* Hero: what Mira does on the left; the table card and the album it fills on the right. */}
+      <section className={`${cls.wrap} grid items-center gap-12 pt-12 pb-24 sm:pt-16 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:py-16`}>
+        <div className="mira-rise">
+          <h1 className="font-brand text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[4rem]">
+            <span className="sr-only">{BRAND.name}: </span>
+            {t("Her etkinliğin fotoğrafları ve videoları, tek bir QR kodla")}
+          </h1>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-stone-600">
+            {t("Düğünden konferansa, doğum gününden festivale; misafirleriniz uygulama indirmeden paylaşır.")}
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link href="/login" className={cls.primary}>
+              {t("Albümünüzü oluşturun")}
+            </Link>
+            <a href="#nasil-calisir" className={cls.textLink}>
+              {t("Nasıl çalışır")}
+            </a>
           </div>
         </div>
-      </HeroFlyThrough>
+        <HeroTable t={t} />
+      </section>
 
       {/* How it works */}
-      <section id="nasil-calisir" className="scroll-mt-20 bg-stone-900 text-stone-50">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-          <SectionHead title={t("Üç adım. Hepsi bu.")} dark />
-          <ol className="grid gap-px overflow-hidden border border-stone-700 bg-stone-700 md:grid-cols-3">
+      <section id="nasil-calisir" className="scroll-mt-16 bg-stone-900 text-stone-50">
+        <div className={`${cls.wrap} ${cls.section}`}>
+          <SectionHead title={t("Üç adımda hazır")} dark />
+          <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="bg-stone-900 p-8">
-                <p className="font-brand text-7xl text-stone-500">{i + 1}</p>
-                <h3 className="mt-8 font-brand text-2xl">{t(s.title)}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-stone-400">{t(s.text)}</p>
+              <li key={s.title} className="border-t border-stone-700 pt-6">
+                <p className="text-sm text-stone-500 tabular-nums">{i + 1}</p>
+                <h3 className="mt-6 text-xl font-medium">{t(s.title)}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-stone-400">{t(s.text)}</p>
               </li>
             ))}
           </ol>
-          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-20 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {CALLOUTS.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="flex gap-4">
-                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-stone-400" strokeWidth={1.4} />
+              <div key={title} className="flex gap-3">
+                <Icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-stone-500" strokeWidth={1.5} />
                 <div>
-                  <p className="text-sm text-stone-50">{t(title)}</p>
-                  <p className="mt-1 text-sm text-stone-400">{t(text)}</p>
+                  <p className="text-[15px] text-stone-50">{t(title)}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-stone-400">{t(text)}</p>
                 </div>
               </div>
             ))}
@@ -615,31 +690,24 @@ export default async function HomePage() {
       </section>
 
       {/* Built for every event */}
-      <section id="etkinlikler" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24 sm:py-32">
+      <section id="etkinlikler" className={`${cls.wrap} ${cls.section} scroll-mt-16`}>
         <SectionHead
-          title={t("Her etkinlik için.")}
+          title={t("Her etkinliğe göre hazırlanır")}
           text={t("Etkinlik türünü seçin; tema, görevler ve misafir sayfası ona göre hazırlansın. Gerisini dilediğiniz gibi değiştirin.")}
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {OCCASIONS.map((occasion) => {
             const { icon: Icon, title, text, chips } = occasion;
             return (
-              <article
-                key={title}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_32px_64px_-36px_rgba(28,27,24,0.5)]"
-              >
+              <article key={title} className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white">
                 <EventScreen occasion={occasion} t={t} />
-                <div className="flex flex-1 flex-col gap-3 p-6">
-                  <Icon className="h-5 w-5 text-stone-400" strokeWidth={1.4} />
-                  <h3 className="font-brand text-2xl leading-tight">{t(title)}</h3>
+                <div className="flex flex-1 flex-col gap-2 p-5">
+                  <div className="flex items-center gap-2.5">
+                    <Icon className="h-[18px] w-[18px] shrink-0 text-stone-500" strokeWidth={1.5} />
+                    <h3 className={cls.h3}>{t(title)}</h3>
+                  </div>
                   <p className="flex-1 text-sm leading-relaxed text-stone-600">{t(text)}</p>
-                  <ul className="flex flex-wrap gap-1.5 pt-1">
-                    {chips.map((chip) => (
-                      <li key={chip} className="rounded-full border border-stone-200 px-2.5 py-1 text-[11px] text-stone-600">
-                        {t(chip)}
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="pt-2 text-[13px] text-stone-500">{chips.map((chip) => t(chip)).join(", ")}</p>
                 </div>
               </article>
             );
@@ -648,67 +716,54 @@ export default async function HomePage() {
       </section>
 
       {/* Guest experience */}
-      <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-        <SectionHead title={t("Misafiriniz için otuz saniye.")}
-          text={t("Kartı gördüğü andan albümü açtığı ana kadar her şey akıp gider.")}
-        />
-        <div className="grid gap-16 md:grid-cols-[1fr_1fr]">
-          <ol className="border-t border-stone-200">
-            {GUEST_JOURNEY.map((s, i) => (
-              <li key={s.title} className="flex gap-6 border-b border-stone-200 py-6">
-                <span className="w-6 shrink-0 pt-1 text-sm text-stone-400 tabular-nums">{i + 1}</span>
-                <div>
-                  <h3 className="font-brand text-2xl">{t(s.title)}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-stone-600">{t(s.text)}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <figure className="flex flex-col justify-center gap-12 md:pl-8">
+      <section className="border-t border-stone-200">
+        <div className={`${cls.wrap} ${cls.section}`}>
+          <SectionHead title={t("Misafiriniz için otuz saniye")} text={t("Kartı gördüğü andan albümü açtığı ana kadar her şey akıp gider.")} />
+          <div className="grid items-center gap-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <ol className="border-t border-stone-200">
+              {GUEST_JOURNEY.map((s, i) => (
+                <li key={s.title} className="flex gap-5 border-b border-stone-200 py-5">
+                  <span className="w-5 shrink-0 pt-px text-sm text-stone-400 tabular-nums">{i + 1}</span>
+                  <div>
+                    <h3 className={cls.h3}>{t(s.title)}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-stone-600">{t(s.text)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
             <PhoneMock t={t} />
-            <blockquote className="font-brand text-3xl leading-snug text-stone-800 sm:text-4xl">
-              {t("“En güzel kareler çoğu zaman misafirlerin telefonunda kalır. Onlara ulaşmanın yolu, paylaşmayı zahmetsiz kılmaktan geçer.”")}
-            </blockquote>
-            <figcaption className="-mt-6 text-sm text-stone-500">{t("{brand} ilkesi", { brand: BRAND.name })}</figcaption>
-          </figure>
+          </div>
         </div>
       </section>
 
       {/* Cards */}
-      <section className="border-t border-stone-200 bg-stone-100/60">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-          <SectionHead title={t("Masada sessiz bir davet.")}
+      <section className="border-t border-stone-200 bg-stone-100">
+        <div className={`${cls.wrap} ${cls.section}`}>
+          <SectionHead
+            title={t("Masada sessiz bir davet")}
             text={t("Etkinlik türünüze göre önerilen şablonlarla başlayın: düğün masasından konferans salonuna, masa kartı, giriş panosu ya da sadece QR; hepsi baskıya hazır.")}
           />
-          {/* A tabletop: linen surface, three tent cards in the real template palettes. */}
-          <div
-            className="relative overflow-hidden rounded-[2rem] px-6 pt-14 pb-20 sm:px-12"
-            style={{
-              background:
-                "radial-gradient(120% 80% at 50% 0%, #fdfbf7 0%, #efe8dc 55%, #e2d8c8 100%), repeating-linear-gradient(90deg, rgba(0,0,0,0.015) 0 2px, transparent 2px 5px)",
-              backgroundBlendMode: "multiply",
-            }}
-            aria-hidden
-          >
-            <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/[0.06] to-transparent" />
+          {/* A tabletop in daylight: three tent cards in the real template palettes. */}
+          <div className="relative overflow-hidden rounded-2xl bg-[#dfe0dd] px-6 pt-14 pb-20 sm:px-12" aria-hidden>
+            <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/[0.05] to-transparent" />
             <div className="relative mx-auto grid max-w-3xl grid-cols-3 items-end gap-4 sm:gap-10">
-              <div className="-rotate-[4deg] transition duration-500 hover:rotate-0">
+              <div className="-rotate-[3deg]">
                 <TentCard variant="wedding" t={t} />
               </div>
-              <div className="-translate-y-6 transition duration-500 hover:-translate-y-8">
+              <div className="-translate-y-4">
                 <TentCard variant="party" t={t} />
               </div>
-              <div className="rotate-[3deg] transition duration-500 hover:rotate-0">
+              <div className="rotate-[2deg]">
                 <TentCard variant="corporate" t={t} />
               </div>
             </div>
           </div>
-          <div className="mt-20 grid gap-px overflow-hidden border border-stone-200 bg-stone-200 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
             {CARD_OPTIONS.map((o) => (
-              <div key={o.title} className="bg-stone-50 p-8">
-                <p className="text-xs text-stone-500">{t(o.note)}</p>
-                <h3 className="mt-4 font-brand text-2xl">{t(o.title)}</h3>
+              <div key={o.title} className="border-t border-stone-300 py-6">
+                <h3 className={cls.h3}>{t(o.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-stone-600">{t(o.text)}</p>
+                <p className="mt-3 text-[13px] text-stone-500">{t(o.note)}</p>
               </div>
             ))}
           </div>
@@ -716,12 +771,12 @@ export default async function HomePage() {
       </section>
 
       {/* Features */}
-      <section id="ozellikler" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24 sm:py-32">
-        <SectionHead title={t("Gereken her şey, fazlası değil.")} />
-        <div className="grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+      <section id="ozellikler" className={`${cls.wrap} ${cls.section} scroll-mt-16`}>
+        <SectionHead title={t("Gereken her şey, fazlası değil")} />
+        <div className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
-            <div key={f.title} className="border-t border-stone-200 py-6">
-              <h3 className="font-brand text-2xl">{t(f.title)}</h3>
+            <div key={f.title} className="border-t border-stone-200 py-5">
+              <h3 className={cls.h3}>{t(f.title)}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{t(f.text)}</p>
             </div>
           ))}
@@ -729,24 +784,23 @@ export default async function HomePage() {
       </section>
 
       {/* Invitations & RSVP */}
-      <section id="davetiye" className="scroll-mt-20 border-t border-stone-200 bg-[#f3efe7]">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-          <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr]">
+      <section id="davetiye" className="scroll-mt-16 border-t border-stone-200 bg-white">
+        <div className={`${cls.wrap} ${cls.section}`}>
+          <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
             <div>
-              <p className="text-xs tracking-[0.25em] text-stone-500 uppercase">{t("Yeni · Davetiye & LCV")}</p>
-              <h2 className="mt-4 font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Davetiyeden masaya, tek yerde.")}</h2>
-              <p className="mt-5 max-w-xl leading-relaxed text-stone-600">
+              <h2 className={cls.h2}>{t("Davetiyeden masaya, tek yerde")}</h2>
+              <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-stone-600">
                 {t("Kişiye özel dijital davetiyenizi gönderin; yanıtlar kendiliğinden gelsin, Drive’daki tabloya yazılsın ve oturma planınıza dökülsün.")}
               </p>
-              <Link href="/davetiye" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-stone-900 underline-offset-4 hover:underline">
-                {t("Davetiye şablonlarını görün")} <ArrowRight className="h-4 w-4" />
+              <Link href="/davetiye" className={`mt-6 inline-block ${cls.textLink}`}>
+                {t("Davetiye şablonlarını görün")}
               </Link>
-              <ol className="mt-8 space-y-0">
+              <ol className="mt-10">
                 {INVITE_STEPS.map((s, i) => (
-                  <li key={s.title} className="flex gap-5 border-t border-stone-300/70 py-5">
-                    <span className="font-brand text-3xl leading-none text-stone-400 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <li key={s.title} className="flex gap-5 border-t border-stone-200 py-5">
+                    <span className="w-5 shrink-0 pt-px text-sm text-stone-400 tabular-nums">{i + 1}</span>
                     <div>
-                      <h3 className="font-brand text-2xl">{t(s.title)}</h3>
+                      <h3 className={cls.h3}>{t(s.title)}</h3>
                       <p className="mt-1 text-sm leading-relaxed text-stone-600">{t(s.text)}</p>
                     </div>
                   </li>
@@ -759,18 +813,17 @@ export default async function HomePage() {
       </section>
 
       {/* Seating planner */}
-      <section id="oturma-plani" className="scroll-mt-20 border-t border-stone-200 bg-stone-100/60">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 sm:py-32 lg:grid-cols-2">
+      <section id="oturma-plani" className="scroll-mt-16 border-t border-stone-200">
+        <div className={`${cls.wrap} ${cls.section} grid items-center gap-14 lg:grid-cols-2`}>
           <div>
-            <p className="text-xs tracking-[0.25em] text-stone-500 uppercase">{t("Oturma planı")}</p>
-            <h2 className="mt-4 font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Herkes doğru masada.")}</h2>
-            <p className="mt-5 max-w-xl leading-relaxed text-stone-600">
+            <h2 className={cls.h2}>{t("Herkes doğru masada")}</h2>
+            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-stone-600">
               {t("Davetli listenizden salon planına, tek bir yerde. Masaları yerleştirin, misafirleri sürükleyin; plan siz çalıştıkça kaydedilir.")}
             </p>
             <div className="mt-10 grid gap-x-10 sm:grid-cols-2">
               {SEATING_POINTS.map((p) => (
                 <div key={p.title} className="border-t border-stone-200 py-5">
-                  <h3 className="font-brand text-2xl">{t(p.title)}</h3>
+                  <h3 className={cls.h3}>{t(p.title)}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{t(p.text)}</p>
                 </div>
               ))}
@@ -781,28 +834,28 @@ export default async function HomePage() {
       </section>
 
       {/* After the event */}
-      <section className="border-t border-stone-200 bg-stone-100/60">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-          <SectionHead
-            title={t("Etkinlik bitince de bitmez.")}
-            text={t("Kareler toplandıktan sonra onları paylaşmanın, saklamanın ve ölçmenin en kolay yolu.")}
-          />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="border-t border-stone-200 bg-stone-100">
+        <div className={`${cls.wrap} ${cls.section} grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
+          <SectionHead title={t("Etkinlik bitince de bitmez")} text={t("Kareler toplandıktan sonra onları paylaşmanın, saklamanın ve ölçmenin en kolay yolu.")} />
+          <div className="grid gap-x-10 sm:grid-cols-2">
             {AFTER_EVENT.map(({ icon: Icon, title, text }) => (
-              <article key={title} className="flex flex-col gap-4 rounded-3xl border border-stone-200 bg-white p-6">
-                <Icon className="h-5 w-5 text-stone-400" strokeWidth={1.4} />
-                <h3 className="font-brand text-2xl leading-tight">{t(title)}</h3>
-                <p className="text-sm leading-relaxed text-stone-600">{t(text)}</p>
-              </article>
+              <div key={title} className="flex gap-3 border-t border-stone-300 py-6">
+                <Icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-stone-500" strokeWidth={1.5} />
+                <div>
+                  <h3 className={cls.h3}>{t(title)}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{t(text)}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Comparison */}
-      <section id="karsilastirma" className="scroll-mt-20 border-t border-stone-200 bg-white">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-          <SectionHead title={t("Neden {brand}?", { brand: BRAND.name })}
+      <section id="karsilastirma" className="scroll-mt-16 border-t border-stone-200 bg-white">
+        <div className={`${cls.wrap} ${cls.section}`}>
+          <SectionHead
+            title={t("Neden {brand}?", { brand: BRAND.name })}
             text={t("Paylaşmak ne kadar kolaysa, albüm o kadar dolu olur. Farkı yaratan, aradaki engelleri kaldırmak.")}
           />
           <div className="-mx-6 overflow-x-auto px-6">
@@ -810,7 +863,7 @@ export default async function HomePage() {
               <thead>
                 <tr className="border-b border-stone-900">
                   <th className="py-4 pr-6 font-normal text-stone-500" />
-                  <th className="py-4 pr-6 font-brand text-2xl font-normal">{BRAND.name}</th>
+                  <th className="py-4 pr-6 font-brand text-2xl font-medium">{BRAND.name}</th>
                   <th className="py-4 pr-6 font-normal text-stone-500">{t("Fotoğraf uygulamaları")}</th>
                   <th className="py-4 font-normal text-stone-500">{t("Paylaşılan albümler")}</th>
                 </tr>
@@ -821,10 +874,10 @@ export default async function HomePage() {
                     <th scope="row" className="py-4 pr-6 font-normal text-stone-600">
                       {t(r.label)}
                     </th>
-                    <td className="py-4 pr-6">
+                    <td className="bg-stone-50 px-4 py-4">
                       <CompareCell value={r.mira} strong t={t} />
                     </td>
-                    <td className="py-4 pr-6">
+                    <td className="py-4 pr-6 pl-4">
                       <CompareCell value={r.apps} t={t} />
                     </td>
                     <td className="py-4">
@@ -839,54 +892,48 @@ export default async function HomePage() {
       </section>
 
       {/* Pricing: Pro creates and manages events; free accounts keep using what they have */}
-      <section id="paketler" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24 sm:py-32">
+      <section id="paketler" className={`${cls.wrap} ${cls.section} scroll-mt-16`}>
         <SectionHead
-          title={t("Pro ile etkinliğinizi kurun.")}
+          title={t("Pro ile etkinliğinizi kurun")}
           text={t("Tüm özellikler Pro pakette. Misafir, kare ya da süre sınırı yok; dosyalarınız kendi Google Drive’ınızda.")}
         />
-        <div className="flex flex-col gap-10 rounded-3xl bg-stone-900 p-8 text-stone-50 sm:p-12">
-          <div>
-            <p className="inline-flex items-center gap-1.5 text-sm text-stone-400">
-              <Sparkles className="h-4 w-4" strokeWidth={1.5} /> Pro
-            </p>
-            <p className="mt-4 font-brand text-5xl leading-tight sm:text-6xl">{t("Her şey dahil")}</p>
-            <p className="mt-3 text-sm text-stone-400">{t("Etkinlik oluşturun, ayarlarını yönetin ve tüm araçları kullanın.")}</p>
+        <div className="grid gap-12 rounded-2xl bg-stone-900 p-8 text-stone-50 sm:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div className="flex flex-col">
+            <p className="text-sm text-stone-400">Pro</p>
+            <p className="mt-3 font-brand text-5xl leading-tight">{t("Her şey dahil")}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-stone-400">{t("Etkinlik oluşturun, ayarlarını yönetin ve tüm araçları kullanın.")}</p>
+            <div className="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-10">
+              <Link href="/iletisim?kaynak=pro" className={cls.primaryOnDark}>
+                {t("Pro için iletişime geçin")}
+              </Link>
+              <Link href="/login" className={cls.secondaryOnDark}>
+                {t("Giriş yapın")}
+              </Link>
+            </div>
           </div>
-          <ul className="grid content-start gap-x-10 gap-y-3.5 text-sm text-stone-200 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid content-start gap-x-8 gap-y-3.5 text-[15px] text-stone-200 sm:grid-cols-2">
             {INCLUDED.map((i) => (
               <li key={i} className="flex gap-3">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" strokeWidth={1.75} />
+                <Check className="mt-1 h-4 w-4 shrink-0 text-amber-300" strokeWidth={1.75} />
                 {t(i)}
               </li>
             ))}
           </ul>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/iletisim?kaynak=pro"
-              className="inline-flex items-center gap-2 rounded-full bg-stone-50 px-7 py-3 text-sm text-stone-900 transition hover:bg-stone-200"
-            >
-              {t("Pro için iletişime geçin")}
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </Link>
-            <Link href="/login" className="inline-flex items-center gap-2 rounded-full border border-stone-600 px-7 py-3 text-sm text-stone-100 transition hover:border-stone-300">
-              {t("Giriş yapın")}
-            </Link>
-          </div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section id="sss" className="scroll-mt-20 border-t border-stone-200 bg-white">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:py-32 md:grid-cols-[1fr_1.6fr]">
-          <SectionHead title={t("Merak edilenler.")} />
+      <section id="sss" className="scroll-mt-16 border-t border-stone-200 bg-white">
+        <div className={`${cls.wrap} ${cls.section} grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]`}>
+          <SectionHead title={t("Merak edilenler")} />
           <div className="border-t border-stone-200">
             {FAQ.map((f) => (
               <details key={f.q} className="group border-b border-stone-200">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-stone-900 [&::-webkit-details-marker]:hidden">
-                  <span className="font-brand text-2xl">{t(f.q)}</span>
-                  <Plus className="h-4 w-4 shrink-0 text-stone-400 transition group-open:rotate-45" strokeWidth={1.5} />
+                  <span className="text-[17px] font-medium">{t(f.q)}</span>
+                  <Plus className="h-4 w-4 shrink-0 text-stone-500 transition-transform duration-200 ease-out group-open:rotate-45" strokeWidth={1.5} />
                 </summary>
-                <p className="pb-6 text-sm leading-relaxed text-stone-600">{t(f.a)}</p>
+                <p className="max-w-2xl pb-6 text-[15px] leading-relaxed text-stone-600">{t(f.a)}</p>
               </details>
             ))}
           </div>
@@ -895,34 +942,33 @@ export default async function HomePage() {
 
       {/* Final CTA */}
       <section className="bg-stone-900 text-stone-50">
-        <div className="mx-auto flex max-w-4xl flex-col items-center px-6 py-28 text-center sm:py-36">
-          <BrandMark className="h-8 w-8 text-stone-500" />
-          <h2 className="mt-10 font-brand text-5xl leading-[1.05] sm:text-6xl">
-            {t("Hiçbir an kaybolmasın.")}
-          </h2>
-          <p className="mt-6 max-w-md text-stone-400">{t("Albümünüzü dakikalar içinde kurun; gerisini misafirleriniz tamamlasın.")}</p>
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-2 rounded-full bg-stone-50 px-7 py-3 text-sm text-stone-900 transition hover:bg-stone-200"
-            >
+        <div className={`${cls.wrap} grid items-end gap-10 py-24 sm:py-32 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]`}>
+          <div>
+            <h2 className="font-brand text-5xl leading-[1.05] sm:text-6xl">{t("Hiçbir an kaybolmasın")}</h2>
+            <p className="mt-6 max-w-md text-[17px] leading-relaxed text-stone-400">{t("Albümünüzü dakikalar içinde kurun; gerisini misafirleriniz tamamlasın.")}</p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <Link href="/login" className={cls.primaryOnDark}>
               {t("Albümünüzü oluşturun")}
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
-            <Link href="/iletisim?kaynak=ana-sayfa" className="inline-flex items-center gap-2 rounded-full border border-stone-600 px-7 py-3 text-sm text-stone-100 transition hover:border-stone-300">
+            <Link href="/iletisim?kaynak=ana-sayfa" className={cls.secondaryOnDark}>
               {t("Detaylı bilgi için iletişime geçin")}
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="bg-stone-900 text-stone-400">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-stone-800 px-6 py-8 text-xs sm:flex-row">
-          <BrandLogo className="text-sm text-stone-200" markClassName="h-5 w-5" />
-          <nav className="flex gap-6">
+        <div className={`${cls.wrap} flex flex-col gap-8 border-t border-stone-800 py-10 text-[13px] md:flex-row md:items-start md:justify-between`}>
+          <div>
+            <BrandLogo className="text-sm text-stone-200" markClassName="h-4 w-4" />
+            <p className="mt-3 max-w-xs leading-relaxed text-stone-500">
+              <span lang="la">mīrus, mīra</span>: {t("hayranlık uyandıran, harika, olağanüstü ve mucizevi")}
+            </p>
+          </div>
+          <nav className="flex flex-wrap gap-x-6 gap-y-2">
             {NAV.map((n) => (
-              <a key={n.href} href={n.href} className="transition hover:text-stone-100">
+              <a key={n.href} href={n.href} className="transition-colors hover:text-stone-100">
                 {t(n.label)}
               </a>
             ))}

@@ -72,7 +72,7 @@ export function ReportPanel({ event }: { event: HostEventDto }) {
       ctx.font = "500 20px system-ui, sans-serif";
       ctx.fillText(t("KATILIM RAPORU"), m, y);
       y += 52;
-      ctx.fillStyle = "#1c1b18";
+      ctx.fillStyle = "#17181a";
       ctx.font = "400 52px Georgia, serif";
       ctx.fillText(title, m, y, w - m * 2 - 280);
       y += 36;
@@ -87,11 +87,11 @@ export function ReportPanel({ event }: { event: HostEventDto }) {
       kpis.forEach(([label, value], i) => {
         const x = m + (i % 3) * (cw + 20);
         const top = y + Math.floor(i / 3) * 130;
-        ctx.fillStyle = "#f7f5f0";
+        ctx.fillStyle = "#f3f4f4";
         ctx.beginPath();
         ctx.roundRect(x, top, cw, 110, 18);
         ctx.fill();
-        ctx.fillStyle = "#1c1b18";
+        ctx.fillStyle = "#17181a";
         ctx.font = "600 44px system-ui, sans-serif";
         ctx.fillText(String(value), x + 24, top + 58);
         ctx.fillStyle = "#78736a";
@@ -101,7 +101,7 @@ export function ReportPanel({ event }: { event: HostEventDto }) {
       y += 290;
 
       // Hourly chart
-      ctx.fillStyle = "#1c1b18";
+      ctx.fillStyle = "#17181a";
       ctx.font = "600 24px system-ui, sans-serif";
       ctx.fillText(t("Saatlere göre yüklemeler"), m, y);
       y += 24;
@@ -111,7 +111,7 @@ export function ReportPanel({ event }: { event: HostEventDto }) {
       const bw = (w - m * 2) / Math.max(1, bars.length);
       bars.forEach((b, i) => {
         const bh = (b.count / max) * (chartH - 40);
-        ctx.fillStyle = b.hour === peak?.hour ? "#1c1b18" : "#cbc6bb";
+        ctx.fillStyle = b.hour === peak?.hour ? "#17181a" : "#c1c4c6";
         ctx.fillRect(m + i * bw + 3, y + chartH - 30 - bh, Math.max(2, bw - 6), bh);
         if (bars.length <= 12 || i % 2 === 0) {
           ctx.fillStyle = "#78736a";
@@ -127,7 +127,7 @@ export function ReportPanel({ event }: { event: HostEventDto }) {
       const colW = (w - m * 2 - 40) / 2;
       const list = (x: number, heading: string, rows: Array<[string, string]>) => {
         let ly = y;
-        ctx.fillStyle = "#1c1b18";
+        ctx.fillStyle = "#17181a";
         ctx.font = "600 24px system-ui, sans-serif";
         ctx.fillText(heading, x, ly);
         ly += 40;
@@ -152,7 +152,7 @@ export function ReportPanel({ event }: { event: HostEventDto }) {
 
       // Most loved photos
       if (report.topPhotos.length > 0) {
-        ctx.fillStyle = "#1c1b18";
+        ctx.fillStyle = "#17181a";
         ctx.font = "600 24px system-ui, sans-serif";
         ctx.fillText(t("En sevilen kareler"), m, y);
         y += 20;

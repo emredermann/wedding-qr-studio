@@ -66,12 +66,12 @@ const FAQ: Array<{ q: MsgKey; a: MsgKey }> = [
 export default async function InvitationsLandingPage() {
   const { t } = await getServerT();
   return (
-    <div className="min-h-dvh bg-[#f6f2ea] text-stone-900">
-      <header className="sticky top-0 z-30 border-b border-stone-200/70 bg-[#f6f2ea]/90 backdrop-blur">
+    <div className="min-h-dvh bg-stone-50 text-stone-900">
+      <header className="sticky top-0 z-30 border-b border-stone-200/70 bg-stone-50">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
           <Link href="/davetiye" className="flex items-center gap-2">
             <BrandLogo className="text-base" markClassName="h-7 w-7" />
-            <span className="rounded-full bg-stone-900 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white uppercase">{t("Davetiye")}</span>
+            <span className="rounded-md border border-stone-300 px-1.5 py-0.5 text-[11px] text-stone-600">{t("Davetiye")}</span>
           </Link>
           <nav className="hidden items-center gap-7 text-sm text-stone-600 md:flex">
             <a href="#sablonlar" className="hover:text-stone-900">{t("Şablonlar")}</a>
@@ -91,8 +91,7 @@ export default async function InvitationsLandingPage() {
       {/* Hero */}
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-14 pb-20 sm:pt-20 lg:grid-cols-[1fr_1.05fr]">
         <div>
-          <p className="text-xs tracking-[0.28em] text-stone-500 uppercase">{t("{brand} Davetiye", { brand: BRAND.name })}</p>
-          <h1 className="mt-5 font-brand text-6xl leading-[0.98] sm:text-7xl">{t("Davetiyeden masaya, tek yerde.")}</h1>
+          <h1 className="font-brand text-5xl leading-[1.02] sm:text-6xl">{t("Davetiyeden masaya, tek yerde.")}</h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-stone-600">
             {t("Kişiye özel dijital davetiyeler gönderin; yanıtlar kendiliğinden gelsin, Google Drive’daki tabloya yazılsın ve oturma planınıza dökülsün.")}
           </p>
@@ -126,11 +125,11 @@ export default async function InvitationsLandingPage() {
       <section id="nasil" className="scroll-mt-20 bg-stone-900 text-stone-50">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <h2 className="max-w-2xl font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Dört adımda, kâğıtsız.")}</h2>
-          <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-stone-700/60 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-stone-700/60 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
               <li key={s.title} className="bg-stone-900 p-7">
-                <span className="font-brand text-4xl text-stone-500 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-5 font-brand text-2xl">{t(s.title)}</h3>
+                <span className="text-sm text-stone-500 tabular-nums">{i + 1}</span>
+                <h3 className="mt-5 text-[17px] font-medium">{t(s.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-stone-400">{t(s.text)}</p>
               </li>
             ))}
@@ -145,7 +144,7 @@ export default async function InvitationsLandingPage() {
           {FEATURES.map(({ icon: Icon, title, text }) => (
             <div key={title} className="border-t border-stone-300/70 py-6">
               <Icon className="h-5 w-5 text-stone-500" />
-              <h3 className="mt-3 font-brand text-2xl">{t(title)}</h3>
+              <h3 className="mt-3 text-[17px] font-medium">{t(title)}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{t(text)}</p>
             </div>
           ))}
@@ -156,8 +155,7 @@ export default async function InvitationsLandingPage() {
       <section id="oturma" className="scroll-mt-20 border-t border-stone-200 bg-stone-100/70">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 lg:grid-cols-2">
           <div>
-            <p className="text-xs tracking-[0.25em] text-stone-500 uppercase">{t("Oturma planı")}</p>
-            <h2 className="mt-4 font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Herkes doğru masada.")}</h2>
+            <h2 className="font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Herkes doğru masada.")}</h2>
             <p className="mt-5 max-w-xl leading-relaxed text-stone-600">
               {t("“Katılıyorum” diyen herkes kişi kişi listenize düşer. Masaları çizin, misafirleri sürükleyin; yanıtı değişen olursa plan sizi uyarır.")}
             </p>
@@ -168,7 +166,7 @@ export default async function InvitationsLandingPage() {
 
       {/* Album upsell */}
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-stone-200 bg-white p-8">
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-stone-200 bg-white p-8">
           <div className="max-w-xl">
             <h2 className="font-brand text-3xl">{t("Düğün günü için de hazır.")}</h2>
             <p className="mt-2 text-sm leading-relaxed text-stone-600">

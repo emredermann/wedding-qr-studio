@@ -78,7 +78,7 @@ export function LoginForm() {
         <Link href="/" className="mb-8 flex items-center justify-center gap-2 text-stone-900">
           <BrandLogo showTagline tagline={t(BRAND.tagline)} className="text-xl" markClassName="h-12 w-12" />
         </Link>
-        <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
+        <div className="rounded-2xl border border-stone-200 bg-white p-6">
           <form onSubmit={submit} className="space-y-4" noValidate>
             <label className="block">
               <span className={ui.label}>{t("Kullanıcı adı")}</span>

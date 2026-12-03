@@ -9,7 +9,7 @@ import { useT } from "@/lib/i18n/provider";
 /** Small "PRO" pill next to a Pro feature's title. */
 export function ProBadge({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-0.5 rounded-full bg-stone-900 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-white uppercase ${className}`}>
+    <span className={`inline-flex items-center gap-0.5 rounded-full bg-stone-900 px-1.5 py-0.5 text-[9px] font-medium text-white ${className}`}>
       <Sparkles className="h-2.5 w-2.5" /> Pro
     </span>
   );

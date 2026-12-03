@@ -79,7 +79,7 @@ export function ContactForm({ source }: { source: string }) {
 
   if (done) {
     return (
-      <div className="rounded-3xl border border-stone-200 bg-white p-8 text-center">
+      <div className="rounded-2xl border border-stone-200 bg-white p-8 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
         <h2 className="mt-4 font-brand text-3xl">{t("Teşekkürler!")}</h2>
         <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-stone-600">
@@ -98,7 +98,7 @@ export function ContactForm({ source }: { source: string }) {
     );
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-4 rounded-3xl border border-stone-200 bg-white p-6 sm:p-8">
+    <form onSubmit={submit} noValidate className="space-y-4 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
       <label className="block">
         <span className={ui.label}>{t("Ad Soyad *")}</span>
         <input id="contact-fullName" value={form.fullName} onChange={set("fullName")} onBlur={blur("fullName")} required maxLength={CONTACT_LIMITS.name} autoComplete="name" aria-invalid={Boolean(fieldErrors.fullName)} aria-describedby="contact-fullName-error" className={fieldClass("fullName")} />

@@ -116,7 +116,7 @@ export function InvitationsApp({ eventId }: { eventId: string }) {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-stone-500 uppercase">{t("Düğün öncesi")}</p>
+          <p className="text-xs font-medium text-stone-500">{t("Düğün öncesi")}</p>
           <h1 className="font-serif text-3xl text-stone-900">{t("Davetiye & Oturma")}</h1>
           <p className="mt-1 text-sm text-stone-500">{data.event.coupleNames || data.event.title}</p>
         </div>

@@ -376,7 +376,7 @@ export function UploadPanel({
 
       {event.categories.length > 0 && (
         <div>
-          <p className="mb-2 text-xs font-semibold tracking-wide text-stone-500 uppercase">{t("Hangi an? (isteğe bağlı)")}</p>
+          <p className="mb-2 text-xs font-medium text-stone-500">{t("Hangi an? (isteğe bağlı)")}</p>
           <div className="flex flex-wrap gap-2">
             {[null, ...event.categories].map((cat) => (
               <button
@@ -400,7 +400,7 @@ export function UploadPanel({
 
       {event.challenges.length > 0 && (
         <div>
-          <p className="mb-2 text-xs font-semibold tracking-wide text-stone-500 uppercase">{t("Bir göreve katıl (isteğe bağlı)")}</p>
+          <p className="mb-2 text-xs font-medium text-stone-500">{t("Bir göreve katıl (isteğe bağlı)")}</p>
           <div className="flex flex-wrap gap-2">
             {event.challenges.map((c) => {
               const active = challengeId === c.id;
@@ -425,7 +425,7 @@ export function UploadPanel({
       )}
 
       <label className="block">
-        <span className="mb-2 block text-xs font-semibold tracking-wide text-stone-500 uppercase">{t("Anı notu (isteğe bağlı)")}</span>
+        <span className="mb-2 block text-xs font-medium text-stone-500">{t("Anı notu (isteğe bağlı)")}</span>
         <textarea
           value={note}
           onChange={(e) => setNote(e.target.value.slice(0, 500))}

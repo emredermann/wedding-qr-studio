@@ -33,23 +33,23 @@ export interface ThemeDef {
   dark: boolean;
 }
 
-/** Mira's own ivory-to-ink scale — identical to globals.css, so legacy events look exactly as before. */
+/** Mira's own paper-to-graphite scale — identical to globals.css, so "Minimal" events match the app. */
 const MIRA_SCALE: Scale = {
-  "50": "#f7f5f0",
-  "100": "#efece5",
-  "200": "#e2ded5",
-  "300": "#cbc6bb",
-  "400": "#a19c92",
-  "500": "#78736a",
-  "600": "#5a564f",
-  "700": "#44413b",
-  "800": "#2c2a26",
-  "900": "#1c1b18",
-  "950": "#111110",
+  "50": "#f3f4f4",
+  "100": "#e9eaeb",
+  "200": "#dadcdd",
+  "300": "#c1c4c6",
+  "400": "#979b9e",
+  "500": "#6b6f73",
+  "600": "#505357",
+  "700": "#3b3e41",
+  "800": "#26282a",
+  "900": "#17181a",
+  "950": "#0d0e0f",
 };
 
 export const THEMES: Record<ThemeId, ThemeDef> = {
-  minimal: { id: "minimal", name: "Minimal", accent: "#1f1d1a", scale: MIRA_SCALE, surface: "#ffffff", heading: "sans", dark: false },
+  minimal: { id: "minimal", name: "Minimal", accent: "#17181a", scale: MIRA_SCALE, surface: "#ffffff", heading: "sans", dark: false },
   elegant: {
     id: "elegant",
     name: "Zarif",
@@ -74,7 +74,7 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
   night: {
     id: "night",
     name: "Gece",
-    accent: "#6d4aff",
+    accent: "#b04a2b",
     // Inverted: "50" is the darkest background, "900" the lightest text.
     scale: {
       "50": "#0f0e15",

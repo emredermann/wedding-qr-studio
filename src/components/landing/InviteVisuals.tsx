@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, Sheet } from "lucide-react";
 
 import type { MsgKey, Vars } from "@/lib/i18n/translate";
 
@@ -19,9 +19,9 @@ export function InviteIllustration({ t }: { t: T }) {
   return (
     <div className="relative mx-auto h-[34rem] w-full max-w-[22rem] sm:max-w-[36rem]" aria-hidden>
       {/* Drive sheet */}
-      <div className="absolute top-8 right-0 hidden w-[17.5rem] rotate-[3deg] overflow-hidden sm:block rounded-xl border border-stone-200 bg-white shadow-[0_24px_50px_-28px_rgba(0,0,0,0.4)]">
+      <div className="absolute top-8 right-0 hidden w-[17.5rem] rotate-[2deg] overflow-hidden sm:block rounded-xl border border-stone-200 bg-white shadow-[0_8px_24px_rgba(23,24,26,0.08)]">
         <div className="flex items-center gap-2 border-b border-stone-100 bg-[#eef5ee] px-3 py-2 text-[11px] font-semibold text-[#2f6b3b]">
-          <span className="grid h-4 w-4 place-items-center rounded-sm bg-[#2f8f46] text-[8px] text-white">▦</span>
+          <Sheet className="h-3.5 w-3.5" strokeWidth={1.75} />
           {t("Davetiye Yanıtları")}
         </div>
         <table className="w-full text-left text-[10px] text-stone-700">
@@ -43,7 +43,7 @@ export function InviteIllustration({ t }: { t: T }) {
       </div>
 
       {/* Phone with the invitation */}
-      <div className="absolute top-0 left-0 w-[15.5rem] -rotate-[4deg] rounded-[2.4rem] bg-stone-900 p-2.5 shadow-[0_40px_70px_-30px_rgba(0,0,0,0.55)]">
+      <div className="absolute top-0 left-0 w-[15.5rem] -rotate-[2deg] rounded-[2.4rem] bg-stone-900 p-2.5 shadow-[0_40px_70px_-30px_rgba(0,0,0,0.55)]">
         <div className="overflow-hidden rounded-[1.9rem] bg-[#ece6da] px-3 pt-8 pb-5">
           <div className="relative rounded-[14px] bg-[#fbf8f1] px-4 pt-7 pb-6 text-center text-[#2b2620]">
             <div className="pointer-events-none absolute inset-2 rounded-[10px] border border-[#a08452]/60" />
@@ -72,7 +72,7 @@ export function InviteIllustration({ t }: { t: T }) {
       </div>
 
       {/* Reply notification */}
-      <div className="absolute right-0 bottom-10 flex w-[17rem] sm:right-4 items-center gap-3 rounded-2xl border border-stone-200 bg-white p-3.5 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.45)]">
+      <div className="absolute right-0 bottom-10 flex w-[17rem] sm:right-4 items-center gap-3 rounded-2xl border border-stone-200 bg-white p-3.5 shadow-[0_8px_24px_rgba(23,24,26,0.08)]">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-700">
           <Check className="h-4 w-4" />
         </span>
@@ -98,49 +98,49 @@ export function SeatingIllustration({ t }: { t: T }) {
             cx={Math.cos(a) * 52}
             cy={Math.sin(a) * 52}
             r={11}
-            fill={on ? "#2c2a26" : "#fff"}
-            stroke={on ? "#2c2a26" : "#a19c92"}
+            fill={on ? "#26282a" : "#fff"}
+            stroke={on ? "#26282a" : "#979b9e"}
             strokeWidth={1.5}
             strokeDasharray={on ? undefined : "3 3"}
           />
         );
       })}
-      <circle r={36} fill="#fff" stroke="#a19c92" strokeWidth={2} />
-      <text textAnchor="middle" y={4} fontSize={12} fontWeight={600} fill="#2c2a26">
+      <circle r={36} fill="#fff" stroke="#979b9e" strokeWidth={2} />
+      <text textAnchor="middle" y={4} fontSize={12} fontWeight={600} fill="#26282a">
         {label}
       </text>
     </g>
   );
   const masa = t("Masa");
   return (
-    <div className="rounded-3xl border border-stone-200 bg-white p-4 shadow-sm" aria-hidden>
+    <div className="rounded-2xl border border-stone-200 bg-white p-3" aria-hidden>
       <svg viewBox="0 0 520 400" className="h-auto w-full">
         <defs>
           <pattern id="landing-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#efeae0" strokeWidth={1} />
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e9eaeb" strokeWidth={1} />
           </pattern>
           <pattern id="landing-dance" width="24" height="24" patternUnits="userSpaceOnUse">
-            <rect width="24" height="24" fill="#f8f6f1" />
-            <rect width="12" height="12" fill="#efeae0" />
-            <rect x="12" y="12" width="12" height="12" fill="#efeae0" />
+            <rect width="24" height="24" fill="#f3f4f4" />
+            <rect width="12" height="12" fill="#e9eaeb" />
+            <rect x="12" y="12" width="12" height="12" fill="#e9eaeb" />
           </pattern>
         </defs>
-        <rect width="520" height="400" rx="16" fill="#fbfaf7" />
+        <rect width="520" height="400" rx="16" fill="#fafafa" />
         <rect width="520" height="400" rx="16" fill="url(#landing-grid)" />
         {/* head table */}
         <g transform="translate(260 52)">
           {[-75, -25, 25, 75].map((x) => (
-            <circle key={x} cx={x} cy={-24} r={11} fill="#2c2a26" />
+            <circle key={x} cx={x} cy={-24} r={11} fill="#26282a" />
           ))}
-          <rect x={-110} y={-12} width={220} height={34} rx={8} fill="#fff" stroke="#a19c92" strokeWidth={2} />
-          <text textAnchor="middle" y={9} fontSize={12} fontWeight={600} fill="#2c2a26">
+          <rect x={-110} y={-12} width={220} height={34} rx={8} fill="#fff" stroke="#979b9e" strokeWidth={2} />
+          <text textAnchor="middle" y={9} fontSize={12} fontWeight={600} fill="#26282a">
             {t("Baş masa")}
           </text>
         </g>
         {/* dance floor */}
-        <rect x={190} y={150} width={140} height={110} rx={4} fill="url(#landing-dance)" stroke="#b09d7d" strokeWidth={2} />
-        <text x={260} y={210} textAnchor="middle" fontSize={12} fontWeight={600} letterSpacing="0.08em" fill="#5a564f">
-          {t("Dans pisti").toLocaleUpperCase("tr-TR")}
+        <rect x={190} y={150} width={140} height={110} rx={4} fill="url(#landing-dance)" stroke="#979b9e" strokeWidth={2} />
+        <text x={260} y={210} textAnchor="middle" fontSize={12} fontWeight={500} fill="#505357">
+          {t("Dans pisti")}
         </text>
         {round(95, 170, `${masa} 1`, 8)}
         {round(95, 315, `${masa} 2`, 5)}

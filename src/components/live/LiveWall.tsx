@@ -327,7 +327,7 @@ export function LiveWall({ slug }: { slug: string }) {
       {current && (current.guestName || current.note || current.tableNo !== null) && (
         <div className="absolute top-8 left-8 max-w-[45vw] rounded-2xl bg-black/45 px-5 py-3 backdrop-blur-md">
           {isNew && (
-            <span className="mb-1 inline-block rounded-full px-2 py-0.5 text-xs font-bold tracking-wider uppercase" style={{ backgroundColor: accent }}>
+            <span className="mb-1 inline-block rounded-full px-2 py-0.5 text-xs font-mediumr" style={{ backgroundColor: accent }}>
               {t("Yeni")}
             </span>
           )}
@@ -363,7 +363,7 @@ export function LiveWall({ slug }: { slug: string }) {
       )}
       {sponsor && (
         <div key={sponsor.id} className="eqr-step-enter absolute bottom-8 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-2xl bg-white/90 px-5 py-3 text-stone-700 shadow-2xl">
-          <span className="text-[10px] font-semibold tracking-[0.2em] text-stone-400 uppercase">{event?.brand?.sponsorsLabel || t("Sponsorlar")}</span>
+          <span className="text-[10px] font-medium text-stone-400">{event?.brand?.sponsorsLabel || t("Sponsorlar")}</span>
           <img src={sponsor.logoUrl} alt={sponsor.name} className="h-10 max-w-[10rem] object-contain" />
         </div>
       )}
@@ -371,7 +371,7 @@ export function LiveWall({ slug }: { slug: string }) {
       {/* Challenge leaders */}
       {board && board.top.length > 0 && (
         <div className="absolute top-24 right-8 w-64 rounded-3xl bg-black/50 px-5 py-4 backdrop-blur-md">
-          <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-white/60 uppercase">{t("Görev liderleri")}</p>
+          <p className="mb-2 text-xs font-medium text-white/60">{t("Görev liderleri")}</p>
           <ol className="space-y-1.5">
             {board.top.slice(0, 3).map((entry) => (
               <li key={entry.rank} className="flex items-center gap-2 text-base">
