@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { contactConfirmationEmail, contactNotificationEmail, escapeHtml } from "../src/lib/contact/emails.ts";
+import { contactConfirmationEmail, contactNotificationEmail, escapeHtml, greetingName } from "../src/lib/contact/emails.ts";
 import { isCrossSite } from "../src/lib/api/same-origin.ts";
 import { contactFieldErrors, contactSchema, isPlausibleEmail, looksAutomated, suggestEmailFix } from "../src/lib/contact/schema.ts";
 import { csvCell } from "../src/lib/csv.ts";
@@ -70,11 +70,19 @@ describe("contact emails", () => {
   it("confirms in the person's language, greeting them by first name", () => {
     const tr = contactConfirmationEmail({ fullName: "Ayşe Yılmaz", lang: "tr" });
     assert.equal(tr.subject, "Talebinizi aldık");
-    assert.match(tr.text, /Merhaba Ayşe, Mira’ya ilginiz için teşekkür ederiz\. Bilgileriniz bize ulaştı; ekibimiz en kısa sürede sizinle iletişime geçecek\./);
+    assert.match(tr.text, /^Güzel bir başlangıç\n\nMerhaba Ayşe,\n\nMira’yı tercih ettiğiniz için teşekkür ederiz\. Bilgileriniz bize ulaştı\./);
+    assert.match(tr.text, /Saygılarımızla,\nMira Ekibi\n$/);
     assert.match(tr.html, /lang="tr"/);
     const en = contactConfirmationEmail({ fullName: "John Smith", lang: "en" });
-    assert.match(en.text, /^We’ve received your request/);
-    assert.match(en.text, /Hello John,/);
+    assert.match(en.text, /^A beautiful beginning\n\nHello John,/);
+  });
+
+  it("writes the greeting name in natural case", () => {
+    assert.equal(greetingName("TEST TESTER", "tr"), "Test");
+    assert.equal(greetingName("İREM KAYA", "tr"), "İrem");
+    assert.equal(greetingName("ışıl", "tr"), "Işıl");
+    assert.equal(greetingName("MARY-JANE O’NEIL", "en"), "Mary-Jane");
+    assert.equal(greetingName("McKenzie Lee", "en"), "McKenzie");
   });
 
   it("tells the team everything and escapes what people typed", () => {
