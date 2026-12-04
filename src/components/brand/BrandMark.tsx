@@ -9,9 +9,9 @@ export function BrandMark({ className = "h-7 w-7", variant = "line" }: { classNa
   if (variant === "tile") {
     return (
       <svg viewBox="0 0 64 64" className={`shrink-0 ${className}`} role="img" aria-label={BRAND.name}>
-        <rect width="64" height="64" rx="14" fill="#1C1B18" />
-        <circle cx="32" cy="32" r="16" fill="none" stroke="#F7F5F0" strokeWidth="1.8" />
-        <circle cx="43.3" cy="20.7" r="3.6" fill="#F7F5F0" />
+        <rect width="64" height="64" rx="14" fill="#17181A" />
+        <circle cx="32" cy="32" r="16" fill="none" stroke="#F3F4F4" strokeWidth="1.8" />
+        <circle cx="43.3" cy="20.7" r="3.6" fill="#F3F4F4" />
       </svg>
     );
   }
@@ -35,8 +35,8 @@ export function BrandLogo({ className = "", markClassName = "h-6 w-6", showTagli
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <BrandMark className={markClassName} />
       <span className="flex flex-col leading-none">
-        <span className="font-brand text-[1.6em] tracking-[0.01em]">{BRAND.name}</span>
-        {showTagline && <span className="mt-1.5 max-w-[15rem] text-[0.62em] leading-snug tracking-[0.02em] text-stone-500">{tagline}</span>}
+        <span className="font-brand text-[1.45em] font-[450] tracking-[-0.01em]">{BRAND.name}</span>
+        {showTagline && <span className="mt-1.5 max-w-[15rem] text-[0.62em] leading-snug text-stone-500">{tagline}</span>}
       </span>
     </span>
   );

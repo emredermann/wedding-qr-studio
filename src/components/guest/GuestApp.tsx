@@ -177,7 +177,7 @@ export function GuestApp({ slug }: { slug: string }) {
               <PresetIcon eventType={event.eventType} className={`h-7 w-7 ${event.eventType && event.eventType !== "wedding" ? "" : "fill-current"}`} />
             </span>
           )}
-          <p className="text-xs font-semibold tracking-[0.3em] text-stone-500 uppercase">{t("Hoş geldiniz")}</p>
+          <p className="text-xs font-medium text-stone-500">{t("Hoş geldiniz")}</p>
           <h1 className="mt-2 font-serif text-4xl leading-tight text-stone-900">{displayName}</h1>
           {dateText && <p className="mt-2 text-sm text-stone-600">{dateText}</p>}
           <p className="mt-5 text-sm leading-relaxed text-stone-700">
@@ -205,7 +205,7 @@ export function GuestApp({ slug }: { slug: string }) {
               {t("Başla")}
             </button>
             <p className="text-center text-[11px] text-stone-500">{t("Uygulama yok, üyelik yok. Sadece adınız.")}</p>
-            <p className="flex items-center justify-center gap-1.5 pt-6 text-[10px] tracking-[0.2em] text-stone-400 uppercase">
+            <p className="flex items-center justify-center gap-1.5 pt-6 text-[10px] text-stone-400">
               <BrandMark className="h-4 w-4" /> {t("{brand} ile", { brand: BRAND.name })}
             </p>
           </form>

@@ -35,7 +35,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const source = kaynak && /^[a-z0-9-]{1,40}$/.test(kaynak) ? kaynak : "iletisim";
 
   return (
-    <div className="min-h-dvh bg-[#f6f2ea] text-stone-900">
+    <div className="min-h-dvh bg-stone-50 text-stone-900">
       <header className="border-b border-stone-200/70">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
           <Link href="/" className="flex items-center gap-2" aria-label={BRAND.name}>
@@ -53,8 +53,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       {/* Phones: intro, form, then details. Desktop: intro + details left, form right. */}
       <main className="mx-auto grid max-w-6xl gap-x-12 gap-y-10 px-6 py-14 sm:py-20 lg:grid-cols-[1fr_1.05fr]">
         <section className="lg:col-start-1 lg:row-start-1">
-          <p className="text-xs tracking-[0.28em] text-stone-500 uppercase">{t("İletişim")}</p>
-          <h1 className="mt-4 font-brand text-5xl leading-[1.02] sm:text-6xl">{t("Detaylı bilgi için bize ulaşın.")}</h1>
+          {/* Visitors sent here from the sign-in screen want an account, so say that. */}
+          <h1 className="font-brand text-5xl leading-[1.04] sm:text-6xl">
+            {source === "giris" ? t("Hesabınızı birlikte açalım") : t("Detaylı bilgi için bize ulaşın.")}
+          </h1>
           <p className="mt-5 max-w-lg leading-relaxed text-stone-600">
             {t("{brand}, etkinliğinizin öncesinden sonrasına her şeyi tek yerde toplar. Formu doldurun; ihtiyacınızı dinleyelim, size uygun kurulumu birlikte planlayalım.", { brand: BRAND.name })}
           </p>
@@ -70,7 +72,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               <li key={title} className="flex gap-4 border-t border-stone-300/70 py-5">
                 <Icon className="mt-1 h-5 w-5 shrink-0 text-stone-500" />
                 <div>
-                  <h2 className="font-brand text-2xl">{t(title)}</h2>
+                  <h2 className="text-[17px] font-medium">{t(title)}</h2>
                   <p className="mt-1 text-sm leading-relaxed text-stone-600">{t(text)}</p>
                 </div>
               </li>

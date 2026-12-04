@@ -1,93 +1,117 @@
 @import "tailwindcss";
 
 /*
- * Mira brand palette — quiet, monochrome, restrained.
- * Components use Tailwind's `stone` (neutrals) and `amber` (accent) scales;
- * redefining them here re-skins the whole product:
- *   stone → warm ivory-to-ink greys, amber → a muted bronze used sparingly.
+ * Mira palette.
+ * World: the reception table at night, printed place cards, and the guest book
+ * signed in blue-black ink. Components use Tailwind's `stone` (neutrals) and
+ * `amber` (accent) scales; redefining them here re-skins the whole product:
+ *   stone → a cool paper-to-graphite ramp (low saturation, never cream),
+ *   amber → guest-book ink, a blue-black used for the primary action,
+ *           selection and the one figure that matters. Never as decoration.
+ * Colour richness lives in content (photos, cards), not in the chrome.
  */
 @theme {
-  --color-stone-50: #f7f5f0;
-  --color-stone-100: #efece5;
-  --color-stone-200: #e2ded5;
-  --color-stone-300: #cbc6bb;
-  --color-stone-400: #a19c92;
-  --color-stone-500: #78736a;
-  --color-stone-600: #5a564f;
-  --color-stone-700: #44413b;
-  --color-stone-800: #2c2a26;
-  --color-stone-900: #1c1b18;
-  --color-stone-950: #111110;
+  --color-stone-50: #f3f4f4;
+  --color-stone-100: #e9eaeb;
+  --color-stone-200: #dadcdd;
+  --color-stone-300: #c1c4c6;
+  --color-stone-400: #979b9e;
+  --color-stone-500: #6b6f73;
+  --color-stone-600: #505357;
+  --color-stone-700: #3b3e41;
+  --color-stone-800: #26282a;
+  --color-stone-900: #17181a;
+  --color-stone-950: #0d0e0f;
 
-  --color-amber-50: #f8f6f1;
-  --color-amber-100: #efeae0;
-  --color-amber-200: #dfd5c3;
-  --color-amber-300: #c9ba9f;
-  --color-amber-400: #b09d7d;
-  --color-amber-500: #9a8565;
-  --color-amber-600: #7f6d51;
-  --color-amber-700: #675841;
-  --color-amber-800: #4f4433;
-  --color-amber-900: #3d3428;
-  --color-amber-950: #231e17;
+  --color-amber-50: #eef1fa;
+  --color-amber-100: #dde3f5;
+  --color-amber-200: #bcc7ec;
+  --color-amber-300: #96a6df;
+  --color-amber-400: #6c80cf;
+  --color-amber-500: #4b60bd;
+  --color-amber-600: #3649a2;
+  --color-amber-700: #2b3b85;
+  --color-amber-800: #22306a;
+  --color-amber-900: #1b2754;
+  --color-amber-950: #111936;
 
   /* Card / input surface. White everywhere except inside a dark guest theme
      (see `themeCssVars` in src/lib/event-presets.ts). */
   --color-surface: #ffffff;
+
+  /* One easing curve for the whole product. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  --background: #f7f5f0;
-  --foreground: #1c1b18;
-  --event-primary: #1f1d1a;
+  --background: #f3f4f4;
+  --foreground: #17181a;
+  --event-primary: #17181a;
   --event-primary-fg: #ffffff;
-  --event-primary-soft: rgba(180, 83, 9, 0.12);
-  --event-primary-border: rgba(180, 83, 9, 0.24);
-  --event-bg: #fafaf9;
-  --event-text: #1c1917;
-  --event-surface: rgba(255, 255, 255, 0.92);
-  --event-surface-text: #1c1917;
-  --event-font: var(--font-geist-sans), system-ui, sans-serif;
+  --event-primary-soft: rgba(54, 73, 162, 0.1);
+  --event-primary-border: rgba(54, 73, 162, 0.22);
+  --event-bg: #f3f4f4;
+  --event-text: #17181a;
+  --event-surface: rgba(255, 255, 255, 0.94);
+  --event-surface-text: #17181a;
+  --event-font: var(--font-ui), system-ui, sans-serif;
   --event-radius: 9999px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  /* One typeface across the app: Geist. `font-serif` / `font-mono` resolve to it
-     too, so display headings and code share the same family. */
-  --font-mono: var(--font-geist-sans), system-ui, sans-serif;
-  --font-serif: var(--font-geist-sans), system-ui, sans-serif;
-  /* The only exception is the Mira wordmark (a logo, not running text). */
-  --font-brand: var(--font-display), "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-ui);
+  /* Interface face: Figtree. `font-serif` (large in-app headings) and
+     `font-mono` resolve to it too; figures use `tabular-nums`, not a mono costume. */
+  --font-mono: var(--font-ui), system-ui, sans-serif;
+  --font-serif: var(--font-ui), system-ui, sans-serif;
+  /* Display face (Newsreader, light): the wordmark and landing headlines only. */
+  --font-brand: var(--font-display), Georgia, "Times New Roman", serif;
 }
 
 ::selection {
-  background: #e2ded5;
-  color: #1c1b18;
+  background: #dde3f5;
+  color: #17181a;
 }
 
-/* Display headings: same typeface, medium weight and slightly tighter. */
+/* Keyboard focus: an ink ring, immediately, on every control. */
+:focus-visible {
+  outline: 2px solid #3649a2;
+  outline-offset: 2px;
+}
+
+:root {
+  caret-color: #3649a2;
+  accent-color: #17181a;
+}
+
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+/* In-app display headings: same typeface, medium weight and slightly tighter. */
 .font-serif {
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   font-feature-settings: "liga", "kern";
 }
 
 /* Guest themes with a display face (e.g. "Zarif"). `--font-serif` is inlined by
-   @theme, so the face is switched here; Instrument Serif has a single weight. */
+   @theme, so the face is switched here. */
 [data-eqr-heading="display"] .font-serif {
-  font-family: var(--font-display), "Instrument Serif", Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.005em;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 /* Mira wordmark and the landing page's display headings. */
 .font-brand {
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  font-feature-settings: "liga", "kern";
+  font-weight: 350;
+  letter-spacing: -0.015em;
+  font-feature-settings: "liga", "kern", "lnum";
+  text-wrap: balance;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -106,8 +130,19 @@ body {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-ui), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "kern", "calt";
   -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 @keyframes eqrFadeUp {
@@ -122,7 +157,7 @@ body {
 }
 
 .eqr-step-enter {
-  animation: eqrFadeUp 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: eqrFadeUp 260ms var(--ease-out) both;
 }
 
 .eqr-ambient-surface {
@@ -204,5 +239,38 @@ body {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/*
+ * Landing: guest photos in the album "develop" in, as a print does in the
+ * tray, as the album scrolls into view after the wordmark fly-through.
+ * Content is visible without it (reduced motion, no animation support).
+ */
+@keyframes miraDevelop {
+  from {
+    opacity: 0;
+    filter: brightness(1.8) saturate(0.2);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mira-develop {
+    animation: miraDevelop 900ms var(--ease-out) both;
+  }
+}
+
+/* Where supported, the photos develop as the album scrolls into view, one after another. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mira-develop {
+      animation-delay: 0s !important;
+      animation-timing-function: linear;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 8%) entry calc(40% + var(--i, 0) * 7%);
+    }
   }
 }

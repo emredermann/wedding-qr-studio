@@ -1112,7 +1112,7 @@ export function QrCardDesigner({
                 className={`relative rounded-xl border p-2 text-left text-xs font-medium ${template === id ? "border-stone-900 ring-2 ring-stone-900" : "border-stone-300"}`}
               >
                 {eventType && index < preset.qrRecommended && (
-                  <span className="absolute -top-2 right-2 rounded-full bg-stone-900 px-1.5 py-0.5 text-[9px] font-semibold tracking-wide text-white uppercase">{t("Önerilen")}</span>
+                  <span className="absolute -top-2 right-2 rounded-full bg-stone-900 px-1.5 py-0.5 text-[9px] font-medium text-white">{t("Önerilen")}</span>
                 )}
                 <span className="mb-1.5 flex h-8 items-center justify-center rounded-lg" style={{ backgroundColor: TEMPLATES[id].palette.background, color: TEMPLATES[id].palette.accent, border: `1px solid ${TEMPLATES[id].palette.accent}` }}>
                   {TEMPLATES[id].glyph ?? "♥"}

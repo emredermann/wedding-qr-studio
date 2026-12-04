@@ -148,7 +148,7 @@ export function HostEventApp({ eventId }: { eventId: string }) {
             <Mail className="h-5 w-5" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[11px] font-semibold tracking-wide text-stone-500 uppercase">{t("Düğün öncesi")}</span>
+            <span className="block text-[11px] font-medium text-stone-500">{t("Düğün öncesi")}</span>
             <span className="block text-sm font-semibold text-stone-900">{t("Davetiye & Oturma")}</span>
             <span className="block truncate text-xs text-stone-500">{t("Kişiye özel davetiye bağlantıları, katılım yanıtları ve oturma planı")}</span>
           </span>
@@ -228,7 +228,7 @@ function AlbumClosedCard({ event, onOpened, onMessage }: { event: HostEventDto; 
         <Images className="h-5 w-5" />
       </span>
       <span className="min-w-0 flex-1 basis-60">
-        <span className="block text-[11px] font-semibold tracking-wide text-stone-500 uppercase">{t("Düğün günü")}</span>
+        <span className="block text-[11px] font-medium text-stone-500">{t("Düğün günü")}</span>
         <span className="block text-sm font-semibold text-stone-900">{t("Fotoğraf albümü henüz açılmadı")}</span>
         <span className="block text-xs leading-relaxed text-stone-500">
           {needsDrive

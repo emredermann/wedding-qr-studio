@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Figtree, Newsreader } from "next/font/google";
 
 import { BRAND } from "@/lib/brand";
 import { LanguageProvider } from "@/lib/i18n/provider";
@@ -11,15 +11,20 @@ import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // latin-ext is required for Turkish letters (ğ, ş, İ, ı).
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Interface face: a soft, rounded grotesk that stays readable at 12px on phones.
+const ui = Figtree({
+  variable: "--font-ui",
   subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
-const display = Instrument_Serif({
+// Display face: a gentle reading serif with optical sizes, set light at large
+// sizes. The wordmark and landing headlines only (invitation templates use it
+// as "display" too). Variable weight, so 300–500 all come from one file.
+const display = Newsreader({
   variable: "--font-display",
   subsets: ["latin", "latin-ext"],
-  weight: "400",
+  axes: ["opsz"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -58,7 +63,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f7f5f0",
+  themeColor: "#f3f4f4",
 };
 
 export default async function RootLayout({
@@ -72,7 +77,7 @@ export default async function RootLayout({
   return (
     <html
       lang={lang}
-      className={`${geistSans.variable} ${display.variable} h-full antialiased`}
+      className={`${ui.variable} ${display.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col overflow-x-clip">
         <LanguageProvider initialLang={lang}>{children}</LanguageProvider>

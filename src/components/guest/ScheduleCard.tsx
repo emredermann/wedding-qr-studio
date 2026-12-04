@@ -108,7 +108,7 @@ export function ScheduleCard({
           )}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[11px] font-semibold tracking-wide text-stone-500 uppercase" style={onAir ? { color: "var(--accent)" } : undefined}>
+          <span className="block text-[11px] font-medium text-stone-500" style={onAir ? { color: "var(--accent)" } : undefined}>
             {head.eyebrow}
           </span>
           <span className="block truncate text-sm font-medium text-stone-900">{head.title}</span>
@@ -149,7 +149,7 @@ export function ScheduleCard({
                     <span className="text-xs tabular-nums text-stone-500">{item.time}</span>
                     <span className={`text-sm ${isCurrent ? "font-semibold" : ""} ${isPast ? "line-through decoration-stone-300" : ""}`}>{item.title}</span>
                     {isCurrent && (
-                      <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold text-white uppercase" style={{ backgroundColor: "var(--accent)" }}>
+                      <span className="rounded-full px-2 py-0.5 text-[10px] font-medium text-white" style={{ backgroundColor: "var(--accent)" }}>
                         {t("şimdi")}
                       </span>
                     )}

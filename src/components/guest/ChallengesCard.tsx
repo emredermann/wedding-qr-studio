@@ -43,7 +43,7 @@ export function ChallengesCard({
           <Target className="h-5 w-5" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[11px] font-semibold tracking-wide text-stone-500 uppercase">{t("Görevler")}</span>
+          <span className="block text-[11px] font-medium text-stone-500">{t("Görevler")}</span>
           <span className="block truncate text-sm font-medium text-stone-900">
             {allDone ? t("Hepsini tamamladınız! 🎉") : prominent ? t("Bir görev seçin, anı yakalayın") : t("{n} fotoğraf görevi", { n: challenges.length })}
           </span>
@@ -85,7 +85,7 @@ export function ChallengesCard({
 
       {open && board && (board.top.length > 0 || board.me) && (
         <div className="border-t border-stone-100 px-4 py-3">
-          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-stone-500 uppercase">
+          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-medium text-stone-500">
             <Trophy className="h-3.5 w-3.5" /> {t("Liderlik tablosu")}
           </p>
           {board.top.length > 0 && (

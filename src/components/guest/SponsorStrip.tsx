@@ -9,7 +9,7 @@ export function SponsorStrip({ brand, className = "" }: { brand: BrandDto | null
   if (!brand || brand.sponsors.length === 0) return null;
   return (
     <section className={`text-center ${className}`} aria-label={brand.sponsorsLabel || t("Sponsorlar")}>
-      <p className="mb-3 text-[10px] font-semibold tracking-[0.25em] text-stone-400 uppercase">{brand.sponsorsLabel || t("Sponsorlar")}</p>
+      <p className="mb-3 text-[10px] font-medium text-stone-400">{brand.sponsorsLabel || t("Sponsorlar")}</p>
       <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
         {brand.sponsors.map((s) => (
           <li key={s.id}>

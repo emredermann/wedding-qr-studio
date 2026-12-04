@@ -14,7 +14,7 @@ export function TemplateShowcase() {
   return (
     <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
       {INVITE_TEMPLATES.map((tpl, i) => (
-        <figure key={tpl} className="overflow-hidden rounded-3xl" style={{ background: TEMPLATE_LOOK[tpl].page }}>
+        <figure key={tpl} className="overflow-hidden rounded-2xl" style={{ background: TEMPLATE_LOOK[tpl].page }}>
           <div className="relative h-64 overflow-hidden sm:h-96">
             <div className="pointer-events-none absolute top-6 left-1/2 w-[26rem] origin-top -translate-x-1/2 scale-[0.4] sm:top-8 sm:scale-[0.62]">
               <InvitationCard

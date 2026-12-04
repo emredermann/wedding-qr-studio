@@ -89,7 +89,7 @@ export function HeroFlyThrough({ children }: { children: ReactNode }) {
         <div aria-hidden className="absolute inset-0 flex items-center justify-center pb-[14dvh]">
           <span
             ref={wordRef}
-            className="font-brand leading-none text-stone-900 select-none"
+            className="font-brand leading-none font-light text-stone-900 select-none"
             style={{ fontSize: "clamp(6rem, min(36vw, 52dvh), 46rem)" }}
           >
             M<span ref={iRef}>i</span>ra
