@@ -8,7 +8,8 @@ changing a colour, font or section, read this page.
 - **Product:** guests scan a printed QR card at an event and leave their photos and videos in the host's Google Drive, with no app to install. Invitations and seating sit in the same place.
 - **Character:** hospitable, exact, a little festive.
 - **World:** the reception table at night. Printed place cards, candlelight, and a guest book signed in blue-black ink.
-- **Moment:** the landing hero. A table card on a night table next to the album it fills, with photos that "develop" in as they arrive. It is the only place with rich colour. Everything around it stays quiet.
+- **Opening:** the "Mira" wordmark fly-through. Scrolling flies into the stem of the "i" until its ink fills the screen.
+- **Moment:** that ink becomes the night table. A table card stands next to the album it fills, and the photos "develop" in as the album scrolls into view. It is the only place with rich colour. Everything around it stays quiet.
 - **Signature:** frame numbers on guest photos (`128`, `127`…), like a contact sheet. They only appear where photos do.
 
 ## Tokens (`src/app/globals.css`)
@@ -24,13 +25,15 @@ changing a colour, font or section, read this page.
 - **Type:** Hanken Grotesk for the interface (400/500, 600 rarely). Brygada 1918 (`font-brand`) is for the wordmark and landing headlines only. Use sentence case everywhere: no tracked capitals or eyebrows above headings, and no trailing periods on headings.
 - **Radius:** 10px for controls, 16px (`rounded-2xl`) for cards and panels. Language pills and avatars are the only pills.
 - **Depth:** light, neutral shadows (`0 8px 24px rgba(23,24,26,.08)`). No coloured glow and no glass.
-- **Motion:** one curve (`--ease-out`, `cubic-bezier(0.22,1,0.36,1)`). The landing page has one entrance (`mira-rise`, `mira-develop`) and respects `prefers-reduced-motion`. Avoid `transition-all` and hover lifts.
+- **Motion:** one curve (`--ease-out`, `cubic-bezier(0.22,1,0.36,1)`). The landing page has the wordmark fly-through and the photo develop (`mira-develop`, scroll-driven where supported) and respects `prefers-reduced-motion`. Avoid `transition-all` and hover lifts.
+  The fly-through is the one deliberate scroll effect; do not add others.
 
 ## Do not
 
 Purple/blue gradients, gradient text, emoji as icons, `✨ New` badges,
 tracked-uppercase labels, eyebrows, 01/02/03 numbering for things that are
-not a sequence, made-up metrics or testimonials, scroll gimmicks.
+not a sequence, made-up metrics or testimonials, scroll effects beyond the
+fly-through.
 
 ## Open
 

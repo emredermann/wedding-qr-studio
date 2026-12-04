@@ -243,17 +243,10 @@ p {
 }
 
 /*
- * Landing: the one orchestrated entrance. The headline rises once; guest
- * photos in the hero album "develop" in, as a print does in the tray.
+ * Landing: guest photos in the album "develop" in, as a print does in the
+ * tray, as the album scrolls into view after the wordmark fly-through.
  * Content is visible without it (reduced motion, no animation support).
  */
-@keyframes miraRise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
 @keyframes miraDevelop {
   from {
     opacity: 0;
@@ -265,11 +258,19 @@ p {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mira-rise {
-    animation: miraRise 500ms var(--ease-out) both;
-  }
-
   .mira-develop {
     animation: miraDevelop 900ms var(--ease-out) both;
+  }
+}
+
+/* Where supported, the photos develop as the album scrolls into view, one after another. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mira-develop {
+      animation-delay: 0s !important;
+      animation-timing-function: linear;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 8%) entry calc(40% + var(--i, 0) * 7%);
+    }
   }
 }

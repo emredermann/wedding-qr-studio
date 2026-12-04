@@ -21,6 +21,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { BrandLogo } from "@/components/brand/BrandMark";
+import { HeroFlyThrough } from "@/components/landing/HeroFlyThrough";
 import { InviteIllustration, SeatingIllustration } from "@/components/landing/InviteVisuals";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { BRAND } from "@/lib/brand";
@@ -345,7 +346,7 @@ function QrGlyph({ className = "h-20 w-20" }: { className?: string }) {
 function HeroTable({ t }: { t: T }) {
   return (
     <div
-      className="relative aspect-[6/5] w-full overflow-hidden rounded-2xl bg-stone-900 sm:aspect-[7/6]"
+      className="relative aspect-[6/5] w-full overflow-hidden rounded-2xl border border-white/[0.06] bg-stone-900 sm:aspect-[7/6]"
       style={{
         background:
           "radial-gradient(70% 60% at 22% 70%, rgba(232,190,140,0.16) 0%, transparent 70%), linear-gradient(180deg, #1d1f22 0%, #141517 100%)",
@@ -377,7 +378,7 @@ function HeroTable({ t }: { t: T }) {
         </div>
         <div className="grid grid-cols-3 gap-[3px] overflow-hidden rounded-[6px]">
           {SHEET.map((p, i) => (
-            <span key={p.frame} className="mira-develop relative" style={{ animationDelay: `${300 + i * 90}ms` }}>
+            <span key={p.frame} className="mira-develop relative" style={{ animationDelay: `${300 + i * 90}ms`, ["--i" as string]: i }}>
               <Frame35 art={p.art} frame={p.frame} by={p.by} className="aspect-[4/5]" />
               {i === 0 && <span className="absolute inset-0 ring-2 ring-amber-400 ring-inset" />}
             </span>
@@ -616,23 +617,24 @@ export default async function HomePage() {
     <main className="min-h-dvh bg-stone-50 text-stone-900">
       <JsonLd t={t} />
 
-      <header className="sticky top-0 z-30 border-b border-stone-900/[0.07] bg-stone-50">
+      {/* Navigation: fixed, blends with whatever is beneath it (paper or the ink of the fly-through). */}
+      <header className="fixed inset-x-0 top-0 z-30 text-stone-50 mix-blend-difference">
         <div className={`${cls.wrap} flex h-16 items-center justify-between gap-6`}>
           <Link href="/" aria-label={BRAND.name}>
             <BrandLogo className="text-base" markClassName="h-5 w-5" />
           </Link>
-          <nav className="hidden items-center gap-7 text-[14px] text-stone-600 lg:flex">
+          <nav className="hidden items-center gap-7 text-[14px] lg:flex">
             {NAV.map((n) => (
-              <a key={n.href} href={n.href} className="transition-colors hover:text-stone-900">
+              <a key={n.href} href={n.href} className="opacity-75 transition-opacity hover:opacity-100">
                 {t(n.label)}
               </a>
             ))}
           </nav>
           <div className="flex items-center gap-4">
-            <LanguageSwitcher />
+            <LanguageSwitcher tone="dark" />
             <Link
               href="/login"
-              className="inline-flex h-9 items-center rounded-[8px] bg-stone-900 px-4 text-[14px] font-medium text-stone-50 transition-colors hover:bg-stone-800"
+              className="inline-flex h-9 items-center rounded-[8px] border border-current px-4 text-[14px] font-medium transition-colors hover:bg-stone-50 hover:text-stone-900"
             >
               {t("Giriş")}
             </Link>
@@ -640,32 +642,48 @@ export default async function HomePage() {
         </div>
       </header>
 
-      {/* Hero: what Mira does on the left; the table card and the album it fills on the right. */}
-      <section className={`${cls.wrap} grid items-center gap-12 pt-12 pb-24 sm:pt-16 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:py-16`}>
-        <div className="mira-rise">
-          <h1 className="font-brand text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[4rem]">
-            <span className="sr-only">{BRAND.name}: </span>
-            {t("Her etkinliğin fotoğrafları ve videoları, tek bir QR kodla")}
-          </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-stone-600">
-            {t("Düğünden konferansa, doğum gününden festivale; misafirleriniz uygulama indirmeden paylaşır.")}
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Link href="/login" className={cls.primary}>
-              {t("Albümünüzü oluşturun")}
-            </Link>
-            <a href="#nasil-calisir" className={cls.textLink}>
-              {t("Nasıl çalışır")}
-            </a>
+      {/* Hero: pinned stage; scrolling flies into the "i" of the wordmark and its ink becomes the night table below. */}
+      <HeroFlyThrough>
+        <div className={`${cls.wrap} flex h-full flex-col justify-end pt-24 pb-14`}>
+          <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-xl">
+              {/* The page's single H1: what Mira does, in the words people search for. */}
+              <h1 className="text-xl leading-snug font-medium sm:text-2xl">
+                <span className="sr-only">{BRAND.name}: </span>
+                {t("Her etkinliğin fotoğrafları ve videoları, tek bir QR kodla")}
+              </h1>
+              <p className="mt-2 text-[15px] leading-relaxed opacity-70">
+                {t("Düğünden konferansa, doğum gününden festivale; misafirleriniz uygulama indirmeden paylaşır.")}
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-4">
+              <Link
+                href="/login"
+                className="inline-flex h-12 items-center rounded-[10px] bg-stone-50 px-6 text-[15px] font-medium text-black transition-opacity hover:opacity-85"
+              >
+                {t("Albümünüzü oluşturun")}
+              </Link>
+              <a href="#nasil-calisir" className="text-[15px] underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-current">
+                {t("Nasıl çalışır")}
+              </a>
+            </div>
           </div>
         </div>
-        <HeroTable t={t} />
-      </section>
+      </HeroFlyThrough>
 
-      {/* How it works */}
-      <section id="nasil-calisir" className="scroll-mt-16 bg-stone-900 text-stone-50">
+      {/* How it works: the ink of the fly-through becomes the night table. */}
+      <section id="nasil-calisir" className="scroll-mt-20 bg-stone-900 text-stone-50">
         <div className={`${cls.wrap} ${cls.section}`}>
-          <SectionHead title={t("Üç adımda hazır")} dark />
+          <div className="mb-20 grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <div>
+              <h2 className={cls.h2}>{t("Masadaki karttan sizin Drive’ınıza")}</h2>
+              <p className="mt-5 max-w-md text-[17px] leading-relaxed text-stone-400">
+                {t("Misafir kartı okutur, kare birkaç saniye içinde albümünüzde belirir; aslı Google Drive’ınızda durur.")}
+              </p>
+            </div>
+            <HeroTable t={t} />
+          </div>
+          <h3 className="mb-10 text-xl font-medium text-stone-300">{t("Üç adımda hazır")}</h3>
           <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
             {STEPS.map((s, i) => (
               <li key={s.title} className="border-t border-stone-700 pt-6">
@@ -690,7 +708,7 @@ export default async function HomePage() {
       </section>
 
       {/* Built for every event */}
-      <section id="etkinlikler" className={`${cls.wrap} ${cls.section} scroll-mt-16`}>
+      <section id="etkinlikler" className={`${cls.wrap} ${cls.section} scroll-mt-20`}>
         <SectionHead
           title={t("Her etkinliğe göre hazırlanır")}
           text={t("Etkinlik türünü seçin; tema, görevler ve misafir sayfası ona göre hazırlansın. Gerisini dilediğiniz gibi değiştirin.")}
@@ -771,7 +789,7 @@ export default async function HomePage() {
       </section>
 
       {/* Features */}
-      <section id="ozellikler" className={`${cls.wrap} ${cls.section} scroll-mt-16`}>
+      <section id="ozellikler" className={`${cls.wrap} ${cls.section} scroll-mt-20`}>
         <SectionHead title={t("Gereken her şey, fazlası değil")} />
         <div className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
@@ -784,7 +802,7 @@ export default async function HomePage() {
       </section>
 
       {/* Invitations & RSVP */}
-      <section id="davetiye" className="scroll-mt-16 border-t border-stone-200 bg-white">
+      <section id="davetiye" className="scroll-mt-20 border-t border-stone-200 bg-white">
         <div className={`${cls.wrap} ${cls.section}`}>
           <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
             <div>
@@ -813,7 +831,7 @@ export default async function HomePage() {
       </section>
 
       {/* Seating planner */}
-      <section id="oturma-plani" className="scroll-mt-16 border-t border-stone-200">
+      <section id="oturma-plani" className="scroll-mt-20 border-t border-stone-200">
         <div className={`${cls.wrap} ${cls.section} grid items-center gap-14 lg:grid-cols-2`}>
           <div>
             <h2 className={cls.h2}>{t("Herkes doğru masada")}</h2>
@@ -852,7 +870,7 @@ export default async function HomePage() {
       </section>
 
       {/* Comparison */}
-      <section id="karsilastirma" className="scroll-mt-16 border-t border-stone-200 bg-white">
+      <section id="karsilastirma" className="scroll-mt-20 border-t border-stone-200 bg-white">
         <div className={`${cls.wrap} ${cls.section}`}>
           <SectionHead
             title={t("Neden {brand}?", { brand: BRAND.name })}
@@ -892,7 +910,7 @@ export default async function HomePage() {
       </section>
 
       {/* Pricing: Pro creates and manages events; free accounts keep using what they have */}
-      <section id="paketler" className={`${cls.wrap} ${cls.section} scroll-mt-16`}>
+      <section id="paketler" className={`${cls.wrap} ${cls.section} scroll-mt-20`}>
         <SectionHead
           title={t("Pro ile etkinliğinizi kurun")}
           text={t("Tüm özellikler Pro pakette. Misafir, kare ya da süre sınırı yok; dosyalarınız kendi Google Drive’ınızda.")}
@@ -923,7 +941,7 @@ export default async function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section id="sss" className="scroll-mt-16 border-t border-stone-200 bg-white">
+      <section id="sss" className="scroll-mt-20 border-t border-stone-200 bg-white">
         <div className={`${cls.wrap} ${cls.section} grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]`}>
           <SectionHead title={t("Merak edilenler")} />
           <div className="border-t border-stone-200">

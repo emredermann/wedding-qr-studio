@@ -1405,4 +1405,6 @@ export const EN = {
   "Hiçbir an kaybolmasın": "Don’t lose a single moment",
   "{n} kare": "{n} shots",
   "Az önce": "Just now",
+  "Masadaki karttan sizin Drive’ınıza": "From the card on the table to your Drive",
+  "Misafir kartı okutur, kare birkaç saniye içinde albümünüzde belirir; aslı Google Drive’ınızda durur.": "A guest scans the card and the shot appears in your album within seconds; the original stays in your Google Drive.",
 } as const;
