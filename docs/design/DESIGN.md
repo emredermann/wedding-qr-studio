@@ -24,6 +24,9 @@ changing a colour, font or section, read this page.
 
 - **Type:** Nunito Sans for the interface, 400 and 500 only: hierarchy comes from size and colour, never from bold. Newsreader (`font-brand`, light 300–350, optical sizes) is for the wordmark and landing headlines only. Use sentence case everywhere: no tracked capitals or eyebrows above headings, and no trailing periods on headings.
 - **Radius:** 10px for controls, 16px (`rounded-2xl`) for cards and panels. Language pills and avatars are the only pills.
+- **Printed things (after Hallmark's Atelier):** table cards, the album mat and other paper objects use `.stock` (cotton fibre, light from the top left, lit edge, pressed type; `--stock` sets the colour, `.stock-frame` adds the inner printed frame). Never a flat white card for something that is printed.
+- **Landing controls:** a hairline-outlined button (3px corners) that fills with ink on hover, beside an underlined text link. No colour-filled buttons on the landing page.
+- **Timetables:** the guest programme is a ruled table: time, line icon, name; a finished row is muted, never struck through.
 - **Depth:** light, neutral shadows (`0 8px 24px rgba(23,24,26,.08)`). No coloured glow and no glass.
 - **Motion:** one curve (`--ease-out`, `cubic-bezier(0.22,1,0.36,1)`). The landing page has the wordmark fly-through and the photo develop (`mira-develop`, scroll-driven where supported) and respects `prefers-reduced-motion`. Avoid `transition-all` and hover lifts.
   The fly-through is the one deliberate scroll effect; do not add others.
@@ -49,6 +52,6 @@ fly-through.
   (sample event in `fixtures.mjs`). Frame them with the card radius and a
   hairline outline, never a drawn device frame.
 
-Sources: heydamir/unslop (CC BY 4.0), pbakaus/impeccable, Nutlope/hallmark,
+Sources: Nutlope/hallmark (Atelier theme), heydamir/unslop (CC BY 4.0), pbakaus/impeccable, Nutlope/hallmark,
 anthropics/skills frontend-design, jakubkrehel/skills, emilkowalski/skills,
 vercel-labs web-design-guidelines.

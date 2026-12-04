@@ -279,11 +279,11 @@ const cls = {
   h3: "text-[17px] leading-snug font-medium text-stone-900",
   body: "text-[15px] leading-relaxed text-stone-600",
   primary:
-    "inline-flex h-12 items-center justify-center rounded-[10px] bg-stone-900 px-6 text-[15px] font-medium text-stone-50 transition-[background-color,transform] duration-150 ease-out hover:bg-stone-800 active:scale-[0.98]",
+    "inline-flex h-12 items-center justify-center rounded-[3px] border border-stone-900 px-6 text-[15px] text-stone-900 transition-colors duration-150 ease-out hover:bg-stone-900 hover:text-stone-50",
   primaryOnDark:
-    "inline-flex h-12 items-center justify-center rounded-[10px] bg-stone-50 px-6 text-[15px] font-medium text-stone-900 transition-[background-color,transform] duration-150 ease-out hover:bg-white active:scale-[0.98]",
+    "inline-flex h-12 items-center justify-center rounded-[3px] border border-stone-50 px-6 text-[15px] text-stone-50 transition-colors duration-150 ease-out hover:bg-stone-50 hover:text-stone-900",
   secondaryOnDark:
-    "inline-flex h-12 items-center justify-center rounded-[10px] border border-stone-700 px-6 text-[15px] text-stone-100 transition-colors duration-150 ease-out hover:border-stone-500",
+    "inline-flex h-12 items-center px-2 text-[15px] text-stone-200 underline decoration-amber-400/60 underline-offset-4 transition-colors duration-150 ease-out hover:decoration-amber-300",
   textLink: "text-[15px] text-stone-900 underline decoration-stone-300 transition-colors hover:decoration-stone-900",
 } as const;
 
@@ -357,8 +357,7 @@ function HeroTable({ t }: { t: T }) {
 
       {/* Tent card */}
       <div className="absolute bottom-[9%] left-[6%] w-[34%] -rotate-[3deg]">
-        <div className="relative rounded-[4px] bg-[#fbfbf9] px-[9%] pt-[12%] pb-[10%] text-center text-[#1d1e20] shadow-[0_1px_0_rgba(255,255,255,0.6)_inset,0_24px_40px_-16px_rgba(0,0,0,0.7)]">
-          <span className="absolute inset-x-0 top-0 h-2.5 rounded-t-[4px] bg-gradient-to-b from-black/10 to-transparent" />
+        <div className="stock stock-frame px-[9%] pt-[12%] pb-[10%] text-center text-[#1d1e20]">
           <p className="font-brand text-[clamp(0.95rem,2.1vw,1.45rem)] leading-none font-medium">Elif &amp; Can</p>
           <p className="mt-1.5 text-[clamp(0.5rem,0.9vw,0.65rem)] text-[#6b6f73]">{t("Masa {n}", { n: 4 })}</p>
           <div className="mx-auto mt-[10%] w-[72%] text-[#1d1e20]">
@@ -370,12 +369,12 @@ function HeroTable({ t }: { t: T }) {
       </div>
 
       {/* The album it fills */}
-      <div className="absolute top-[7%] right-[5%] w-[49%] rounded-xl bg-white p-[2.5%] shadow-[0_24px_48px_-20px_rgba(0,0,0,0.6)]">
+      <div className="stock absolute top-[7%] right-[5%] w-[49%] p-[3.5%]" style={{ ["--stock" as string]: "#f7f5f0" }}>
         <div className="flex items-baseline justify-between gap-2 px-1 pt-0.5 pb-2">
           <p className="truncate text-[clamp(0.6rem,1vw,0.8rem)] font-medium text-stone-900">Elif &amp; Can</p>
           <p className="shrink-0 text-[clamp(0.55rem,0.85vw,0.7rem)] text-stone-500 tabular-nums">{t("{n} kare", { n: 128 })}</p>
         </div>
-        <div className="grid grid-cols-3 gap-[3px] overflow-hidden rounded-[6px]">
+        <div className="grid grid-cols-3 gap-[3px] overflow-hidden rounded-[1px] shadow-[0_0_0_1px_rgba(40,30,20,0.12),0_0_0_3px_rgba(255,255,255,0.7)]">
           {SHEET.map((p, i) => (
             <span key={p.frame} className="mira-develop relative" style={{ animationDelay: `${300 + i * 90}ms`, ["--i" as string]: i }}>
               <Frame35 art={p.art} frame={p.frame} by={p.by} className="aspect-[4/5]" />
@@ -454,10 +453,11 @@ function TentCard({ variant, t }: { variant: "wedding" | "party" | "corporate"; 
         : { bg: "#ffffff", fg: "#0f1b2d", muted: "#2f54d1" };
   return (
     <div className="relative">
-      <div className="relative overflow-hidden rounded-[4px] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_24px_32px_-20px_rgba(23,24,26,0.45)]" style={{ backgroundColor: face.bg, color: face.fg }}>
-        <span className="absolute inset-x-0 top-0 h-3" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.1), transparent)" }} />
+      <div
+        className={`stock overflow-hidden ${variant === "party" ? "stock-dark" : ""} ${variant === "wedding" ? "stock-frame" : ""}`}
+        style={{ ["--stock" as string]: face.bg, color: face.fg }}
+      >
         <div className="flex aspect-[3/4] flex-col items-center justify-between px-5 pt-7 pb-6 text-center">
-          {variant === "wedding" && <span className="pointer-events-none absolute inset-2.5 rounded-[2px] border" style={{ borderColor: `${face.muted}55` }} />}
           {variant === "corporate" && (
             <div className="absolute inset-x-0 top-0 flex h-9 items-center gap-2 px-4" style={{ backgroundColor: face.muted }}>
               <span className="h-3.5 w-3.5 rounded-[3px] bg-white/90" />
@@ -588,7 +588,7 @@ export default async function HomePage() {
             <div className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-4">
               <Link
                 href="/login"
-                className="inline-flex h-12 items-center rounded-[10px] bg-stone-50 px-6 text-[15px] font-medium text-black transition-opacity hover:opacity-85"
+                className="inline-flex h-12 items-center rounded-[3px] border border-stone-50 px-6 text-[15px] text-stone-50 transition-colors duration-150 ease-out hover:bg-stone-50 hover:text-black"
               >
                 {t("Albümünüzü oluşturun")}
               </Link>

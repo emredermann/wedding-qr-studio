@@ -274,3 +274,40 @@ p {
     }
   }
 }
+
+/* Card stock (after Hallmark's Atelier): cotton fibre, one light from the top
+   left, a lit edge and pressed type. Set --stock to the card's colour. Used for
+   printed things only: table cards, invitations, the album mat. */
+@layer components {
+.stock {
+  --stock: #fbfaf6;
+  position: relative;
+  border-radius: 2px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7 0.09' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.31 0 0 0 0 0.24 0.09 0 0 0 -0.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0 / 220px,
+    linear-gradient(160deg, color-mix(in oklab, var(--stock), white 45%), var(--stock) 55%, color-mix(in oklab, var(--stock), black 4%));
+  box-shadow:
+    0 0 0 1px rgb(40 30 20 / 0.05),
+    0.5px 1px 1px rgb(40 30 20 / 0.08),
+    3px 8px 14px -6px rgb(40 30 20 / 0.14),
+    14px 36px 64px -28px rgb(40 30 20 / 0.3),
+    inset 1px 1px 0 rgb(255 255 255 / 0.85);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.7);
+}
+.stock-dark {
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.5);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.2),
+    3px 8px 14px -6px rgb(0 0 0 / 0.3),
+    14px 36px 64px -28px rgb(0 0 0 / 0.5),
+    inset 1px 1px 0 rgb(255 255 255 / 0.08);
+}
+/* The inner frame printed 14px in from the edge. */
+.stock-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0.625rem;
+  border: 1px solid color-mix(in oklab, currentColor 18%, transparent);
+  pointer-events: none;
+}
+}
