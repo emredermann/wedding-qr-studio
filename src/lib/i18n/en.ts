@@ -1418,7 +1418,8 @@ export const EN = {
   "Düğün günü için de hazır": "Ready for the big day too",
   "İlk davetiyenizi bugün gönderin": "Send your first invitation today",
   "Detaylı bilgi için bize ulaşın": "Get in touch for details",
-  "Fotoğraflar": "Photographs",
+  "Fotoğraf kaynakları": "Photo credits",
+  "Ana sayfadaki ve örnek ekranlardaki fotoğraflar Wikimedia Commons'tan, açık lisanslarla kullanılmıştır.": "The photographs on the home page and in the sample screens are from Wikimedia Commons, used under open licences.",
   "Mira misafir sayfası: Elif & Can düğününün programı, görevleri ve galerisi": "Mira guest page: the programme, tasks and gallery of Elif & Can's wedding",
   "Gerçek misafir sayfası, örnek bir düğünle": "The real guest page, with a sample wedding",
 } as const;

@@ -25,7 +25,7 @@ import { HeroFlyThrough } from "@/components/landing/HeroFlyThrough";
 import { InviteIllustration, SeatingIllustration } from "@/components/landing/InviteVisuals";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { BRAND } from "@/lib/brand";
-import { LANDING_PHOTOS, landingPhoto } from "@/lib/landing-photos";
+import { landingPhoto } from "@/lib/landing-photos";
 import { THEMES, type ThemeId } from "@/lib/event-presets";
 import { getServerT } from "@/lib/i18n/server";
 import { siteUrl, socialDefaults } from "@/lib/site";
@@ -926,18 +926,10 @@ export default async function HomePage() {
             ))}
           </nav>
         </div>
-        <p data-credits className={`${cls.wrap} pb-10 text-[11px] leading-relaxed text-stone-500`}>
-          {t("Fotoğraflar")}:{" "}
-          {LANDING_PHOTOS.map((c, i) => (
-            <span key={c.file}>
-              {i > 0 && ", "}
-              <a href={c.page} className="underline decoration-stone-700 underline-offset-2 hover:text-stone-300" rel="noopener noreferrer" target="_blank">
-                {c.author}
-              </a>{" "}
-              ({c.license})
-            </span>
-          ))}
-          , Wikimedia Commons
+        <p className={`${cls.wrap} pb-10 text-[11px]`}>
+          <Link href="/fotograf-kaynaklari" className="text-stone-500 transition-colors hover:text-stone-300">
+            {t("Fotoğraf kaynakları")}
+          </Link>
         </p>
       </footer>
     </main>
