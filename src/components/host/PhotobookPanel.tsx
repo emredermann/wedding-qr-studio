@@ -77,7 +77,7 @@ export function PhotobookPanel({ event, photos }: { event: HostEventDto; photos:
         const cover = chosen[0] ? await loadPhoto(chosen[0].fileId, 2400).catch(() => null) : null;
         const photoH = Math.round(h * (format === "A4" ? 0.62 : 0.55));
         if (cover) drawImageInRect(ctx, cover, margin, margin, w - margin * 2, photoH, "cover");
-        ctx.fillStyle = "#17181a";
+        ctx.fillStyle = "#1f1c19";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         const textY = margin + photoH + (h - margin - photoH - margin) * 0.38;
@@ -145,7 +145,7 @@ export function PhotobookPanel({ event, photos }: { event: HostEventDto; photos:
       // Closing page.
       {
         const { canvas, ctx } = newPage();
-        ctx.fillStyle = "#17181a";
+        ctx.fillStyle = "#1f1c19";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.font = `400 ${Math.round(w * 0.05)}px Georgia, serif`;

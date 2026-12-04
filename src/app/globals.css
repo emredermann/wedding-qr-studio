@@ -5,35 +5,37 @@
  * World: the reception table at night, printed place cards, and the guest book
  * signed in blue-black ink. Components use Tailwind's `stone` (neutrals) and
  * `amber` (accent) scales; redefining them here re-skins the whole product:
- *   stone → a cool paper-to-graphite ramp (low saturation, never cream),
- *   amber → guest-book ink, a blue-black used for the primary action,
+ *   stone → a warm bone-paper-to-umber ramp (hue 75, chroma ≤ 0.01: warm,
+ *           never yellow cream),
+ *   amber → guest-book ink, a slate blue-black (hue 255, chroma ≤ 0.1, clear
+ *           of violet) used for the primary action,
  *           selection and the one figure that matters. Never as decoration.
  * Colour richness lives in content (photos, cards), not in the chrome.
  */
 @theme {
-  --color-stone-50: #f3f4f4;
-  --color-stone-100: #e9eaeb;
-  --color-stone-200: #dadcdd;
-  --color-stone-300: #c1c4c6;
-  --color-stone-400: #979b9e;
-  --color-stone-500: #6b6f73;
-  --color-stone-600: #505357;
-  --color-stone-700: #3b3e41;
-  --color-stone-800: #26282a;
-  --color-stone-900: #17181a;
-  --color-stone-950: #0d0e0f;
+  --color-stone-50: #f8f6f3;
+  --color-stone-100: #f0ede9;
+  --color-stone-200: #e2dfda;
+  --color-stone-300: #ccc7c2;
+  --color-stone-400: #a39e98;
+  --color-stone-500: #746f6a;
+  --color-stone-600: #605c57;
+  --color-stone-700: #4b4743;
+  --color-stone-800: #322f2b;
+  --color-stone-900: #1f1c19;
+  --color-stone-950: #13110e;
 
-  --color-amber-50: #eef1fa;
-  --color-amber-100: #dde3f5;
-  --color-amber-200: #bcc7ec;
-  --color-amber-300: #96a6df;
-  --color-amber-400: #6c80cf;
-  --color-amber-500: #4b60bd;
-  --color-amber-600: #3649a2;
-  --color-amber-700: #2b3b85;
-  --color-amber-800: #22306a;
-  --color-amber-900: #1b2754;
-  --color-amber-950: #111936;
+  --color-amber-50: #eef4fc;
+  --color-amber-100: #dce7f6;
+  --color-amber-200: #bcd1ed;
+  --color-amber-300: #93b4dd;
+  --color-amber-400: #668fc2;
+  --color-amber-500: #4670a7;
+  --color-amber-600: #2e5689;
+  --color-amber-700: #234671;
+  --color-amber-800: #1a3659;
+  --color-amber-900: #132946;
+  --color-amber-950: #09192c;
 
   /* Card / input surface. White everywhere except inside a dark guest theme
      (see `themeCssVars` in src/lib/event-presets.ts). */
@@ -44,16 +46,16 @@
 }
 
 :root {
-  --background: #f3f4f4;
-  --foreground: #17181a;
-  --event-primary: #17181a;
+  --background: #f8f6f3;
+  --foreground: #1f1c19;
+  --event-primary: #1f1c19;
   --event-primary-fg: #ffffff;
-  --event-primary-soft: rgba(54, 73, 162, 0.1);
-  --event-primary-border: rgba(54, 73, 162, 0.22);
-  --event-bg: #f3f4f4;
-  --event-text: #17181a;
+  --event-primary-soft: rgba(46, 86, 137, 0.1);
+  --event-primary-border: rgba(46, 86, 137, 0.22);
+  --event-bg: #f8f6f3;
+  --event-text: #1f1c19;
   --event-surface: rgba(255, 255, 255, 0.94);
-  --event-surface-text: #17181a;
+  --event-surface-text: #1f1c19;
   --event-font: var(--font-ui), system-ui, sans-serif;
   --event-radius: 9999px;
 }
@@ -71,19 +73,19 @@
 }
 
 ::selection {
-  background: #dde3f5;
-  color: #17181a;
+  background: #dce7f6;
+  color: #1f1c19;
 }
 
 /* Keyboard focus: an ink ring, immediately, on every control. */
 :focus-visible {
-  outline: 2px solid #3649a2;
+  outline: 2px solid #2e5689;
   outline-offset: 2px;
 }
 
 :root {
-  caret-color: #3649a2;
-  accent-color: #17181a;
+  caret-color: #2e5689;
+  accent-color: #1f1c19;
 }
 
 a {

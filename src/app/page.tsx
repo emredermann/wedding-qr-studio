@@ -359,11 +359,11 @@ function HeroTable({ t }: { t: T }) {
       <div className="absolute bottom-[9%] left-[6%] w-[34%] -rotate-[3deg]">
         <div className="stock stock-frame px-[9%] pt-[12%] pb-[10%] text-center text-[#1d1e20]">
           <p className="font-brand text-[clamp(0.95rem,2.1vw,1.45rem)] leading-none font-medium">Elif &amp; Can</p>
-          <p className="mt-1.5 text-[clamp(0.5rem,0.9vw,0.65rem)] text-[#6b6f73]">{t("Masa {n}", { n: 4 })}</p>
+          <p className="mt-1.5 text-[clamp(0.5rem,0.9vw,0.65rem)] text-[#746f6a]">{t("Masa {n}", { n: 4 })}</p>
           <div className="mx-auto mt-[10%] w-[72%] text-[#1d1e20]">
             <QrGlyph className="h-auto w-full" />
           </div>
-          <p className="mt-[10%] text-[clamp(0.5rem,0.95vw,0.7rem)] leading-snug text-[#505357]">{t("Kodu okutun, karelerinizi bırakın")}</p>
+          <p className="mt-[10%] text-[clamp(0.5rem,0.95vw,0.7rem)] leading-snug text-[#605c57]">{t("Kodu okutun, karelerinizi bırakın")}</p>
         </div>
         <span className="absolute -bottom-2 left-1/2 h-3 w-[90%] -translate-x-1/2 rounded-[50%] bg-black/50 blur-md" />
       </div>
@@ -685,7 +685,7 @@ export default async function HomePage() {
                 height={1328}
                 sizes="280px"
                 alt={t("Mira misafir sayfası: Elif & Can düğününün programı, görevleri ve galerisi")}
-                className="w-full rounded-[28px] shadow-[0_8px_24px_rgba(23,24,26,0.08)] outline outline-1 -outline-offset-1 outline-stone-900/10"
+                className="w-full rounded-[28px] shadow-[0_8px_24px_rgba(31,28,25,0.08)] outline outline-1 -outline-offset-1 outline-stone-900/10"
               />
               <figcaption className="mt-3 text-center text-xs text-stone-500">{t("Gerçek misafir sayfası, örnek bir düğünle")}</figcaption>
             </figure>

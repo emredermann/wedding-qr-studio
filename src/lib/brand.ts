@@ -5,12 +5,12 @@ export const BRAND = {
   description:
     "Düğün, kurumsal etkinlik, doğum günü ya da festival: misafirleriniz QR kodu okutur; fotoğraf, video ve mesajlarını uygulama indirmeden orijinal kalitede sizin Google Drive’ınıza bırakır. Canlı ekran, fotoğraf görevleri, sesli anı defteri, dijital davetiye ve QR kart tasarlayıcı tek bir yerde.",
   colors: {
-    ink: "#17181A",
-    paper: "#F3F4F4",
-    guestbookInk: "#3649A2",
+    ink: "#1F1C19",
+    paper: "#F8F6F3",
+    guestbookInk: "#2E5689",
   },
   /** Default accent for new events' guest pages (quiet ink; AA contrast with white text). */
-  defaultEventColor: "#17181a",
+  defaultEventColor: "#1f1c19",
   /** "Pro'ya geçin" target (mailto: or https:), from NEXT_PUBLIC_SALES_CONTACT; empty = no link. */
   salesContact: process.env.NEXT_PUBLIC_SALES_CONTACT ?? "",
   /** Folder created in each connected Google Drive. */

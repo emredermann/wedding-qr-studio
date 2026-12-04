@@ -126,7 +126,7 @@ export function drawFramedPhoto(photo: HTMLImageElement | HTMLCanvasElement, fra
   const stripTop = border + ph;
   const centerY = stripTop + strip / 2;
   const cw = canvas.width;
-  ctx.fillStyle = "#17181a";
+  ctx.fillStyle = "#1f1c19";
   ctx.textBaseline = "middle";
   if (logo) {
     const lh = strip * 0.42;

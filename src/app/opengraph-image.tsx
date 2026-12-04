@@ -12,11 +12,11 @@ export const contentType = "image/png";
 export default function OpengraphImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#F3F4F4", padding: "72px 80px", color: "#17181A" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#F8F6F3", padding: "72px 80px", color: "#1F1C19" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <svg viewBox="0 0 64 64" width="72" height="72">
-            <circle cx="32" cy="32" r="16" fill="none" stroke="#17181A" strokeWidth="2" />
-            <circle cx="43.3" cy="20.7" r="3.6" fill="#17181A" />
+            <circle cx="32" cy="32" r="16" fill="none" stroke="#1F1C19" strokeWidth="2" />
+            <circle cx="43.3" cy="20.7" r="3.6" fill="#1F1C19" />
           </svg>
           <div style={{ fontSize: 56, letterSpacing: -1 }}>Mira</div>
         </div>
@@ -26,7 +26,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", gap: 14 }}>
           {["Uygulama yok", "Orijinal kalite", "Sizin Google Drive’ınız"].map((s) => (
-            <div key={s} style={{ display: "flex", border: "2px solid #17181A", borderRadius: 999, padding: "10px 24px", fontSize: 24 }}>
+            <div key={s} style={{ display: "flex", border: "2px solid #1F1C19", borderRadius: 999, padding: "10px 24px", fontSize: 24 }}>
               {s}
             </div>
           ))}

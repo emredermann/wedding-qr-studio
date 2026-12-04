@@ -28,11 +28,11 @@ describe("legacy events (no preset columns / NULL values)", () => {
   });
 
   it("keep the exact paper-to-graphite palette of globals.css", () => {
-    const vars = themeCssVars(themeFor(null), "#17181a");
-    assert.equal(vars["--color-stone-50"], "#f3f4f4");
-    assert.equal(vars["--color-stone-900"], "#17181a");
+    const vars = themeCssVars(themeFor(null), "#1f1c19");
+    assert.equal(vars["--color-stone-50"], "#f8f6f3");
+    assert.equal(vars["--color-stone-900"], "#1f1c19");
     assert.equal(vars["--color-surface"], "#ffffff");
-    assert.equal(vars["--accent"], "#17181a");
+    assert.equal(vars["--accent"], "#1f1c19");
   });
 
   it("keep the original guest copy and schedule-first order", () => {

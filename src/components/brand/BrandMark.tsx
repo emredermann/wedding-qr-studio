@@ -9,9 +9,9 @@ export function BrandMark({ className = "h-7 w-7", variant = "line" }: { classNa
   if (variant === "tile") {
     return (
       <svg viewBox="0 0 64 64" className={`shrink-0 ${className}`} role="img" aria-label={BRAND.name}>
-        <rect width="64" height="64" rx="14" fill="#17181A" />
-        <circle cx="32" cy="32" r="16" fill="none" stroke="#F3F4F4" strokeWidth="1.8" />
-        <circle cx="43.3" cy="20.7" r="3.6" fill="#F3F4F4" />
+        <rect width="64" height="64" rx="14" fill="#1F1C19" />
+        <circle cx="32" cy="32" r="16" fill="none" stroke="#F8F6F3" strokeWidth="1.8" />
+        <circle cx="43.3" cy="20.7" r="3.6" fill="#F8F6F3" />
       </svg>
     );
   }
