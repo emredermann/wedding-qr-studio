@@ -655,12 +655,6 @@ export default async function HomePage() {
               <p className="mt-2 text-[15px] leading-relaxed opacity-70">
                 {t("Düğünden konferansa, doğum gününden festivale; misafirleriniz uygulama indirmeden paylaşır.")}
               </p>
-              {/* What the name means, set like a dictionary entry: headword, then its sense. */}
-              <p className="mt-5 text-[13px] leading-relaxed opacity-60">
-                <span lang="la" className="font-brand text-[15px] italic opacity-100">mīrus, mīra</span>
-                <span className="mx-2">:</span>
-                {t("hayranlık uyandıran, harika, olağanüstü ve mucizevi")}
-              </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-4">
               <Link
