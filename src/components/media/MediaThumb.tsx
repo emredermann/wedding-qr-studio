@@ -61,7 +61,7 @@ export function StatusBadge({ status }: { status: MediaDto["status"] }) {
   if (status === "approved") return null;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${
         status === "pending" ? "bg-amber-400 text-amber-950" : "bg-stone-900/80 text-stone-100"
       }`}
     >

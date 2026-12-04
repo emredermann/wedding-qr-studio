@@ -123,7 +123,7 @@ export function GuestbookPanel({
   return (
     <div className="space-y-5">
       <form onSubmit={submitText} className="rounded-3xl border border-stone-200 bg-surface p-4">
-        <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-stone-800">
+        <p className="mb-2 flex items-center gap-2 text-sm font-medium text-stone-800">
           <Feather className="h-4 w-4" /> {t("Etkinlik sahibine bir not bırakın")}
         </p>
         <textarea
@@ -138,7 +138,7 @@ export function GuestbookPanel({
           <button
             type="submit"
             disabled={sending || !text.trim()}
-            className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium text-white disabled:opacity-50"
             style={{ backgroundColor: "var(--accent)" }}
           >
             {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} {t("Gönder")}
@@ -160,10 +160,10 @@ export function GuestbookPanel({
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-3">
-          <button type="button" onClick={() => setRecorderMode("audio")} className="flex items-center justify-center gap-2 rounded-2xl border border-stone-300 bg-surface py-4 text-sm font-semibold text-stone-800">
+          <button type="button" onClick={() => setRecorderMode("audio")} className="flex items-center justify-center gap-2 rounded-2xl border border-stone-300 bg-surface py-4 text-sm font-medium text-stone-800">
             <Mic className="h-5 w-5" style={{ color: "var(--accent)" }} /> {t("Sesli mesaj")}
           </button>
-          <button type="button" onClick={() => setRecorderMode("video")} className="flex items-center justify-center gap-2 rounded-2xl border border-stone-300 bg-surface py-4 text-sm font-semibold text-stone-800">
+          <button type="button" onClick={() => setRecorderMode("video")} className="flex items-center justify-center gap-2 rounded-2xl border border-stone-300 bg-surface py-4 text-sm font-medium text-stone-800">
             <Video className="h-5 w-5" style={{ color: "var(--accent)" }} /> {t("Video mesaj")}
           </button>
         </div>

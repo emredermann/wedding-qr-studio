@@ -151,7 +151,7 @@ export function InviteGuestApp({ token }: { token: string }) {
             ) : (
               <XCircle className="mx-auto h-9 w-9 text-stone-400" />
             )}
-            <h2 className="mt-3 text-lg font-semibold text-stone-900">
+            <h2 className="mt-3 text-lg font-medium text-stone-900">
               {view.reply.status === "yes" ? t("Yanıtınız alındı, sizi bekliyoruz!") : t("Yanıtınız alındı. Sizi özleyeceğiz.")}
             </h2>
             {view.reply.status === "yes" && (
@@ -181,7 +181,7 @@ export function InviteGuestApp({ token }: { token: string }) {
         ) : (
           <form onSubmit={submit} className="space-y-5">
             <div className="text-center">
-              <h2 className="text-lg font-semibold text-stone-900">{t("Katılım durumunuz")}</h2>
+              <h2 className="text-lg font-medium text-stone-900">{t("Katılım durumunuz")}</h2>
               {deadlineText && <p className="mt-1 text-xs text-stone-500">{t("Lütfen {date} tarihine kadar yanıtlayın.", { date: deadlineText })}</p>}
             </div>
 
@@ -214,7 +214,7 @@ export function InviteGuestApp({ token }: { token: string }) {
                     type="button"
                     onClick={() => setAttending(value as boolean)}
                     aria-pressed={active}
-                    className={`rounded-2xl border px-3 py-3 text-sm font-semibold transition ${active ? "text-white" : "border-stone-300 text-stone-700 hover:bg-stone-50"}`}
+                    className={`rounded-2xl border px-3 py-3 text-sm font-medium transition ${active ? "text-white" : "border-stone-300 text-stone-700 hover:bg-stone-50"}`}
                     style={active ? { backgroundColor: accent, borderColor: accent } : undefined}
                   >
                     {label as string}
@@ -234,7 +234,7 @@ export function InviteGuestApp({ token }: { token: string }) {
                       <button type="button" onClick={() => setCount(party.length - 1)} disabled={party.length <= 1} aria-label={t("Azalt")} className="rounded-full border border-stone-300 bg-white p-1.5 disabled:opacity-40">
                         <Minus className="h-4 w-4" />
                       </button>
-                      <span className="w-6 text-center font-semibold tabular-nums">{party.length}</span>
+                      <span className="w-6 text-center font-medium tabular-nums">{party.length}</span>
                       <button type="button" onClick={() => setCount(party.length + 1)} disabled={party.length >= view.maxParty} aria-label={t("Artır")} className="rounded-full border border-stone-300 bg-white p-1.5 disabled:opacity-40">
                         <Plus className="h-4 w-4" />
                       </button>
@@ -288,7 +288,7 @@ export function InviteGuestApp({ token }: { token: string }) {
               <button
                 type="submit"
                 disabled={attending === null || saving}
-                className="flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 text-sm font-semibold text-white disabled:opacity-50"
+                className="flex flex-1 items-center justify-center gap-2 rounded-2xl py-3 text-sm font-medium text-white disabled:opacity-50"
                 style={{ backgroundColor: accent }}
               >
                 {saving && <Loader2 className="h-4 w-4 animate-spin" />}

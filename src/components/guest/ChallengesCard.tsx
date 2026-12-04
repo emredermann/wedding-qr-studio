@@ -73,7 +73,7 @@ export function ChallengesCard({
                     {isDone ? <Check className="h-4 w-4" /> : <Camera className="h-3.5 w-3.5" />}
                   </span>
                   <span className={`min-w-0 flex-1 text-sm ${isDone ? "text-stone-500" : "text-stone-800"}`}>{c.title}</span>
-                  <span className="shrink-0 text-xs font-semibold" style={{ color: "var(--accent)" }}>
+                  <span className="shrink-0 text-xs font-medium" style={{ color: "var(--accent)" }}>
                     {isDone ? t("Bir tane daha") : t("Katıl")}
                   </span>
                 </button>

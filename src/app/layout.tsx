@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import { Figtree, Newsreader } from "next/font/google";
+import { Newsreader, Nunito_Sans } from "next/font/google";
 
 import { BRAND } from "@/lib/brand";
 import { LanguageProvider } from "@/lib/i18n/provider";
@@ -11,10 +11,12 @@ import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // latin-ext is required for Turkish letters (ğ, ş, İ, ı).
-// Interface face: a soft, rounded grotesk that stays readable at 12px on phones.
-const ui = Figtree({
+// Interface face: a humanist sans with softly rounded terminals and optical
+// sizes, so 12px captions open up and large text stays fine.
+const ui = Nunito_Sans({
   variable: "--font-ui",
   subsets: ["latin", "latin-ext"],
+  axes: ["opsz"],
   display: "swap",
 });
 

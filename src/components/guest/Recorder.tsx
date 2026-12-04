@@ -160,7 +160,7 @@ export function Recorder({
   return (
     <div className="rounded-3xl border border-stone-200 bg-surface p-4">
       <div className="mb-3 flex items-center justify-between">
-        <p className="flex items-center gap-2 text-sm font-semibold text-stone-800">
+        <p className="flex items-center gap-2 text-sm font-medium text-stone-800">
           {mode === "audio" ? <Mic className="h-4 w-4" /> : <Video className="h-4 w-4" />}
           {mode === "audio" ? t("Sesli mesaj") : t("Video mesaj")}
         </p>
@@ -185,7 +185,7 @@ export function Recorder({
             <span className="h-3 w-3 animate-pulse rounded-full bg-rose-600" /> {mmss}
           </p>
           <p className="text-xs text-stone-500">{Math.round(limit / 60) >= 1 ? t("En fazla {n} dakika", { n: Math.round(limit / 60) }) : t("En fazla {n} saniye", { n: limit })}</p>
-          <button type="button" onClick={stop} className="inline-flex items-center gap-2 rounded-full bg-rose-600 px-6 py-3 text-sm font-semibold text-white">
+          <button type="button" onClick={stop} className="inline-flex items-center gap-2 rounded-full bg-rose-600 px-6 py-3 text-sm font-medium text-white">
             <Square className="h-4 w-4 fill-current" /> {t("Kaydı bitir")}
           </button>
         </div>
@@ -205,7 +205,7 @@ export function Recorder({
             <button
               type="button"
               onClick={() => recording.current && onDone(recording.current)}
-              className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white"
+              className="flex-1 rounded-full py-2.5 text-sm font-medium text-white"
               style={{ backgroundColor: "var(--accent)" }}
             >
               {t("Gönder")}

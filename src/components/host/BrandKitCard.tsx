@@ -185,7 +185,7 @@ export function BrandKitCard({
             label={t("Canlı ekranda göster")}
             hint={t("Logo köşede, sponsorlar alt şeritte döner.")}
           />
-          <button type="button" onClick={save} disabled={saving} className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-2.5 text-sm font-semibold text-white disabled:opacity-60">
+          <button type="button" onClick={save} disabled={saving} className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-2.5 text-sm font-medium text-white disabled:opacity-60">
             {saving && <Loader2 className="h-4 w-4 animate-spin" />} {t("Marka kitini kaydet")}
           </button>
         </>

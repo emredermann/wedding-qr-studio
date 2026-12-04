@@ -94,7 +94,7 @@ export function SendQueue({
         {current ? (
           <div className="mt-4 space-y-4">
             <div>
-              <p className="text-lg font-semibold text-stone-900">{current.name ?? t("İsimsiz davetiye")}</p>
+              <p className="text-lg font-medium text-stone-900">{current.name ?? t("İsimsiz davetiye")}</p>
               <p className="mt-0.5 flex items-center gap-1.5 text-sm text-stone-600">
                 <Phone className="h-3.5 w-3.5" />
                 {current.phone ? formatPhone(current.phone) : <span className="text-stone-400">{t("Telefon yok: mesajı kopyalayıp gönderin")}</span>}
@@ -107,13 +107,13 @@ export function SendQueue({
                 <a
                   href={smsUrl(current.phone, text)}
                   onClick={() => void markAndNext()}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-stone-900 px-4 py-3 text-sm font-semibold text-white"
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-stone-900 px-4 py-3 text-sm font-medium text-white"
                 >
                   <MessageSquare className="h-4 w-4" /> {t("SMS ile gönder")}
                 </a>
               )}
               {canShare && (
-                <button type="button" onClick={() => void share()} className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold ${current.phone ? "border border-stone-300 text-stone-800" : "bg-stone-900 text-white"}`}>
+                <button type="button" onClick={() => void share()} className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-medium ${current.phone ? "border border-stone-300 text-stone-800" : "bg-stone-900 text-white"}`}>
                   <Share2 className="h-4 w-4" /> {t("Paylaş…")}
                 </button>
               )}
@@ -135,8 +135,8 @@ export function SendQueue({
         ) : (
           <div className="mt-6 text-center">
             <Check className="mx-auto h-9 w-9 text-emerald-600" />
-            <p className="mt-2 text-sm font-semibold text-stone-900">{t("{n} davetiye gönderildi olarak işaretlendi.", { n: sent })}</p>
-            <button type="button" onClick={onClose} className="mt-5 rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white">
+            <p className="mt-2 text-sm font-medium text-stone-900">{t("{n} davetiye gönderildi olarak işaretlendi.", { n: sent })}</p>
+            <button type="button" onClick={onClose} className="mt-5 rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-medium text-white">
               {t("Kapat")}
             </button>
           </div>

@@ -212,7 +212,7 @@ export function QrOnlyExport({
             type="button"
             onClick={() => void download()}
             disabled={busy}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-stone-900 px-4 py-2.5 text-sm font-medium text-white disabled:opacity-60"
           >
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} {codes.length > 1 ? t("QR'ları indir (ZIP)") : t("QR'ı indir")}
           </button>

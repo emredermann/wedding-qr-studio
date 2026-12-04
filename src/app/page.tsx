@@ -532,7 +532,7 @@ function TentCard({ variant, t }: { variant: "wedding" | "party" | "corporate"; 
           {variant === "corporate" && (
             <div className="absolute inset-x-0 top-0 flex h-9 items-center gap-2 px-4" style={{ backgroundColor: face.muted }}>
               <span className="h-3.5 w-3.5 rounded-[3px] bg-white/90" />
-              <span className="text-[10px] font-semibold text-white">Atlas</span>
+              <span className="text-[10px] font-medium text-white">Atlas</span>
             </div>
           )}
           <p className={`relative text-[9px] ${variant === "corporate" ? "mt-7" : ""}`} style={{ color: face.muted }}>

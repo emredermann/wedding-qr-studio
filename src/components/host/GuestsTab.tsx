@@ -117,7 +117,7 @@ export function GuestsTab({
           <Users className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-stone-900">{t("{n} misafir katıldı", { n: data.guests.length })}</p>
+          <p className="text-sm font-medium text-stone-900">{t("{n} misafir katıldı", { n: data.guests.length })}</p>
           <p className="text-xs text-stone-500">
             {t("{uploads} yükleme · {messages} mesaj", { uploads: totals.uploads, messages: totals.messages })} ·{" "}
             {t("Bu listeyi yalnızca siz ve ortak yöneticiler görebilirsiniz.")}

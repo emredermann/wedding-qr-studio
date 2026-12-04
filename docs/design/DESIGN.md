@@ -22,7 +22,7 @@ changing a colour, font or section, read this page.
 | Hairlines | `stone-200`, or `stone-900` at 7% |
 | Accent (`amber-*` scale = guest-book ink) | `amber-600` `#3649a2`: primary selection, focus ring, the one figure that matters |
 
-- **Type:** Figtree for the interface (400/500, 600 rarely). Newsreader (`font-brand`, light 300–350, optical sizes) is for the wordmark and landing headlines only. Use sentence case everywhere: no tracked capitals or eyebrows above headings, and no trailing periods on headings.
+- **Type:** Nunito Sans for the interface, 400 and 500 only: hierarchy comes from size and colour, never from bold. Newsreader (`font-brand`, light 300–350, optical sizes) is for the wordmark and landing headlines only. Use sentence case everywhere: no tracked capitals or eyebrows above headings, and no trailing periods on headings.
 - **Radius:** 10px for controls, 16px (`rounded-2xl`) for cards and panels. Language pills and avatars are the only pills.
 - **Depth:** light, neutral shadows (`0 8px 24px rgba(23,24,26,.08)`). No coloured glow and no glass.
 - **Motion:** one curve (`--ease-out`, `cubic-bezier(0.22,1,0.36,1)`). The landing page has the wordmark fly-through and the photo develop (`mira-develop`, scroll-driven where supported) and respects `prefers-reduced-motion`. Avoid `transition-all` and hover lifts.

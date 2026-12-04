@@ -1412,4 +1412,10 @@ export const EN = {
   "Hesap açmak için iletişime geçin": "Contact us to open an account",
   "Misafirlerin giriş yapmasına gerek yoktur; masadaki QR kodu okutmaları yeterli.": "Guests don’t need to sign in; scanning the QR code on the table is enough.",
   "Hesabınızı birlikte açalım": "Let’s open your account together",
+  "Altı şablon, sizin renkleriniz": "Six templates, your colours",
+  "Dört adımda, kâğıtsız": "Four steps, no paper",
+  "Yanıt toplamanın en kolay yolu": "The easiest way to collect RSVPs",
+  "Düğün günü için de hazır": "Ready for the big day too",
+  "İlk davetiyenizi bugün gönderin": "Send your first invitation today",
+  "Detaylı bilgi için bize ulaşın": "Get in touch for details",
 } as const;

@@ -149,7 +149,7 @@ export function HostEventApp({ eventId }: { eventId: string }) {
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[11px] font-medium text-stone-500">{t("Düğün öncesi")}</span>
-            <span className="block text-sm font-semibold text-stone-900">{t("Davetiye & Oturma")}</span>
+            <span className="block text-sm font-medium text-stone-900">{t("Davetiye & Oturma")}</span>
             <span className="block truncate text-xs text-stone-500">{t("Kişiye özel davetiye bağlantıları, katılım yanıtları ve oturma planı")}</span>
           </span>
           <Armchair className="h-5 w-5 shrink-0 text-stone-400" />
@@ -170,7 +170,7 @@ export function HostEventApp({ eventId }: { eventId: string }) {
                 >
                   <Icon className="h-4 w-4" /> {t(label)}
                   {id === "media" && stats.pending > 0 && (
-                    <span className="rounded-full bg-amber-400 px-1.5 text-[10px] font-bold text-amber-950">{stats.pending}</span>
+                    <span className="rounded-full bg-amber-400 px-1.5 text-[10px] font-medium text-amber-950">{stats.pending}</span>
                   )}
                 </button>
               </li>
@@ -229,7 +229,7 @@ function AlbumClosedCard({ event, onOpened, onMessage }: { event: HostEventDto; 
       </span>
       <span className="min-w-0 flex-1 basis-60">
         <span className="block text-[11px] font-medium text-stone-500">{t("Düğün günü")}</span>
-        <span className="block text-sm font-semibold text-stone-900">{t("Fotoğraf albümü henüz açılmadı")}</span>
+        <span className="block text-sm font-medium text-stone-900">{t("Fotoğraf albümü henüz açılmadı")}</span>
         <span className="block text-xs leading-relaxed text-stone-500">
           {needsDrive
             ? t("Albümü açmak için önce Etkinliklerim sayfasındaki “Google Drive depolama” kartından Drive’ınızı bağlayın.")
@@ -237,11 +237,11 @@ function AlbumClosedCard({ event, onOpened, onMessage }: { event: HostEventDto; 
         </span>
       </span>
       {needsDrive ? (
-        <Link href="/dashboard" className="rounded-2xl border border-stone-300 px-4 py-2.5 text-sm font-semibold text-stone-800">
+        <Link href="/dashboard" className="rounded-2xl border border-stone-300 px-4 py-2.5 text-sm font-medium text-stone-800">
           {t("Drive’ı bağla")}
         </Link>
       ) : (
-        <button type="button" onClick={() => void open()} disabled={opening || event.plan !== "pro"} className="inline-flex items-center gap-2 rounded-2xl bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50">
+        <button type="button" onClick={() => void open()} disabled={opening || event.plan !== "pro"} className="inline-flex items-center gap-2 rounded-2xl bg-stone-900 px-4 py-2.5 text-sm font-medium text-white disabled:opacity-50">
           {opening && <Loader2 className="h-4 w-4 animate-spin" />} {t("Albümü aç")}
         </button>
       )}

@@ -331,7 +331,7 @@ export function LiveWall({ slug }: { slug: string }) {
               {t("Yeni")}
             </span>
           )}
-          {current.guestName && <p className="text-lg font-semibold">{current.guestName}</p>}
+          {current.guestName && <p className="text-lg font-medium">{current.guestName}</p>}
           {current.tableNo !== null && <p className="text-sm text-white/70">🪑 {t("Masa {n}", { n: current.tableNo })}</p>}
           {current.note && <p className="text-base text-white/85 italic">“{current.note}”</p>}
         </div>
@@ -351,7 +351,7 @@ export function LiveWall({ slug }: { slug: string }) {
       {guestUrl && (
         <div className="absolute right-8 bottom-8 flex flex-col items-center gap-2 rounded-3xl bg-white p-4 text-center text-stone-900 shadow-2xl">
           <QRCodeSVG value={guestUrl} size={150} level="M" fgColor="#111111" />
-          <p className="max-w-[160px] text-sm leading-tight font-semibold">{t("Okut, fotoğrafını paylaş!")}</p>
+          <p className="max-w-[160px] text-sm leading-tight font-medium">{t("Okut, fotoğrafını paylaş!")}</p>
         </div>
       )}
 

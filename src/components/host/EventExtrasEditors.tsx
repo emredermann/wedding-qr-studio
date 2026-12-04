@@ -67,7 +67,7 @@ function EmojiPicker({ item, onPick }: { item: ScheduleItem; onPick: (emoji: str
           <button
             type="button"
             onClick={() => pick(null)}
-            className={`mb-1.5 flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-xs hover:bg-stone-100 ${!item.emoji ? "bg-stone-100 font-semibold text-stone-900" : "text-stone-600"}`}
+            className={`mb-1.5 flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-xs hover:bg-stone-100 ${!item.emoji ? "bg-stone-100 font-medium text-stone-900" : "text-stone-600"}`}
           >
             <span className="text-base">{auto}</span> {t("Otomatik (başlıktan)")}
           </button>
@@ -116,7 +116,7 @@ export function ScheduleEditor({
     <div className="@container space-y-2">
       {value.length === 0 && <p className="text-xs text-stone-500">{t(example)}</p>}
       {value.length > 0 && (
-        <div aria-hidden className="grid grid-cols-[2.25rem_6.5rem_1fr_auto] gap-2 px-1 text-[11px] font-semibold text-stone-500 @md:grid-cols-[2.25rem_6.5rem_1fr_12.5rem_auto]">
+        <div aria-hidden className="grid grid-cols-[2.25rem_6.5rem_1fr_auto] gap-2 px-1 text-[11px] font-medium text-stone-500 @md:grid-cols-[2.25rem_6.5rem_1fr_12.5rem_auto]">
           <span className="text-center">{t("Simge")}</span>
           <span>{t("Saat")}</span>
           <span>{t("Başlık")}</span>

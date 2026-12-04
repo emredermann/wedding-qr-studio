@@ -186,7 +186,7 @@ export function GuestApp({ slug }: { slug: string }) {
 
           <form onSubmit={saveName} className="mt-8 space-y-3 text-left">
             <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold text-stone-600">{t("Adınız veya rumuzunuz")}</span>
+              <span className="mb-1.5 block text-xs font-medium text-stone-600">{t("Adınız veya rumuzunuz")}</span>
               <input
                 autoFocus
                 value={nameDraft}
@@ -199,7 +199,7 @@ export function GuestApp({ slug }: { slug: string }) {
             <button
               type="submit"
               disabled={!nameDraft.trim()}
-              className="w-full rounded-2xl py-3.5 text-base font-semibold text-white shadow-md disabled:opacity-50"
+              className="w-full rounded-2xl py-3.5 text-base font-medium text-white shadow-md disabled:opacity-50"
               style={{ backgroundColor: "var(--accent)" }}
             >
               {t("Başla")}

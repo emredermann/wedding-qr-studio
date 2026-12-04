@@ -205,14 +205,14 @@ export function ReportPanel({ event }: { event: HostEventDto }) {
           <dl className="grid grid-cols-3 gap-2 sm:grid-cols-6">
             {kpis.map(([label, value]) => (
               <div key={String(label)} className="rounded-2xl bg-stone-50 px-3 py-2.5">
-                <dd className="text-xl font-semibold tabular-nums text-stone-900">{value}</dd>
+                <dd className="text-xl font-medium tabular-nums text-stone-900">{value}</dd>
                 <dt className="text-[11px] text-stone-500">{label}</dt>
               </div>
             ))}
           </dl>
           {report.hourly.length > 0 && (
             <div>
-              <p className="mb-2 text-xs font-semibold text-stone-600">
+              <p className="mb-2 text-xs font-medium text-stone-600">
                 {t("Saatlere göre yüklemeler")}
                 {peak && peak.count > 0 && <span className="font-normal text-stone-500"> · {t("en yoğun: {time}", { time: hourLabel(peak.hour) })}</span>}
               </p>
@@ -225,7 +225,7 @@ export function ReportPanel({ event }: { event: HostEventDto }) {
           )}
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <p className="mb-1.5 text-xs font-semibold text-stone-600">{t("En aktif misafirler")}</p>
+              <p className="mb-1.5 text-xs font-medium text-stone-600">{t("En aktif misafirler")}</p>
               <ol className="space-y-1 text-sm">
                 {report.topContributors.map((c, i) => (
                   <li key={i} className="flex justify-between gap-2">
@@ -237,7 +237,7 @@ export function ReportPanel({ event }: { event: HostEventDto }) {
               </ol>
             </div>
             <div>
-              <p className="mb-1.5 text-xs font-semibold text-stone-600">{t("Görevler")}</p>
+              <p className="mb-1.5 text-xs font-medium text-stone-600">{t("Görevler")}</p>
               <ul className="space-y-1 text-sm">
                 {report.challenges.map((c) => (
                   <li key={c.id} className="flex justify-between gap-2">

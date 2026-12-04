@@ -50,7 +50,7 @@ export function RepliesTab({ data, readOnly, mutate }: { data: InvitationsDto; r
             {replies.map((i) => (
               <li key={i.id} className="rounded-3xl border border-stone-200 bg-white p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-stone-900">{i.name ?? i.party[0] ?? t("İsimsiz davetiye")}</p>
+                  <p className="text-sm font-medium text-stone-900">{i.name ?? i.party[0] ?? t("İsimsiz davetiye")}</p>
                   <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_CLASS[i.status]}`}>
                     {i.status === "yes" ? t("{n} kişi katılıyor", { n: i.party.length }) : t(STATUS_LABEL[i.status])}
                   </span>
@@ -94,7 +94,7 @@ export function RepliesTab({ data, readOnly, mutate }: { data: InvitationsDto; r
               </a>
             )}
             {!readOnly && (
-              <button type="button" onClick={() => void sync()} disabled={syncing} className="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">
+              <button type="button" onClick={() => void sync()} disabled={syncing} className="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3 py-2 text-sm font-medium text-white disabled:opacity-50">
                 {syncing ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />} {sheet.url ? t("Şimdi güncelle") : t("Tabloyu oluştur")}
               </button>
             )}

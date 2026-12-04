@@ -113,7 +113,7 @@ export function DesignEditor({ data, readOnly, mutate }: { data: InvitationsDto;
                     )}
                   </div>
                   <div className="border-t border-stone-100 bg-white px-3 py-2">
-                    <p className="text-sm font-semibold text-stone-900">{t(TEMPLATE_LABEL[tpl].name)}</p>
+                    <p className="text-sm font-medium text-stone-900">{t(TEMPLATE_LABEL[tpl].name)}</p>
                     <p className="truncate text-[11px] text-stone-500">{t(TEMPLATE_LABEL[tpl].mood)}</p>
                   </div>
                 </button>
@@ -130,7 +130,7 @@ export function DesignEditor({ data, readOnly, mutate }: { data: InvitationsDto;
                   disabled={readOnly}
                   onClick={() => set("accent", "")}
                   title={t("Şablonun rengi")}
-                  className={`h-8 rounded-full border px-2.5 text-xs ${design.accent === "" ? "border-stone-900 font-semibold" : "border-stone-300 text-stone-600"}`}
+                  className={`h-8 rounded-full border px-2.5 text-xs ${design.accent === "" ? "border-stone-900 font-medium" : "border-stone-300 text-stone-600"}`}
                 >
                   {t("Şablonun")}
                 </button>
@@ -279,7 +279,7 @@ export function DesignEditor({ data, readOnly, mutate }: { data: InvitationsDto;
         {!readOnly && (
           <div className="sticky bottom-3 z-10 flex items-center gap-3 rounded-2xl border border-stone-200 bg-white/95 p-3 shadow-lg backdrop-blur">
             <span className="flex-1 text-xs text-stone-500">{dirty ? t("Kaydedilmemiş değişiklikler var") : t("Tüm değişiklikler kaydedildi")}</span>
-            <button type="button" onClick={() => void save()} disabled={saving || !dirty} className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-40">
+            <button type="button" onClick={() => void save()} disabled={saving || !dirty} className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-medium text-white disabled:opacity-40">
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} {t("Kaydet")}
             </button>
           </div>
@@ -288,7 +288,7 @@ export function DesignEditor({ data, readOnly, mutate }: { data: InvitationsDto;
 
       <div className="lg:sticky lg:top-4 lg:self-start">
         <div className="mb-2 flex items-center justify-between">
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500">
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500">
             <Eye className="h-3.5 w-3.5" /> {t("Misafirin göreceği")}
           </p>
           {design.envelope && (

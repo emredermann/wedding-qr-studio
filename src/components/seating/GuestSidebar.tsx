@@ -133,7 +133,7 @@ export function GuestSidebar({
       {pickedGuestId && (
         <div className="flex items-center gap-2 border-b border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
           <span className="flex-1">{t("Yerleştirmek için bir sandalyeye dokunun.")}</span>
-          <button type="button" onClick={() => onPick(null)} className="font-semibold underline">
+          <button type="button" onClick={() => onPick(null)} className="font-medium underline">
             {t("Vazgeç")}
           </button>
         </div>
@@ -164,7 +164,7 @@ export function GuestSidebar({
                 className={`flex cursor-grab items-center gap-2.5 rounded-xl px-2 py-1.5 text-left select-none ${picked ? "bg-amber-100 ring-1 ring-amber-400" : "hover:bg-stone-100"}`}
                 style={{ touchAction: "pan-y" }}
               >
-                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${g.seat ? "bg-stone-900 text-white" : "border border-dashed border-stone-400 text-stone-600"}`}>
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-medium ${g.seat ? "bg-stone-900 text-white" : "border border-dashed border-stone-400 text-stone-600"}`}>
                   {initials(g.name)}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -213,7 +213,7 @@ export function GuestSidebar({
       </form>
 
       {dragActive && (
-        <div className="pointer-events-none absolute inset-x-3 bottom-20 flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50/95 py-4 text-xs font-semibold text-amber-900">
+        <div className="pointer-events-none absolute inset-x-3 bottom-20 flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50/95 py-4 text-xs font-medium text-amber-900">
           <UserMinus className="h-4 w-4" /> {t("Masadan kaldırmak için buraya bırakın")}
         </div>
       )}

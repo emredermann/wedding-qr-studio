@@ -132,7 +132,7 @@ export function DriveConnectionCard({
                 {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Unplug className="h-3.5 w-3.5" />} {t("Bağlantıyı kaldır")}
               </button>
             ) : (
-              <a href={CONNECT_URL} onClick={() => trackEvent("drive_connect_started")} className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white">
+              <a href={CONNECT_URL} onClick={() => trackEvent("drive_connect_started")} className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-2.5 text-sm font-medium text-white">
                 <HardDrive className="h-4 w-4" />
                 {status.status === "revoked" ? t("Yeniden bağla") : t("Google Drive’ı bağla")}
               </a>

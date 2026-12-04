@@ -35,7 +35,7 @@ export function TemplateShowcase() {
               />
             </div>
           </div>
-          <figcaption className="bg-white px-4 py-3 text-sm font-semibold text-stone-900">{t(NAMES[tpl])}</figcaption>
+          <figcaption className="bg-white px-4 py-3 text-sm font-medium text-stone-900">{t(NAMES[tpl])}</figcaption>
         </figure>
       ))}
     </div>

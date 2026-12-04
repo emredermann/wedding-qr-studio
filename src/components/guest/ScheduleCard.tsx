@@ -147,7 +147,7 @@ export function ScheduleCard({
                 <div className={`min-w-0 flex-1 pt-1.5 ${last ? "" : "pb-3"} ${isPast ? "text-stone-400" : "text-stone-800"}`}>
                   <div className="flex flex-wrap items-baseline gap-x-2">
                     <span className="text-xs tabular-nums text-stone-500">{item.time}</span>
-                    <span className={`text-sm ${isCurrent ? "font-semibold" : ""} ${isPast ? "line-through decoration-stone-300" : ""}`}>{item.title}</span>
+                    <span className={`text-sm ${isCurrent ? "font-medium" : ""} ${isPast ? "line-through decoration-stone-300" : ""}`}>{item.title}</span>
                     {isCurrent && (
                       <span className="rounded-full px-2 py-0.5 text-[10px] font-medium text-white" style={{ backgroundColor: "var(--accent)" }}>
                         {t("şimdi")}
@@ -162,7 +162,7 @@ export function ScheduleCard({
                         setOpen(false);
                         onShareMoment();
                       }}
-                      className="mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white shadow-sm"
+                      className="mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-white shadow-sm"
                       style={{ backgroundColor: "var(--accent)" }}
                     >
                       <Camera className="h-3.5 w-3.5" /> {t("Bu anı paylaş")}

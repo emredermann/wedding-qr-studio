@@ -335,7 +335,7 @@ export function UploadPanel({
           style={{ backgroundColor: "var(--accent)" }}
         >
           <Camera className="h-8 w-8" />
-          <span className="text-sm font-semibold">{t("Fotoğraf / Video Çek")}</span>
+          <span className="text-sm font-medium">{t("Fotoğraf / Video Çek")}</span>
         </button>
         <button
           type="button"
@@ -344,7 +344,7 @@ export function UploadPanel({
           style={{ borderColor: "var(--accent)", color: "var(--accent)" }}
         >
           <ImagePlus className="h-8 w-8" />
-          <span className="text-sm font-semibold">{t("Galeriden Seç")}</span>
+          <span className="text-sm font-medium">{t("Galeriden Seç")}</span>
         </button>
         <input
           ref={cameraRef}
@@ -439,7 +439,7 @@ export function UploadPanel({
       {items.length > 0 && (
         <div className="rounded-3xl border border-stone-200 bg-surface p-3">
           <div className="mb-2 flex items-center justify-between px-1">
-            <p className="text-sm font-semibold text-stone-800">
+            <p className="text-sm font-medium text-stone-800">
               {t("Yüklemeler")} <span className="font-normal text-stone-500">({doneCount}/{items.length})</span>
             </p>
             {doneCount > 0 && (

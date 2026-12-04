@@ -281,7 +281,7 @@ export function SettingsTab({
           <h3 className={ui.sectionTitle}>{t("Paylaşım çerçevesi")}</h3>
           <ShareFrameEditor event={event} value={shareFrame} onChange={setShareFrame} />
         </div>
-        <button type="submit" disabled={saving} className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-3 text-sm font-semibold text-white disabled:opacity-60">
+        <button type="submit" disabled={saving} className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-3 text-sm font-medium text-white disabled:opacity-60">
           {saving && <Loader2 className="h-4 w-4 animate-spin" />} {t("Kaydet")}
         </button>
         {/* Only the brand changes here, so unsaved edits in the form above are kept. */}
@@ -291,9 +291,9 @@ export function SettingsTab({
         </fieldset>
         {event.role === "owner" && (
           <div className="rounded-3xl border border-rose-200 bg-rose-50/60 p-5">
-            <h3 className="text-sm font-semibold text-rose-800">{t("Etkinliği sil")}</h3>
+            <h3 className="text-sm font-medium text-rose-800">{t("Etkinliği sil")}</h3>
             <p className="mt-1 text-xs text-rose-700">{t("Etkinlik kaydı silinir; Drive klasörü çöp kutusuna taşınır ve 30 gün içinde geri alınabilir.")}</p>
-            <button type="button" onClick={deleteEvent} disabled={deleting} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-4 py-2 text-xs font-semibold text-white">
+            <button type="button" onClick={deleteEvent} disabled={deleting} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-4 py-2 text-xs font-medium text-white">
               {deleting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />} {t("Etkinliği sil")}
             </button>
           </div>
