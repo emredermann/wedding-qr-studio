@@ -701,7 +701,7 @@ export default async function HomePage() {
             text={t("Etkinlik türünüze göre önerilen şablonlarla başlayın: düğün masasından konferans salonuna, masa kartı, giriş panosu ya da sadece QR; hepsi baskıya hazır.")}
           />
           {/* A tabletop in daylight: three tent cards in the real template palettes. */}
-          <div className="relative overflow-hidden rounded-2xl bg-[#dfe0dd] px-6 pt-14 pb-20 sm:px-12" aria-hidden>
+          <div className="relative overflow-hidden rounded-2xl bg-stone-200 px-6 pt-14 pb-20 sm:px-12" aria-hidden>
             <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/[0.05] to-transparent" />
             <div className="relative mx-auto grid max-w-3xl grid-cols-3 items-end gap-4 sm:gap-10">
               <div className="-rotate-[3deg]">
