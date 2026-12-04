@@ -40,8 +40,9 @@ fly-through.
 - Guest photos on the landing page are openly licensed Wikimedia Commons
   photos picked with the Hallmark photo library (Nutlope/hallmark). Sources and
   credits: `scripts/landing-shots/photos/credits.json`, mirrored in
-  `src/lib/landing-photos.ts`. The footer credits every photo with a link (CC BY
-  and CC BY-SA require it). Use only photos with such a licence, or the
+  `src/lib/landing-photos.ts`. Every photo is credited with a link on
+  `/fotograf-kaynaklari`, linked from the footer (CC BY and CC BY-SA require
+  it; do not remove the page or the link). Use only photos with such a licence, or the
   host's own with consent; never stock sites.
 - App screens are real screenshots, not drawings: run the dev server, then
   `node scripts/landing-shots/capture.mjs scripts/landing-shots/photos`
