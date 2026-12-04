@@ -11,7 +11,7 @@ export const BRAND = {
   },
   /** Default accent for new events' guest pages (quiet ink; AA contrast with white text). */
   defaultEventColor: "#1f1c19",
-  /** "Pro'ya geçin" target (mailto: or https:), from NEXT_PUBLIC_SALES_CONTACT; empty = no link. */
+  /** "Talk to the team" target (service requests) (mailto: or https:), from NEXT_PUBLIC_SALES_CONTACT; empty = no link. */
   salesContact: process.env.NEXT_PUBLIC_SALES_CONTACT ?? "",
   /** Folder created in each connected Google Drive. */
   driveFolderName: "Mira",

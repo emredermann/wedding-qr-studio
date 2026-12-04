@@ -17,8 +17,9 @@ import { apiFetch, errorMessage } from "@/lib/client/api";
 import { newExtraId, type Challenge, type ScheduleItem } from "@/lib/event-extras";
 import { EVENT_PRESETS, presetFor, type EventType, type ThemeId } from "@/lib/event-presets";
 import type { AppearanceInput } from "@/lib/branding";
-import type { Plan } from "@/lib/plans";
-import { ProBadge, ProLock } from "@/components/host/ProGate";
+import type { Plan, ServiceStatus } from "@/lib/plans";
+import { ServiceLock } from "@/components/host/ServiceGate";
+import { BRAND } from "@/lib/brand";
 import type { DriveConnectionStatusDto, HostEventDto, HostEventListItem } from "@/types/domain";
 import { useLang, useT } from "@/lib/i18n/provider";
 import { ui } from "@/components/ui/styles";
@@ -32,6 +33,7 @@ export function EventsDashboard() {
   const { lang, locale } = useLang();
   const [events, setEvents] = useState<HostEventListItem[] | null>(null);
   const [plan, setPlan] = useState<Plan | null>(null);
+  const [service, setService] = useState<ServiceStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [form, setForm] = useState({ title: "", coupleNames: "", eventDate: "", slug: "" });
@@ -90,10 +92,11 @@ export function EventsDashboard() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await apiFetch<{ items: HostEventListItem[]; plan: Plan }>("/api/host/events");
+        const res = await apiFetch<{ items: HostEventListItem[]; plan: Plan; service?: ServiceStatus }>("/api/host/events");
         if (!cancelled) {
           setEvents(res.items);
           setPlan(res.plan);
+          setService(res.service ?? { plan: res.plan, until: null, lapsed: false });
         }
       } catch (err) {
         if (!cancelled) setError(errorMessage(err));
@@ -161,9 +164,21 @@ export function EventsDashboard() {
           <DriveConnectionCard status={drive} onChanged={() => setDriveReload((n) => n + 1)} />
           <div className="mb-4 flex items-center justify-between gap-3">
             <h1 className="font-serif text-3xl text-stone-900">{t("Etkinliklerim")}</h1>
-            {plan && (
+            {service && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-xs text-stone-600">
-                {t("Paketiniz:")} {plan === "pro" ? <ProBadge /> : <strong className="font-medium text-stone-800">{t("Ücretsiz")}</strong>}
+                {service.plan === "pro" ? (
+                  <>
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden />
+                    <strong className="font-medium text-stone-800">{t("{brand} hizmeti aktif", { brand: BRAND.name })}</strong>
+                    {service.until && (
+                      <span>
+                        · {t("{date} tarihine kadar", { date: new Date(`${service.until}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" }) })}
+                      </span>
+                    )}
+                  </>
+                ) : (
+                  <strong className="font-medium text-stone-800">{service.lapsed ? t("Hizmet süreniz doldu") : t("Ortak yönetici hesabı")}</strong>
+                )}
               </span>
             )}
           </div>
@@ -176,10 +191,10 @@ export function EventsDashboard() {
           {events && events.length === 0 && (
             <div className="rounded-3xl border border-dashed border-stone-300 bg-white p-10 text-center text-stone-600">
               <CalendarHeart className="mx-auto mb-3 h-8 w-8 text-stone-400" />
-              {plan === "free" ? t("Henüz bir etkinlik yok. Etkinlik oluşturmak için Pro paket gerekir.") : t("Henüz bir etkinlik yok. Formdan ilk etkinliğinizi oluşturun.")}
+              {plan === "free" ? t("Henüz bir etkinlik yok. Yeni etkinlik açmak için {brand} ekibiyle iletişime geçin.", { brand: BRAND.name }) : t("Henüz bir etkinlik yok. Formdan ilk etkinliğinizi oluşturun.")}
               {plan === "free" && (
-                <Link href="/iletisim?kaynak=pro" className="mx-auto mt-4 flex w-fit items-center gap-1.5 rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50">
-                  <Mail className="h-4 w-4" /> {t("Pro için bize ulaşın")}
+                <Link href="/iletisim?kaynak=hizmet" className="mx-auto mt-4 flex w-fit items-center gap-1.5 rounded-full border border-stone-300 px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50">
+                  <Mail className="h-4 w-4" /> {t("{brand} ekibine ulaşın", { brand: BRAND.name })}
                 </Link>
               )}
             </div>
@@ -219,7 +234,7 @@ export function EventsDashboard() {
               <h2 className={`flex items-center gap-2 ${ui.sectionTitle}`}>
                 <Plus className="h-4 w-4" /> {t("Yeni etkinlik")}
               </h2>
-              <ProLock text={t("Yeni etkinlik oluşturmak için Pro paket gerekir. Mevcut etkinliklerinizi ve ortak yöneticisi olduğunuz etkinlikleri kullanmaya devam edebilirsiniz.")} />
+              <ServiceLock text={t("Yeni etkinlik açmak için {brand} hizmeti gerekir. Mevcut etkinliklerinizi ve ortak yöneticisi olduğunuz etkinlikleri kullanmaya devam edebilirsiniz.", { brand: BRAND.name })} />
             </div>
           ) : (
           <form onSubmit={create} className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm">

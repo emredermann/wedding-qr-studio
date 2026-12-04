@@ -41,7 +41,7 @@ const NAV: Array<{ href: string; label: MsgKey }> = [
   { href: "#davetiye", label: "Davetiye" },
   { href: "#ozellikler", label: "Özellikler" },
   { href: "#karsilastirma", label: "Karşılaştırma" },
-  { href: "#paketler", label: "Paketler" },
+  { href: "#hizmet", label: "Hizmet" },
   { href: "#sss", label: "Sorular" },
   { href: "/iletisim?kaynak=menu", label: "İletişim" },
 ];
@@ -221,7 +221,7 @@ const COMPARISON: { label: MsgKey; mira: Cell; apps: Cell; shared: Cell }[] = [
   { label: "Dijital davetiye ve LCV", mira: true, apps: "Ayrı uygulama", shared: false },
   { label: "Oturma planı", mira: true, apps: false, shared: false },
   { label: "Dosyalar kimde kalır", mira: "Sizin Drive’ınızda", apps: "Uygulamada", shared: "Platformda" },
-  { label: "Ücret", mira: "Pro paket", apps: "Çoğu zaman ücretli", shared: "Ücretsiz" },
+  { label: "Ücret", mira: "Etkinliğinize özel teklif", apps: "Çoğu zaman ücretli", shared: "Ücretsiz" },
 ];
 
 const INCLUDED: MsgKey[] = [
@@ -265,7 +265,7 @@ const FAQ: Array<{ q: MsgKey; a: MsgKey }> = [
   { q: "İstemediğim bir fotoğraf yüklenirse?", a: "Panelden tek dokunuşla gizleyebilir ya da silebilirsiniz. Onay modunu açarsanız, siz onaylamadıkça hiçbir kare görünmez." },
   {
     q: "Ücreti ne kadar?",
-    a: "Etkinlik oluşturmak ve ayarlarını yönetmek için Pro paket gerekir; Pro’da tüm özellikler açıktır, misafir ya da kare sınırı yoktur. Ortak yönetici olarak davet edildiğiniz etkinlikleri ücretsiz hesapla yönetebilirsiniz. Dosyalar kendi Google Drive’ınızda durduğu için depolama size ek maliyet çıkarmaz.",
+    a: "Mira bir hizmet olarak çalışır: hesabınızı biz açarız, etkinliğinizi birlikte kurarız. Ücret etkinliğinize göre belirlenir; hizmet süresince tüm özellikler açıktır, misafir ya da kare sınırı yoktur. Ortak yönetici olarak davet edildiğiniz etkinlikleri ücretsiz hesapla yönetebilirsiniz. Dosyalar kendi Google Drive’ınızda durduğu için depolama size ek maliyet çıkarmaz.",
   },
 ];
 
@@ -848,20 +848,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Pricing: Pro creates and manages events; free accounts keep using what they have */}
-      <section id="paketler" className={`${cls.wrap} ${cls.section} scroll-mt-20`}>
+      {/* Service: the Mira team sets up the account; co-hosts join for free */}
+      <section id="hizmet" className={`${cls.wrap} ${cls.section} scroll-mt-20`}>
         <SectionHead
-          title={t("Pro ile etkinliğinizi kurun")}
-          text={t("Tüm özellikler Pro pakette. Misafir, kare ya da süre sınırı yok; dosyalarınız kendi Google Drive’ınızda.")}
+          title={t("Etkinliğinizi birlikte kuralım")}
+          text={t("Mira hizmetinde tüm özellikler açık. Misafir, kare ya da süre sınırı yok; dosyalarınız kendi Google Drive’ınızda.")}
         />
         <div className="grid gap-12 rounded-2xl bg-stone-900 p-8 text-stone-50 sm:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <div className="flex flex-col">
-            <p className="text-sm text-stone-400">Pro</p>
+            <p className="text-sm text-stone-400">{t("Mira hizmeti")}</p>
             <p className="mt-3 font-brand text-5xl leading-tight">{t("Her şey dahil")}</p>
-            <p className="mt-3 text-[15px] leading-relaxed text-stone-400">{t("Etkinlik oluşturun, ayarlarını yönetin ve tüm araçları kullanın.")}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-stone-400">{t("Hesabınızı biz açarız; etkinliğinizi kurar, ayarlarını yönetir ve tüm araçları kullanırsınız.")}</p>
             <div className="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-10">
-              <Link href="/iletisim?kaynak=pro" className={cls.primaryOnDark}>
-                {t("Pro için iletişime geçin")}
+              <Link href="/iletisim?kaynak=hizmet" className={cls.primaryOnDark}>
+                {t("Mira ekibiyle görüşün")}
               </Link>
               <Link href="/login" className={cls.secondaryOnDark}>
                 {t("Giriş yapın")}

@@ -12,7 +12,7 @@ import {
   readShareFrame,
 } from "../src/lib/branding.ts";
 import { buildLeaderboard } from "../src/lib/leaderboard.ts";
-import { hasFeature, planFromMetadata } from "../src/lib/plans.ts";
+import { hasFeature, planFromMetadata, serviceFromMetadata } from "../src/lib/plans.ts";
 import { buildReport, type ReportMediaRow } from "../src/lib/report.ts";
 import { eventSettingsPatchSchema, settingsPatchToColumns } from "../src/lib/validation.ts";
 
@@ -26,6 +26,14 @@ describe("packages", () => {
     assert.equal(planFromMetadata({ plan: "pro", plan_until: "2026-11-23" }, now), "pro");
     assert.equal(planFromMetadata({ plan: "pro", plan_until: "2026-11-22" }, now), "free");
     assert.equal(planFromMetadata({ plan: "enterprise" }, now), "free");
+  });
+
+  it("tells an active service, a lapsed one and a co-host account apart", () => {
+    const now = new Date("2026-11-23T12:00:00Z");
+    assert.deepEqual(serviceFromMetadata({ plan: "pro", plan_until: "2027-12-31" }, now), { plan: "pro", until: "2027-12-31", lapsed: false });
+    assert.deepEqual(serviceFromMetadata({ plan: "pro" }, now), { plan: "pro", until: null, lapsed: false });
+    assert.deepEqual(serviceFromMetadata({ plan: "pro", plan_until: "2026-11-22" }, now), { plan: "free", until: "2026-11-22", lapsed: true });
+    assert.deepEqual(serviceFromMetadata({}, now), { plan: "free", until: null, lapsed: false });
   });
 
   it("gate only creating events and changing settings", () => {
