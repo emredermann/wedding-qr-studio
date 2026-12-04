@@ -19,7 +19,7 @@ export function InviteIllustration({ t }: { t: T }) {
   return (
     <div className="relative mx-auto h-[34rem] w-full max-w-[22rem] sm:max-w-[36rem]" aria-hidden>
       {/* Drive sheet */}
-      <div className="absolute top-8 right-0 hidden w-[17.5rem] rotate-[2deg] overflow-hidden sm:block rounded-xl border border-stone-200 bg-white shadow-[0_8px_24px_rgba(23,24,26,0.08)]">
+      <div className="absolute top-8 right-0 hidden w-[17.5rem] rotate-[2deg] overflow-hidden sm:block rounded-xl border border-stone-200 bg-white shadow-[0_8px_24px_rgba(31,28,25,0.08)]">
         <div className="flex items-center gap-2 border-b border-stone-100 bg-[#eef5ee] px-3 py-2 text-[11px] font-medium text-[#2f6b3b]">
           <Sheet className="h-3.5 w-3.5" strokeWidth={1.75} />
           {t("Davetiye Yanıtları")}
@@ -72,7 +72,7 @@ export function InviteIllustration({ t }: { t: T }) {
       </div>
 
       {/* Reply notification */}
-      <div className="absolute right-0 bottom-10 flex w-[17rem] sm:right-4 items-center gap-3 rounded-2xl border border-stone-200 bg-white p-3.5 shadow-[0_8px_24px_rgba(23,24,26,0.08)]">
+      <div className="absolute right-0 bottom-10 flex w-[17rem] sm:right-4 items-center gap-3 rounded-2xl border border-stone-200 bg-white p-3.5 shadow-[0_8px_24px_rgba(31,28,25,0.08)]">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-700">
           <Check className="h-4 w-4" />
         </span>
@@ -98,15 +98,15 @@ export function SeatingIllustration({ t }: { t: T }) {
             cx={Math.cos(a) * 52}
             cy={Math.sin(a) * 52}
             r={11}
-            fill={on ? "#26282a" : "#fff"}
-            stroke={on ? "#26282a" : "#979b9e"}
+            fill={on ? "#322f2b" : "#fff"}
+            stroke={on ? "#322f2b" : "#a39e98"}
             strokeWidth={1.5}
             strokeDasharray={on ? undefined : "3 3"}
           />
         );
       })}
-      <circle r={36} fill="#fff" stroke="#979b9e" strokeWidth={2} />
-      <text textAnchor="middle" y={4} fontSize={12} fontWeight={500} fill="#26282a">
+      <circle r={36} fill="#fff" stroke="#a39e98" strokeWidth={2} />
+      <text textAnchor="middle" y={4} fontSize={12} fontWeight={500} fill="#322f2b">
         {label}
       </text>
     </g>
@@ -117,12 +117,12 @@ export function SeatingIllustration({ t }: { t: T }) {
       <svg viewBox="0 0 520 400" className="h-auto w-full">
         <defs>
           <pattern id="landing-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e9eaeb" strokeWidth={1} />
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f0ede9" strokeWidth={1} />
           </pattern>
           <pattern id="landing-dance" width="24" height="24" patternUnits="userSpaceOnUse">
-            <rect width="24" height="24" fill="#f3f4f4" />
-            <rect width="12" height="12" fill="#e9eaeb" />
-            <rect x="12" y="12" width="12" height="12" fill="#e9eaeb" />
+            <rect width="24" height="24" fill="#f8f6f3" />
+            <rect width="12" height="12" fill="#f0ede9" />
+            <rect x="12" y="12" width="12" height="12" fill="#f0ede9" />
           </pattern>
         </defs>
         <rect width="520" height="400" rx="16" fill="#fafafa" />
@@ -130,16 +130,16 @@ export function SeatingIllustration({ t }: { t: T }) {
         {/* head table */}
         <g transform="translate(260 52)">
           {[-75, -25, 25, 75].map((x) => (
-            <circle key={x} cx={x} cy={-24} r={11} fill="#26282a" />
+            <circle key={x} cx={x} cy={-24} r={11} fill="#322f2b" />
           ))}
-          <rect x={-110} y={-12} width={220} height={34} rx={8} fill="#fff" stroke="#979b9e" strokeWidth={2} />
-          <text textAnchor="middle" y={9} fontSize={12} fontWeight={500} fill="#26282a">
+          <rect x={-110} y={-12} width={220} height={34} rx={8} fill="#fff" stroke="#a39e98" strokeWidth={2} />
+          <text textAnchor="middle" y={9} fontSize={12} fontWeight={500} fill="#322f2b">
             {t("Baş masa")}
           </text>
         </g>
         {/* dance floor */}
-        <rect x={190} y={150} width={140} height={110} rx={4} fill="url(#landing-dance)" stroke="#979b9e" strokeWidth={2} />
-        <text x={260} y={210} textAnchor="middle" fontSize={12} fontWeight={500} fill="#505357">
+        <rect x={190} y={150} width={140} height={110} rx={4} fill="url(#landing-dance)" stroke="#a39e98" strokeWidth={2} />
+        <text x={260} y={210} textAnchor="middle" fontSize={12} fontWeight={500} fill="#605c57">
           {t("Dans pisti")}
         </text>
         {round(95, 170, `${masa} 1`, 8)}

@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Camera, Check, ChevronDown, Hourglass, PartyPopper } from "lucide-react";
+import { CalendarDays, Camera, ChevronDown, Hourglass, PartyPopper } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { ScheduleIcon } from "@/components/ui/ScheduleIcon";
@@ -68,7 +68,7 @@ function headline(
 
 /**
  * Guest program card: a "now playing" header (live countdown + progress to the
- * next item on the event day) that expands into a timeline with line icons. Hidden when
+ * next item on the event day) that expands into a ruled timetable. Hidden when
  * the host set no schedule.
  */
 export function ScheduleCard({
@@ -135,35 +135,32 @@ export function ScheduleCard({
       )}
 
       {open && (
-        <ol className="relative border-t border-stone-100 px-4 py-3">
+        // A ruled timetable: one row an item, a finished row muted (never struck through).
+        <ol className="border-t border-stone-200 px-4">
           {schedule.map((item, index) => {
             const isCurrent = item.id === currentId;
             const isPast = currentIndex >= 0 && index < currentIndex;
             const isNext = (phase.kind === "live" || phase.kind === "warmup") && item.id === phase.nextId;
-            const last = index === schedule.length - 1;
             return (
-              <li key={item.id} className="relative flex gap-3 pb-1">
-                {/* Rail: icon bubble + connector line. */}
-                <span className="flex w-9 shrink-0 flex-col items-center">
-                  <span
-                    className={`flex h-9 w-9 items-center justify-center rounded-full transition ${isCurrent ? "text-white" : isPast ? "bg-stone-100 text-stone-400" : "bg-stone-100 text-stone-600"}`}
-                    style={isCurrent ? { backgroundColor: "var(--accent)" } : undefined}
-                    aria-hidden
-                  >
-                    {isPast ? <Check className="h-4 w-4" strokeWidth={1.5} /> : <ScheduleIcon item={item} />}
-                  </span>
-                  {!last && <span className={`my-1 w-0.5 flex-1 rounded-full ${isPast || isCurrent ? "" : "bg-stone-200"}`} style={isPast || isCurrent ? { backgroundColor: "var(--accent)", opacity: 0.4 } : undefined} />}
+              <li
+                key={item.id}
+                className="grid grid-cols-[2.75rem_1rem_minmax(0,1fr)] items-baseline gap-x-3 border-b border-stone-100 py-3 last:border-b-0"
+              >
+                <span className={`text-xs tabular-nums ${isPast ? "text-stone-400" : "text-stone-500"}`} style={isCurrent ? { color: "var(--accent)" } : undefined}>
+                  {item.time}
                 </span>
-                <div className={`min-w-0 flex-1 pt-1.5 ${last ? "" : "pb-3"} ${isPast ? "text-stone-400" : "text-stone-800"}`}>
-                  <div className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-xs tabular-nums text-stone-500">{item.time}</span>
-                    <span className={`text-sm ${isCurrent ? "font-medium" : ""} ${isPast ? "line-through decoration-stone-300" : ""}`}>{item.title}</span>
+                <span className={`translate-y-[3px] ${isPast ? "text-stone-300" : "text-stone-500"}`} style={isCurrent ? { color: "var(--accent)" } : undefined} aria-hidden>
+                  <ScheduleIcon item={item} />
+                </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <span className={`font-serif text-[15px] leading-snug ${isPast ? "text-stone-400" : "text-stone-900"}`}>{item.title}</span>
                     {isCurrent && (
                       <span className="rounded-full px-2 py-0.5 text-[10px] font-medium text-white" style={{ backgroundColor: "var(--accent)" }}>
                         {t("şimdi")}
                       </span>
                     )}
-                    {isNext && <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-medium text-stone-600">{t("sıradaki · {time}", { time: formatMinutes(phase.minutesToNext, lang) })}</span>}
+                    {isNext && <span className="text-[11px] text-stone-500">{t("sıradaki · {time}", { time: formatMinutes(phase.minutesToNext, lang) })}</span>}
                   </div>
                   {isCurrent && onShareMoment && (
                     <button

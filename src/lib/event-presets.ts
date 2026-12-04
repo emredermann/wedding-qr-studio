@@ -35,21 +35,21 @@ export interface ThemeDef {
 
 /** Mira's own paper-to-graphite scale — identical to globals.css, so "Minimal" events match the app. */
 const MIRA_SCALE: Scale = {
-  "50": "#f3f4f4",
-  "100": "#e9eaeb",
-  "200": "#dadcdd",
-  "300": "#c1c4c6",
-  "400": "#979b9e",
-  "500": "#6b6f73",
-  "600": "#505357",
-  "700": "#3b3e41",
-  "800": "#26282a",
-  "900": "#17181a",
-  "950": "#0d0e0f",
+  "50": "#f8f6f3",
+  "100": "#f0ede9",
+  "200": "#e2dfda",
+  "300": "#ccc7c2",
+  "400": "#a39e98",
+  "500": "#746f6a",
+  "600": "#605c57",
+  "700": "#4b4743",
+  "800": "#322f2b",
+  "900": "#1f1c19",
+  "950": "#13110e",
 };
 
 export const THEMES: Record<ThemeId, ThemeDef> = {
-  minimal: { id: "minimal", name: "Minimal", accent: "#17181a", scale: MIRA_SCALE, surface: "#ffffff", heading: "sans", dark: false },
+  minimal: { id: "minimal", name: "Minimal", accent: "#1f1c19", scale: MIRA_SCALE, surface: "#ffffff", heading: "sans", dark: false },
   elegant: {
     id: "elegant",
     name: "Zarif",
