@@ -35,15 +35,13 @@ type T = (key: MsgKey, vars?: Vars) => string;
 
 /* ------------------------------------------------------------------ content */
 
-const NAV: Array<{ href: string; label: MsgKey; wideOnly?: boolean }> = [
+const NAV: Array<{ href: string; label: MsgKey }> = [
   { href: "#nasil-calisir", label: "Nasıl çalışır" },
   { href: "#etkinlikler", label: "Etkinlikler" },
   { href: "#davetiye", label: "Davetiye" },
   { href: "#ozellikler", label: "Özellikler" },
-  { href: "#karsilastirma", label: "Karşılaştırma" },
-  { href: "#hizmet", label: "Hizmet" },
   { href: "#sss", label: "Sorular" },
-  { href: "/hakkimizda", label: "Hakkımızda", wideOnly: true },
+  { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/iletisim?kaynak=menu", label: "İletişim" },
 ];
 
@@ -555,7 +553,7 @@ export default async function HomePage() {
           </Link>
           <nav className="hidden items-center gap-7 text-[14px] lg:flex">
             {NAV.map((n) => (
-              <a key={n.href} href={n.href} className={`opacity-75 transition-opacity hover:opacity-100 ${n.wideOnly ? "hidden xl:inline" : ""}`}>
+              <a key={n.href} href={n.href} className="opacity-75 transition-opacity hover:opacity-100">
                 {t(n.label)}
               </a>
             ))}
@@ -927,7 +925,10 @@ export default async function HomePage() {
             ))}
           </nav>
         </div>
-        <p className={`${cls.wrap} pb-10 text-[11px]`}>
+        <p className={`${cls.wrap} flex gap-6 pb-10 text-[11px]`}>
+          <Link href="/kvkk" className="text-stone-500 transition-colors hover:text-stone-300">
+            {t("KVKK Aydınlatma Metni")}
+          </Link>
           <Link href="/fotograf-kaynaklari" className="text-stone-500 transition-colors hover:text-stone-300">
             {t("Fotoğraf kaynakları")}
           </Link>

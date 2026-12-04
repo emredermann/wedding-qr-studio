@@ -390,7 +390,6 @@ export const EN = {
   // ── landing
   "Nasıl çalışır": "How it works",
   "Özellikler": "Features",
-  "Karşılaştırma": "Comparison",
   "Sorular": "FAQ",
   "Kartlar masada": "Cards on the tables",
   "Kartınızı panelde birkaç dakikada tasarlayın, yazdırın ve masalara yerleştirin.": "Design your card in the dashboard in a few minutes, print it and place it on the tables.",
@@ -1347,7 +1346,6 @@ export const EN = {
   "Yeni kareler salonda": "New photos in the hall",
   "Albümün tadını çıkarır": "Enjoys the album",
   "Diğer misafirlerin karelerine göz atar, sevdiklerine kalp bırakır, çerçeveli bir kopyasını paylaşır.": "Browses other guests' photos, hearts their favourites and shares a framed copy.",
-  "Bilgilerimin, talebime dönüş yapılması amacıyla KVKK kapsamında işleneceği konusunda bilgilendirildim.": "I have been informed that my details will be processed under KVKK to reply to my request.",
   "Devam etmek için bilgilendirme kutusunu işaretleyin.": "Tick the notice box to continue.",
   "Kapalıysa misafirler yalnızca kendi yüklediklerini görür.": "When off, guests only see their own uploads.",
   // ── event background and icon
@@ -1422,7 +1420,6 @@ export const EN = {
   "Mira hizmeti": "Mira service",
   "Hesabınızı biz açarız; etkinliğinizi kurar, ayarlarını yönetir ve tüm araçları kullanırsınız.": "We open your account; you set up your event, manage its settings and use every tool.",
   "Mira ekibiyle görüşün": "Talk to the Mira team",
-  "Hizmet": "Service",
 
   // ── Contact form checks
   "Bunu mu demek istediniz: {email}?": "Did you mean {email}?",
@@ -1452,4 +1449,7 @@ export const EN = {
   "Her yeni etkinlik bizim için de bir ilk. Mira’yı her gün biraz daha iyi yapmak için çalışıyor, sizden gelen her fikri dikkatle dinliyoruz.": "Every new event is a first for us too. We work to make Mira a little better every day, and we listen closely to every idea you share.",
   "Etkinliğinizi konuşmak için sabırsızlanıyoruz.": "We can’t wait to talk about your event.",
   "Bizimle tanışın": "Get to know us",
+  "Bilgilerimin, talebime dönüş yapılması amacıyla işlenmesine ilişkin ": "I have read the ",
+  "KVKK Aydınlatma Metni": "privacy notice (KVKK)",
+  "’ni okudum ve bilgilendirildim.": " on how my details are processed to reply to my request.",
 } as const;
