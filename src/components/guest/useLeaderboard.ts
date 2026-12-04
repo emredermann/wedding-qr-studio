@@ -27,4 +27,3 @@ export function useLeaderboard(slug: string, enabled: boolean, refreshKey: unkno
   return enabled ? board : null;
 }
 
-export const MEDALS = ["🥇", "🥈", "🥉"] as const;

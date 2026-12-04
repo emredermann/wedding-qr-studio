@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, FileDown, ImageUp, Loader2, Printer } from "lucide-react";
+import { Armchair, DoorOpen, Download, FileDown, ImageUp, Loader2, Printer } from "lucide-react";
 import { QRCodeCanvas } from "qrcode.react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -1082,7 +1082,7 @@ export function QrCardDesigner({
               </button>
             ))}
           </div>
-          {isBoard && <p className={`mt-2 ${ui.hint}`}>🚪 {t("Kapıya konacak tek bir QR. Okutan misafirin yüklemeleri ana albüme gider (masa numarası olmadan).")}</p>}
+          {isBoard && <p className={`mt-2 flex items-start gap-1.5 ${ui.hint}`}><DoorOpen className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden /> {t("Kapıya konacak tek bir QR. Okutan misafirin yüklemeleri ana albüme gider (masa numarası olmadan).")}</p>}
       </section>
       {kind === "qr" ? (
         <QrOnlyExport
@@ -1185,8 +1185,8 @@ export function QrCardDesigner({
 
         <section className={isBoard ? "hidden" : "grid grid-cols-3 gap-3"}>
           {!isBoard && (<>
-          <p className="col-span-full rounded-xl bg-stone-100 px-3 py-2 text-[11px] text-stone-600">
-            🪑 {tableNumbers ? t("Masa numaraları açık: her kartın QR kodu kendi masasını taşır. Masa no aralığını girin.") : t("Tüm kartlarda aynı QR kodu kullanılır. Masaya özel QR için Ayarlar’da “Masa numaraları”nı açın.")}
+          <p className="col-span-full flex items-start gap-1.5 rounded-xl bg-stone-100 px-3 py-2 text-[11px] text-stone-600">
+            <Armchair className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden /> {tableNumbers ? t("Masa numaraları açık: her kartın QR kodu kendi masasını taşır. Masa no aralığını girin.") : t("Tüm kartlarda aynı QR kodu kullanılır. Masaya özel QR için Ayarlar’da “Masa numaraları”nı açın.")}
           </p>
           <label className="block">
             <span className={label}>{t("Masa etiketi")}</span>

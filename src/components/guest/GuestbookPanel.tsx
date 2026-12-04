@@ -76,7 +76,7 @@ export function GuestbookPanel({
       setMessages((prev) => [res.item, ...prev]);
       trackEvent("guestbook_note_sent");
       setText("");
-      onMessage(event.requireApproval ? t("Mesajınız onaydan sonra görünecek. Teşekkürler!") : t("Mesajınız anı defterine eklendi 💛"), "success");
+      onMessage(event.requireApproval ? t("Mesajınız onaydan sonra görünecek. Teşekkürler!") : t("Mesajınız anı defterine eklendi"), "success");
     } catch (error) {
       onMessage(errorMessage(error), "error");
     } finally {

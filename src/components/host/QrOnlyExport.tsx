@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Loader2 } from "lucide-react";
+import { Armchair, Download, Loader2 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useMemo, useState } from "react";
 import { flushSync } from "react-dom";
@@ -178,8 +178,8 @@ export function QrOnlyExport({
         </section>
         {tableNumbers && (
           <section className="space-y-3">
-            <p className="rounded-xl bg-stone-100 px-3 py-2 text-[11px] text-stone-600">
-              🪑 {t("Masa numaraları açık: genel QR ve girdiğiniz masaların QR'ları tek bir ZIP dosyası olarak iner.")}
+            <p className="flex items-start gap-1.5 rounded-xl bg-stone-100 px-3 py-2 text-[11px] text-stone-600">
+              <Armchair className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden /> {t("Masa numaraları açık: genel QR ve girdiğiniz masaların QR'ları tek bir ZIP dosyası olarak iner.")}
             </p>
             {tableRange}
           </section>

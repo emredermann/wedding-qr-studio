@@ -3,7 +3,7 @@
 import { Camera, Check, ChevronDown, Target, Trophy } from "lucide-react";
 import { useState } from "react";
 
-import { MEDALS, useLeaderboard } from "@/components/guest/useLeaderboard";
+import { useLeaderboard } from "@/components/guest/useLeaderboard";
 import type { Challenge } from "@/lib/event-extras";
 import { useT } from "@/lib/i18n/provider";
 
@@ -45,7 +45,7 @@ export function ChallengesCard({
         <span className="min-w-0 flex-1">
           <span className="block text-[11px] font-medium text-stone-500">{t("Görevler")}</span>
           <span className="block truncate text-sm font-medium text-stone-900">
-            {allDone ? t("Hepsini tamamladınız! 🎉") : prominent ? t("Bir görev seçin, anı yakalayın") : t("{n} fotoğraf görevi", { n: challenges.length })}
+            {allDone ? t("Hepsini tamamladınız!") : prominent ? t("Bir görev seçin, anı yakalayın") : t("{n} fotoğraf görevi", { n: challenges.length })}
           </span>
         </span>
         <span className="shrink-0 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium tabular-nums text-stone-700">
@@ -92,7 +92,7 @@ export function ChallengesCard({
             <ol className="space-y-1">
               {board.top.slice(0, 5).map((entry) => (
                 <li key={entry.rank} className="flex items-center gap-2 text-sm">
-                  <span className="w-6 text-center tabular-nums">{MEDALS[entry.rank - 1] ?? `${entry.rank}.`}</span>
+                  <span className="w-6 text-center text-xs tabular-nums text-stone-500" style={entry.rank === 1 ? { color: "var(--accent)" } : undefined}>{entry.rank}</span>
                   <span className="min-w-0 flex-1 truncate text-stone-800">{entry.name || t("Misafir")}</span>
                   <span className="text-xs tabular-nums text-stone-500">
                     {entry.completed}/{board.totalChallenges}

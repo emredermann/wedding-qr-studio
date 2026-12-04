@@ -16,7 +16,13 @@ import {
 import { DEFAULT_EVENT_TYPE, EVENT_PRESETS } from "@/lib/event-presets";
 import { useT } from "@/lib/i18n/provider";
 import type { MsgKey } from "@/lib/i18n/translate";
+import { iconForEmoji, ScheduleIcon } from "@/components/ui/ScheduleIcon";
 import { ui } from "@/components/ui/styles";
+
+/** One button per distinct line icon (some stored emoji share an icon). */
+const PICKER_CHOICES = SCHEDULE_EMOJI_CHOICES.filter(
+  (emoji, index) => SCHEDULE_EMOJI_CHOICES.findIndex((other) => iconForEmoji(other) === iconForEmoji(emoji)) === index,
+);
 
 const input = ui.inputCompact;
 
@@ -42,12 +48,13 @@ function EmojiPicker({ item, onPick }: { item: ScheduleItem; onPick: (emoji: str
     };
   }, [open]);
 
+  const selected = (emoji: string) => !!item.emoji && iconForEmoji(item.emoji) === iconForEmoji(emoji);
   const pick = (emoji: string | null) => {
     onPick(emoji);
     setOpen(false);
   };
   const auto = item.title.trim() ? scheduleEmoji(item.title) : "✨";
-  const current = item.title.trim() || item.emoji ? itemEmoji(item) : "·";
+  const current = item.title.trim() || item.emoji ? itemEmoji(item) : null;
 
   return (
     <div ref={rootRef} className="relative">
@@ -56,11 +63,11 @@ function EmojiPicker({ item, onPick }: { item: ScheduleItem; onPick: (emoji: str
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="true"
         aria-expanded={open}
-        aria-label={t("Simge: {emoji}. Değiştirmek için tıklayın", { emoji: current })}
+        aria-label={t("Simge: {emoji}. Değiştirmek için tıklayın", { emoji: current ?? "·" })}
         title={t("Simgeyi değiştir")}
-        className={`flex h-9 w-full items-center justify-center rounded-xl border text-lg transition hover:bg-stone-100 ${open ? "border-stone-400 bg-stone-100" : "border-stone-200 bg-stone-50"}`}
+        className={`flex h-9 w-full items-center justify-center rounded-xl border text-stone-700 transition hover:bg-stone-100 ${open ? "border-stone-400 bg-stone-100" : "border-stone-200 bg-stone-50"}`}
       >
-        {current}
+        {current ? <ScheduleIcon emoji={current} /> : <span className="text-stone-400">·</span>}
       </button>
       {open && (
         <div className="absolute top-full left-0 z-30 mt-1 w-64 rounded-2xl border border-stone-200 bg-white p-2 shadow-xl">
@@ -69,19 +76,19 @@ function EmojiPicker({ item, onPick }: { item: ScheduleItem; onPick: (emoji: str
             onClick={() => pick(null)}
             className={`mb-1.5 flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left text-xs hover:bg-stone-100 ${!item.emoji ? "bg-stone-100 font-medium text-stone-900" : "text-stone-600"}`}
           >
-            <span className="text-base">{auto}</span> {t("Otomatik (başlıktan)")}
+            <ScheduleIcon emoji={auto} /> {t("Otomatik (başlıktan)")}
           </button>
           <div className="grid grid-cols-7 gap-0.5">
-            {SCHEDULE_EMOJI_CHOICES.map((emoji) => (
+            {PICKER_CHOICES.map((emoji) => (
               <button
                 key={emoji}
                 type="button"
                 onClick={() => pick(emoji)}
                 aria-label={t("Simge {emoji}", { emoji })}
-                aria-pressed={item.emoji === emoji}
-                className={`flex h-8 items-center justify-center rounded-lg text-lg hover:bg-stone-100 ${item.emoji === emoji ? "bg-stone-200 ring-1 ring-stone-400" : ""}`}
+                aria-pressed={selected(emoji)}
+                className={`flex h-8 items-center justify-center rounded-lg text-stone-700 hover:bg-stone-100 ${selected(emoji) ? "bg-stone-200 ring-1 ring-stone-400" : ""}`}
               >
-                {emoji}
+                <ScheduleIcon emoji={emoji} />
               </button>
             ))}
           </div>
@@ -171,7 +178,7 @@ export function ScheduleEditor({
           <Plus className="h-3.5 w-3.5" /> {t("Madde ekle")}
         </button>
       )}
-      <p className="text-[11px] text-stone-500">{t("Simge başlıktan otomatik seçilir (ör. “Pasta” 🎂, “İlk dans” 💃); değiştirmek için simgeye tıklayın. Kategori seçerseniz, o saatte yükleme yapan misafirlerde bu kategori önceden seçili gelir.")}</p>
+      <p className="text-[11px] text-stone-500">{t("Simge başlıktan otomatik seçilir (ör. “Pasta”, “İlk dans”); değiştirmek için simgeye tıklayın. Kategori seçerseniz, o saatte yükleme yapan misafirlerde bu kategori önceden seçili gelir.")}</p>
     </div>
   );
 }

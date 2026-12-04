@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Heart, Loader2, Search, Users } from "lucide-react";
+import { Armchair, Download, Heart, Loader2, Search, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { apiFetch, errorMessage } from "@/lib/client/api";
@@ -172,11 +172,11 @@ export function GuestsTab({
             <thead className="border-b border-stone-200 text-xs text-stone-500">
               <tr>
                 <th className="px-4 py-3 font-medium">{t("Misafir")}</th>
-                {data.tableNumbers && <th className="px-3 py-3 font-medium">🪑</th>}
+                {data.tableNumbers && <th className="px-3 py-3 font-medium"><Armchair className="h-3.5 w-3.5" strokeWidth={1.5} aria-label={t("Masa")} /></th>}
                 <th className="px-3 py-3 text-right font-medium">{t("Fotoğraf")}</th>
                 <th className="px-3 py-3 text-right font-medium">{t("Video")}</th>
                 <th className="px-3 py-3 text-right font-medium">{t("Mesaj")}</th>
-                {data.heartsNamed && <th className="px-3 py-3 text-right font-medium">❤️</th>}
+                {data.heartsNamed && <th className="px-3 py-3 text-right font-medium"><Heart className="ml-auto h-3.5 w-3.5" strokeWidth={1.5} aria-label={t("Kalpler")} /></th>}
                 <th className="px-4 py-3 font-medium">{t("Son etkinlik")}</th>
               </tr>
             </thead>

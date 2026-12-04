@@ -1,11 +1,11 @@
 "use client";
 
-import { Expand, Heart, Shrink } from "lucide-react";
+import { Armchair, Expand, Heart, Shrink } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 
 import { PresetIcon } from "@/components/event/PresetIcon";
-import { MEDALS, useLeaderboard } from "@/components/guest/useLeaderboard";
+import { useLeaderboard } from "@/components/guest/useLeaderboard";
 import { trackEvent } from "@/lib/client/analytics";
 import { apiFetch } from "@/lib/client/api";
 import { themeDataAttrs, themeFor } from "@/lib/event-presets";
@@ -332,7 +332,7 @@ export function LiveWall({ slug }: { slug: string }) {
             </span>
           )}
           {current.guestName && <p className="text-lg font-medium">{current.guestName}</p>}
-          {current.tableNo !== null && <p className="text-sm text-white/70">🪑 {t("Masa {n}", { n: current.tableNo })}</p>}
+          {current.tableNo !== null && <p className="flex items-center gap-1.5 text-sm text-white/70"><Armchair className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden /> {t("Masa {n}", { n: current.tableNo })}</p>}
           {current.note && <p className="text-base text-white/85 italic">“{current.note}”</p>}
         </div>
       )}
@@ -375,7 +375,7 @@ export function LiveWall({ slug }: { slug: string }) {
           <ol className="space-y-1.5">
             {board.top.slice(0, 3).map((entry) => (
               <li key={entry.rank} className="flex items-center gap-2 text-base">
-                <span>{MEDALS[entry.rank - 1]}</span>
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/25 text-xs tabular-nums text-white/80">{entry.rank}</span>
                 <span className="min-w-0 flex-1 truncate font-medium">{entry.name || t("Misafir")}</span>
                 <span className="text-sm tabular-nums text-white/70">
                   {entry.completed}/{board.totalChallenges}

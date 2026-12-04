@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, Camera, CheckCircle2, ImagePlus, Loader2, RotateCcw, Trash2, Video } from "lucide-react";
+import { AlertCircle, Armchair, Camera, CheckCircle2, ImagePlus, Loader2, RotateCcw, Trash2, Video } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { useMinuteClock } from "@/components/guest/ScheduleCard";
@@ -209,7 +209,7 @@ export function UploadPanel({
     const remaining = queueRef.current.filter((i) => i.status === "queued" || i.status === "uploading").length;
     if (remaining === 0 && queueRef.current.some((i) => i.status === "done")) {
       const failed = queueRef.current.filter((i) => i.status === "error").length;
-      if (failed === 0) onMessage(event.requireApproval ? t("Yüklendi! Etkinlik sahibi onayladıktan sonra galeride görünecek.") : t("Tüm dosyalar yüklendi. Teşekkürler! 💛"), "success");
+      if (failed === 0) onMessage(event.requireApproval ? t("Yüklendi! Etkinlik sahibi onayladıktan sonra galeride görünecek.") : t("Tüm dosyalar yüklendi. Teşekkürler!"), "success");
     }
   }
 
@@ -371,7 +371,7 @@ export function UploadPanel({
       </div>
 
       {tableNo !== null && (
-        <p className="-mt-2 text-center text-[11px] text-stone-500">🪑 {t("Masa {n} · yüklemeleriniz bu masayla işaretlenir", { n: tableNo })}</p>
+        <p className="-mt-2 flex items-center justify-center gap-1 text-[11px] text-stone-500"><Armchair className="h-3 w-3 shrink-0" strokeWidth={1.5} aria-hidden /> {t("Masa {n} · yüklemeleriniz bu masayla işaretlenir", { n: tableNo })}</p>
       )}
 
       {event.categories.length > 0 && (

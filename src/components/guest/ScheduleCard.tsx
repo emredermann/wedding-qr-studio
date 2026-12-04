@@ -1,9 +1,11 @@
 "use client";
 
-import { Camera, ChevronDown } from "lucide-react";
-import { useEffect, useState } from "react";
+import { CalendarDays, Camera, Check, ChevronDown, Hourglass, PartyPopper } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
 
-import { formatMinutes, itemEmoji, programPhase, type ProgramPhase, type ScheduleItem } from "@/lib/event-extras";
+import { ScheduleIcon } from "@/components/ui/ScheduleIcon";
+
+import { formatMinutes, programPhase, type ProgramPhase, type ScheduleItem } from "@/lib/event-extras";
 import type { Lang } from "@/lib/i18n/config";
 import { useLang, useT, type TFunction } from "@/lib/i18n/provider";
 
@@ -17,40 +19,48 @@ export function useMinuteClock(): Date {
   return now;
 }
 
-function headline(phase: ProgramPhase, schedule: ScheduleItem[], t: TFunction, lang: Lang, label: string) {
+const HEAD_ICON = "h-5 w-5";
+
+function headline(
+  phase: ProgramPhase,
+  schedule: ScheduleItem[],
+  t: TFunction,
+  lang: Lang,
+  label: string,
+): { icon: ReactNode; eyebrow: string; title: string; chip: string | null; sub?: string } {
   const find = (id: string) => schedule.find((item) => item.id === id)!;
   switch (phase.kind) {
     case "countdown":
       return {
-        emoji: phase.days === 1 ? "🥳" : "⏳",
+        icon: phase.days === 1 ? <PartyPopper className={HEAD_ICON} strokeWidth={1.5} /> : <Hourglass className={HEAD_ICON} strokeWidth={1.5} />,
         eyebrow: label,
         title: phase.days === 1 ? t("Büyük gün yarın!") : t("Büyük güne {n} gün kaldı", { n: phase.days }),
         chip: t("{n} durak", { n: schedule.length }),
       };
     case "warmup": {
       const next = find(phase.nextId);
-      return { emoji: "🎈", eyebrow: t("Birazdan başlıyoruz"), title: `${itemEmoji(next)} ${next.title}`, chip: formatMinutes(phase.minutesToNext, lang) };
+      return { icon: <ScheduleIcon item={next} className={HEAD_ICON} />, eyebrow: t("Birazdan başlıyoruz"), title: next.title, chip: formatMinutes(phase.minutesToNext, lang) };
     }
     case "live": {
       const current = find(phase.currentId);
       const next = find(phase.nextId);
       return {
-        emoji: itemEmoji(current),
+        icon: <ScheduleIcon item={current} className={HEAD_ICON} />,
         eyebrow: t("Şimdi"),
         title: current.title,
         chip: null,
-        sub: t("Sıradaki {item} · {time}", { item: `${itemEmoji(next)} ${next.title}`, time: formatMinutes(phase.minutesToNext, lang) }),
+        sub: t("Sıradaki {item} · {time}", { item: next.title, time: formatMinutes(phase.minutesToNext, lang) }),
       };
     }
     case "finale": {
       const current = find(phase.currentId);
-      return { emoji: itemEmoji(current), eyebrow: t("Son durak"), title: current.title, chip: null, sub: t("Gece daha bitmedi 🎉") };
+      return { icon: <ScheduleIcon item={current} className={HEAD_ICON} />, eyebrow: t("Son durak"), title: current.title, chip: null, sub: t("Gece daha bitmedi") };
     }
     default:
       return {
-        emoji: "🗓️",
+        icon: <CalendarDays className={HEAD_ICON} strokeWidth={1.5} />,
         eyebrow: label,
-        title: `${itemEmoji(schedule[0])} ${schedule[0].time} ${schedule[0].title}`,
+        title: `${schedule[0].time} ${schedule[0].title}`,
         chip: schedule.length > 1 ? `+${schedule.length - 1}` : null,
       };
   }
@@ -58,7 +68,7 @@ function headline(phase: ProgramPhase, schedule: ScheduleItem[], t: TFunction, l
 
 /**
  * Guest program card: a "now playing" header (live countdown + progress to the
- * next item on the event day) that expands into an emoji timeline. Hidden when
+ * next item on the event day) that expands into a timeline with line icons. Hidden when
  * the host set no schedule.
  */
 export function ScheduleCard({
@@ -98,8 +108,8 @@ export function ScheduleCard({
         aria-expanded={open}
         className="flex w-full items-center gap-3 px-4 py-3 text-left"
       >
-        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-stone-100 text-xl" aria-hidden>
-          {head.emoji}
+        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-stone-100 text-stone-700" aria-hidden>
+          {head.icon}
           {onAir && (
             <span className="absolute -top-0.5 -right-0.5 flex h-3 w-3">
               <span className="absolute inline-flex h-full w-full rounded-full opacity-60 motion-safe:animate-ping" style={{ backgroundColor: "var(--accent)" }} />
@@ -133,14 +143,14 @@ export function ScheduleCard({
             const last = index === schedule.length - 1;
             return (
               <li key={item.id} className="relative flex gap-3 pb-1">
-                {/* Rail: emoji bubble + connector line. */}
+                {/* Rail: icon bubble + connector line. */}
                 <span className="flex w-9 shrink-0 flex-col items-center">
                   <span
-                    className={`flex h-9 w-9 items-center justify-center rounded-full text-base transition ${isCurrent ? "scale-110 text-white shadow-md" : isPast ? "bg-stone-100 opacity-50 grayscale" : "bg-stone-100"}`}
+                    className={`flex h-9 w-9 items-center justify-center rounded-full transition ${isCurrent ? "text-white" : isPast ? "bg-stone-100 text-stone-400" : "bg-stone-100 text-stone-600"}`}
                     style={isCurrent ? { backgroundColor: "var(--accent)" } : undefined}
                     aria-hidden
                   >
-                    {isPast ? "✓" : itemEmoji(item)}
+                    {isPast ? <Check className="h-4 w-4" strokeWidth={1.5} /> : <ScheduleIcon item={item} />}
                   </span>
                   {!last && <span className={`my-1 w-0.5 flex-1 rounded-full ${isPast || isCurrent ? "" : "bg-stone-200"}`} style={isPast || isCurrent ? { backgroundColor: "var(--accent)", opacity: 0.4 } : undefined} />}
                 </span>

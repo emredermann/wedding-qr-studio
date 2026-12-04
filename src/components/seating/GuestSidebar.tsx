@@ -184,7 +184,7 @@ export function GuestSidebar({
             {plan.guests.length === 0
               ? t("Henüz misafir yok. Aşağıdan ekleyin ya da Misafir Listesi'nden Excel/PDF içe aktarın.")
               : filter === "unassigned" && !query && !group
-                ? t("Herkes yerleşti 🎉")
+                ? t("Herkes yerleşti")
                 : t("Eşleşen misafir yok.")}
           </li>
         )}
