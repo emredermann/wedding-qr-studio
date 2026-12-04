@@ -6,7 +6,7 @@ import { occupants } from "@/lib/seating/ops";
 import type { SeatingPlan } from "@/lib/seating/schema";
 
 const PAD = 60;
-const FONT = "'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif";
+const FONT = "Figtree, 'Helvetica Neue', Arial, sans-serif";
 
 export function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);

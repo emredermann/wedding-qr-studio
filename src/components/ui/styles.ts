@@ -1,10 +1,10 @@
 /**
  * Shared type scale and form styles, so every screen uses the same sizes.
  *
- * - One interface typeface (Hanken Grotesk). `font-serif` is kept as the class
+ * - One interface typeface (Figtree). `font-serif` is kept as the class
  *   name for large in-app headings (medium weight, tighter tracking; see
  *   globals.css); only the Mira wordmark and the landing page headlines use
- *   the display face (`font-brand`, Brygada 1918).
+ *   the display face (`font-brand`, Newsreader).
  * - Radius by size: controls 10px, cards 16px; nothing else is a pill.
  * - Section/card headings: semibold, text-base.
  * - Inputs are 16px on phones (iOS zooms into smaller inputs) and 14px from `sm`.

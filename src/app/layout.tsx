@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import { Brygada_1918, Hanken_Grotesk } from "next/font/google";
+import { Figtree, Newsreader } from "next/font/google";
 
 import { BRAND } from "@/lib/brand";
 import { LanguageProvider } from "@/lib/i18n/provider";
@@ -11,19 +11,20 @@ import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // latin-ext is required for Turkish letters (ğ, ş, İ, ı).
-// Interface face: a warm, open grotesk that stays readable at 12px on phones.
-const ui = Hanken_Grotesk({
+// Interface face: a soft, rounded grotesk that stays readable at 12px on phones.
+const ui = Figtree({
   variable: "--font-ui",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
-// Display face: a book serif with letterpress roots, for the wordmark and
-// landing headlines only (invitation templates use it as "display" too).
-const display = Brygada_1918({
+// Display face: a gentle reading serif with optical sizes, set light at large
+// sizes. The wordmark and landing headlines only (invitation templates use it
+// as "display" too). Variable weight, so 300–500 all come from one file.
+const display = Newsreader({
   variable: "--font-display",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+  axes: ["opsz"],
   style: ["normal", "italic"],
   display: "swap",
 });

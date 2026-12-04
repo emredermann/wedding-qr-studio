@@ -3,7 +3,7 @@ import { Cormorant_Garamond, Great_Vibes } from "next/font/google";
 /**
  * Typefaces of the invitation templates. Only invitation screens import this
  * module, so other pages never download them. "display" is the app-wide
- * Brygada 1918 (--font-display) and "sans" is Hanken Grotesk.
+ * Newsreader (--font-display) and "sans" is Figtree.
  */
 const cormorant = Cormorant_Garamond({
   subsets: ["latin", "latin-ext"],

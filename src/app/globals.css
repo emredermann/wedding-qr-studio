@@ -62,11 +62,11 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-ui);
-  /* Interface face: Hanken Grotesk. `font-serif` (large in-app headings) and
+  /* Interface face: Figtree. `font-serif` (large in-app headings) and
      `font-mono` resolve to it too; figures use `tabular-nums`, not a mono costume. */
   --font-mono: var(--font-ui), system-ui, sans-serif;
   --font-serif: var(--font-ui), system-ui, sans-serif;
-  /* Display face (Brygada 1918): the wordmark and landing headlines only. */
+  /* Display face (Newsreader, light): the wordmark and landing headlines only. */
   --font-brand: var(--font-display), Georgia, "Times New Roman", serif;
 }
 
@@ -108,8 +108,8 @@ a {
 
 /* Mira wordmark and the landing page's display headings. */
 .font-brand {
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 350;
+  letter-spacing: -0.015em;
   font-feature-settings: "liga", "kern", "lnum";
   text-wrap: balance;
 }
