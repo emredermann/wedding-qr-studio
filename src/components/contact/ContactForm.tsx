@@ -167,7 +167,11 @@ export function ContactForm({ source }: { source: string }) {
           aria-describedby="contact-consent-error"
         />
         <span>
-          {t("Bilgilerimin, talebime dönüş yapılması amacıyla KVKK kapsamında işleneceği konusunda bilgilendirildim.")}
+          {t("Bilgilerimin, talebime dönüş yapılması amacıyla işlenmesine ilişkin ")}
+          <a href="/kvkk" target="_blank" rel="noopener" className="font-medium text-stone-800 underline underline-offset-2 hover:text-stone-950">
+            {t("KVKK Aydınlatma Metni")}
+          </a>
+          {t("’ni okudum ve bilgilendirildim.")}
           {fieldError("consent")}
         </span>
       </label>
