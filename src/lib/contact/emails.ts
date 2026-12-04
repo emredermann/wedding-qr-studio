@@ -30,9 +30,20 @@ export function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
-/** First word of the name, for a friendly greeting ("Ayşe Yılmaz" → "Ayşe"). */
-function firstName(fullName: string): string {
-  return fullName.trim().split(/\s+/)[0] || fullName;
+/**
+ * First word of the name for the greeting, in natural case: names typed in
+ * all caps or all lower case ("TEST", "ayşe") become "Test", "Ayşe"; mixed
+ * case is kept as typed ("McKenzie"). Turkish rules for i/İ/ı when the
+ * person used Turkish.
+ */
+export function greetingName(fullName: string, lang: "tr" | "en"): string {
+  const first = fullName.trim().split(/\s+/)[0] || fullName;
+  const locale = lang === "tr" ? "tr-TR" : "en-US";
+  const isUpper = first === first.toLocaleUpperCase(locale);
+  const isLower = first === first.toLocaleLowerCase(locale);
+  if (!isUpper && !isLower) return first;
+  const lower = first.toLocaleLowerCase(locale);
+  return lower.replace(/(^|[-’'])(\p{L})/gu, (_, sep: string, ch: string) => sep + ch.toLocaleUpperCase(locale));
 }
 
 /** A quiet, single-column layout that holds up in every mail client (tables, inline styles). */
@@ -58,16 +69,24 @@ ${inner}
 const CONFIRMATION = {
   tr: {
     subject: "Talebinizi aldık",
-    heading: "Talebinizi aldık",
-    body: (name: string) =>
-      `Merhaba ${name}, Mira’ya ilginiz için teşekkür ederiz. Bilgileriniz bize ulaştı; ekibimiz en kısa sürede sizinle iletişime geçecek.`,
+    heading: "Güzel bir başlangıç",
+    greeting: (name: string) => `Merhaba ${name},`,
+    paragraphs: [
+      "Mira’yı tercih ettiğiniz için teşekkür ederiz. Bilgileriniz bize ulaştı.",
+      "Misafirlerinizin her karesinin, her sesli notunun ve her gülümsemesinin güvenle size ulaşacağı bir deneyimi birlikte kurgulayacağız. Ekibimiz size özel bir görüşme için en kısa sürede ulaşacak.",
+    ],
+    closing: "Saygılarımızla,",
     sign: "Mira Ekibi",
   },
   en: {
     subject: "We’ve received your request",
-    heading: "We’ve received your request",
-    body: (name: string) =>
-      `Hello ${name}, thank you for your interest in Mira. Your details have reached us; our team will get in touch with you shortly.`,
+    heading: "A beautiful beginning",
+    greeting: (name: string) => `Hello ${name},`,
+    paragraphs: [
+      "Thank you for choosing Mira. Your details have reached us.",
+      "Together we’ll shape an experience where every photo, every voice note and every smile from your guests reaches you safely. Our team will be in touch shortly to arrange a conversation tailored to you.",
+    ],
+    closing: "Kind regards,",
     sign: "The Mira team",
   },
 } as const;
@@ -75,13 +94,15 @@ const CONFIRMATION = {
 /** Sent to the person who filled in the form, in the language they used. */
 export function contactConfirmationEmail(req: Pick<ContactRequestForMail, "fullName" | "lang">): ContactEmail {
   const c = CONFIRMATION[req.lang];
-  const name = firstName(req.fullName);
-  const text = `${c.heading}\n\n${c.body(name)}\n\n— ${c.sign}\n`;
+  const greeting = c.greeting(greetingName(req.fullName, req.lang));
+  const text = `${c.heading}\n\n${greeting}\n\n${c.paragraphs.join("\n\n")}\n\n${c.closing}\n${c.sign}\n`;
   const html = layout(
     req.lang,
-    `<h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:400;color:${INK};">${escapeHtml(c.heading)}</h1>
-<p style="margin:0 0 24px;">${escapeHtml(c.body(name))}</p>
-<p style="margin:0;color:${MUTED};">— ${escapeHtml(c.sign)}</p>`,
+    `<h1 style="margin:0 0 20px;font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:400;color:${INK};">${escapeHtml(c.heading)}</h1>
+<p style="margin:0 0 16px;">${escapeHtml(greeting)}</p>
+${c.paragraphs.map((p) => `<p style="margin:0 0 16px;">${escapeHtml(p)}</p>`).join("\n")}
+<p style="margin:28px 0 0;color:${MUTED};">${escapeHtml(c.closing)}</p>
+<p style="margin:4px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:17px;color:${INK};">${escapeHtml(c.sign)}</p>`,
   );
   return { subject: c.subject, text, html };
 }

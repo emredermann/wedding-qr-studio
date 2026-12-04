@@ -36,11 +36,11 @@ async function send(to: string, mail: ContactEmail, replyTo?: string): Promise<v
 }
 
 /** Confirmation to the person + notification to the team; errors are logged, never thrown. */
-export async function sendContactEmails(req: ContactRequestForMail): Promise<void> {
+export async function sendContactEmails(req: ContactRequestForMail, { confirm = true }: { confirm?: boolean } = {}): Promise<void> {
   if (!contactMailEnabled()) return;
   const notifyTo = process.env.CONTACT_NOTIFY_TO?.trim() || DEFAULT_NOTIFY;
   const results = await Promise.allSettled([
-    send(req.email, contactConfirmationEmail(req)),
+    confirm ? send(req.email, contactConfirmationEmail(req)) : Promise.resolve(),
     send(notifyTo, contactNotificationEmail(req), req.email),
   ]);
   for (const r of results) if (r.status === "rejected") console.error("[contact] email failed", r.reason);

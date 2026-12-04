@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ui } from "@/components/ui/styles";
 import { apiFetch, ApiError, errorMessage } from "@/lib/client/api";
 import { useT } from "@/lib/i18n/provider";
-import { CONTACT_LIMITS, contactFieldErrors, type ContactField as Field } from "@/lib/contact/schema";
+import { CONTACT_LIMITS, contactFieldErrors, suggestEmailFix, type ContactField as Field } from "@/lib/contact/schema";
 import { translateLoose } from "@/lib/i18n/translate";
 
 /** "Contact us" form: name, email, phone, note and consent; saved by /api/contact. */
@@ -89,6 +89,7 @@ export function ContactForm({ source }: { source: string }) {
     );
   }
 
+  const emailFix = suggestEmailFix(form.email.trim());
   const fieldClass = (key: Field) => `${ui.input} ${fieldErrors[key] ? "border-rose-400" : ""}`;
   const fieldError = (key: Field) =>
     fieldErrors[key] && (
@@ -109,6 +110,19 @@ export function ContactForm({ source }: { source: string }) {
           <span className={ui.label}>{t("E-posta *")}</span>
           <input id="contact-email" type="email" value={form.email} onChange={set("email")} onBlur={blur("email")} required maxLength={CONTACT_LIMITS.email} autoComplete="email" inputMode="email" aria-invalid={Boolean(fieldErrors.email)} aria-describedby="contact-email-error" className={fieldClass("email")} />
           {fieldError("email")}
+          {emailFix && !fieldErrors.email && (
+            <button
+              type="button"
+              onClick={() => {
+                const next = { ...form, email: emailFix };
+                setForm(next);
+                if (touched.email) check(next, consent, touched);
+              }}
+              className="mt-1 block text-left text-xs text-amber-700 underline underline-offset-2"
+            >
+              {t("Bunu mu demek istediniz: {email}?", { email: emailFix })}
+            </button>
+          )}
         </label>
         <label className="block">
           <span className={ui.label}>{t("Telefon")}</span>
@@ -158,9 +172,18 @@ export function ContactForm({ source }: { source: string }) {
         </span>
       </label>
       {error && <p className="rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}
-      <button type="submit" disabled={saving} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-stone-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-stone-700 disabled:opacity-50">
+      <button
+        type="submit"
+        disabled={saving || !consent}
+        aria-describedby={consent ? undefined : "contact-consent-hint"}
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-stone-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-stone-700 disabled:cursor-not-allowed disabled:opacity-40">
         {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} {t("Gönder")}
       </button>
+      {!consent && (
+        <p id="contact-consent-hint" className="-mt-1 text-center text-xs text-stone-500">
+          {t("Göndermek için bilgilendirme kutusunu işaretleyin.")}
+        </p>
+      )}
     </form>
   );
 }

@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { contactConfirmationEmail, contactNotificationEmail, escapeHtml } from "../src/lib/contact/emails.ts";
-import { contactFieldErrors, contactSchema, looksAutomated } from "../src/lib/contact/schema.ts";
+import { contactConfirmationEmail, contactNotificationEmail, escapeHtml, greetingName } from "../src/lib/contact/emails.ts";
+import { isCrossSite } from "../src/lib/api/same-origin.ts";
+import { contactFieldErrors, contactSchema, isPlausibleEmail, looksAutomated, suggestEmailFix } from "../src/lib/contact/schema.ts";
 import { csvCell } from "../src/lib/csv.ts";
-import { formatPhone, normalisePhone } from "../src/lib/phone.ts";
+import { formatPhone, isPlausiblePhone, normalisePhone } from "../src/lib/phone.ts";
 
 describe("contact form", () => {
   it("cleans a valid request", () => {
@@ -69,11 +70,19 @@ describe("contact emails", () => {
   it("confirms in the person's language, greeting them by first name", () => {
     const tr = contactConfirmationEmail({ fullName: "Ayşe Yılmaz", lang: "tr" });
     assert.equal(tr.subject, "Talebinizi aldık");
-    assert.match(tr.text, /Merhaba Ayşe, Mira’ya ilginiz için teşekkür ederiz\. Bilgileriniz bize ulaştı; ekibimiz en kısa sürede sizinle iletişime geçecek\./);
+    assert.match(tr.text, /^Güzel bir başlangıç\n\nMerhaba Ayşe,\n\nMira’yı tercih ettiğiniz için teşekkür ederiz\. Bilgileriniz bize ulaştı\./);
+    assert.match(tr.text, /Saygılarımızla,\nMira Ekibi\n$/);
     assert.match(tr.html, /lang="tr"/);
     const en = contactConfirmationEmail({ fullName: "John Smith", lang: "en" });
-    assert.match(en.text, /^We’ve received your request/);
-    assert.match(en.text, /Hello John,/);
+    assert.match(en.text, /^A beautiful beginning\n\nHello John,/);
+  });
+
+  it("writes the greeting name in natural case", () => {
+    assert.equal(greetingName("TEST TESTER", "tr"), "Test");
+    assert.equal(greetingName("İREM KAYA", "tr"), "İrem");
+    assert.equal(greetingName("ışıl", "tr"), "Işıl");
+    assert.equal(greetingName("MARY-JANE O’NEIL", "en"), "Mary-Jane");
+    assert.equal(greetingName("McKenzie Lee", "en"), "McKenzie");
   });
 
   it("tells the team everything and escapes what people typed", () => {
@@ -84,5 +93,51 @@ describe("contact emails", () => {
     assert.match(n.html, /&lt;b&gt;Haziran&lt;\/b&gt; &amp; 120 kişi/);
     assert.doesNotMatch(n.html, /<b>Haziran/);
     assert.equal(escapeHtml(`"'`), "&quot;&#39;");
+  });
+});
+
+describe("contact form hardening", () => {
+  const base = { fullName: "Ayşe Yılmaz", email: "ayse@example.com", consent: true };
+
+  it("accepts real email addresses and rejects odd ones", () => {
+    for (const ok of ["ayse@gmail.com", "a.b+mira@sub.example.com.tr", "x_y@ornek.co"]) assert.ok(isPlausibleEmail(ok), ok);
+    for (const bad of ["a..b@x.com", ".a@x.com", "a.@x.com", "a@x", "a@x.c", "a@-x.com", "a@x-.com", "a@x.123", "a@@x.com", "a@x..com", "\"a\"@x.com"]) {
+      assert.ok(!isPlausibleEmail(bad), bad);
+      assert.equal(contactFieldErrors({ ...base, email: bad }).email, "Geçerli bir e-posta adresi yazın.", bad);
+    }
+  });
+
+  it("suggests the intended domain for common typos", () => {
+    assert.equal(suggestEmailFix("ayse@gmial.com"), "ayse@gmail.com");
+    assert.equal(suggestEmailFix("ayse@hotmail.con"), "ayse@hotmail.com");
+    assert.equal(suggestEmailFix("ayse@gmail.com"), null);
+    assert.equal(suggestEmailFix("ayse"), null);
+  });
+
+  it("accepts real phone numbers and rejects fillers", () => {
+    for (const ok of ["905376080369", "902121234567", "908501234567", "442071234567", "14155550123"]) assert.ok(isPlausiblePhone(ok), ok);
+    for (const bad of ["901234567890", "90537608036", "905555555555", "901111111111", "4411111111", "0123456789"]) assert.ok(!isPlausiblePhone(bad), bad);
+    assert.equal(contactFieldErrors({ ...base, phone: "0555 555 55 55" }).phone, "Geçerli bir telefon numarası yazın.");
+    assert.equal(contactFieldErrors({ ...base, phone: "0137 608 03 69" }).phone, "Geçerli bir telefon numarası yazın.");
+    assert.deepEqual(contactFieldErrors({ ...base, phone: "0537 608 03 69" }), {});
+  });
+
+  it("refuses markup and link-stuffed notes, keeps ordinary text", () => {
+    assert.equal(contactFieldErrors({ ...base, note: "<script>alert(1)</script>" }).note, "Not HTML ya da kod içeremez.");
+    assert.equal(contactFieldErrors({ ...base, note: "merhaba <img src=x onerror=alert(1)>" }).note, "Not HTML ya da kod içeremez.");
+    assert.equal(contactFieldErrors({ ...base, note: "https://a.com https://b.com www.c.com" }).note, "Not en fazla 2 bağlantı içerebilir.");
+    for (const ok of ["Fiyat < 5000 TL olsun <3", "Davetiyemiz: https://ornek.com", "'; DROP TABLE contact_requests; -- sadece meraktan"]) {
+      assert.deepEqual(contactFieldErrors({ ...base, note: ok }), {}, ok);
+    }
+  });
+
+  it("rejects requests sent from another site", () => {
+    const h = (init: Record<string, string>) => new Headers(init);
+    assert.equal(isCrossSite(h({ host: "miraguest.com", origin: "https://miraguest.com" })), false);
+    assert.equal(isCrossSite(h({ host: "x.vercel.app", origin: "https://miraguest.com" }), "https://miraguest.com"), false);
+    assert.equal(isCrossSite(h({ host: "miraguest.com", origin: "https://evil.example" })), true);
+    assert.equal(isCrossSite(h({ host: "miraguest.com", origin: "null" })), true);
+    assert.equal(isCrossSite(h({ host: "miraguest.com", "sec-fetch-site": "cross-site" })), true);
+    assert.equal(isCrossSite(h({ host: "miraguest.com" })), false);
   });
 });
