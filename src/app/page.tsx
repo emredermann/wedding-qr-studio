@@ -655,6 +655,12 @@ export default async function HomePage() {
               <p className="mt-2 text-[15px] leading-relaxed opacity-70">
                 {t("Düğünden konferansa, doğum gününden festivale; misafirleriniz uygulama indirmeden paylaşır.")}
               </p>
+              {/* What the name means, set like a dictionary entry: headword, then its sense. */}
+              <p className="mt-5 text-[13px] leading-relaxed opacity-60">
+                <span lang="la" className="font-brand text-[15px] italic opacity-100">mīrus, mīra</span>
+                <span className="mx-2">:</span>
+                {t("hayranlık uyandıran, harika, olağanüstü ve mucizevi")}
+              </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-4">
               <Link
@@ -978,12 +984,7 @@ export default async function HomePage() {
 
       <footer className="bg-stone-900 text-stone-400">
         <div className={`${cls.wrap} flex flex-col gap-8 border-t border-stone-800 py-10 text-[13px] md:flex-row md:items-start md:justify-between`}>
-          <div>
-            <BrandLogo className="text-sm text-stone-200" markClassName="h-4 w-4" />
-            <p className="mt-3 max-w-xs leading-relaxed text-stone-500">
-              <span lang="la">mīrus, mīra</span>: {t("hayranlık uyandıran, harika, olağanüstü ve mucizevi")}
-            </p>
-          </div>
+          <BrandLogo className="text-sm text-stone-200" markClassName="h-4 w-4" />
           <nav className="flex flex-wrap gap-x-6 gap-y-2">
             {NAV.map((n) => (
               <a key={n.href} href={n.href} className="transition-colors hover:text-stone-100">
