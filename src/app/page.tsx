@@ -35,7 +35,7 @@ type T = (key: MsgKey, vars?: Vars) => string;
 
 /* ------------------------------------------------------------------ content */
 
-const NAV: Array<{ href: string; label: MsgKey }> = [
+const NAV: Array<{ href: string; label: MsgKey; wideOnly?: boolean }> = [
   { href: "#nasil-calisir", label: "Nasıl çalışır" },
   { href: "#etkinlikler", label: "Etkinlikler" },
   { href: "#davetiye", label: "Davetiye" },
@@ -43,6 +43,7 @@ const NAV: Array<{ href: string; label: MsgKey }> = [
   { href: "#karsilastirma", label: "Karşılaştırma" },
   { href: "#hizmet", label: "Hizmet" },
   { href: "#sss", label: "Sorular" },
+  { href: "/hakkimizda", label: "Hakkımızda", wideOnly: true },
   { href: "/iletisim?kaynak=menu", label: "İletişim" },
 ];
 
@@ -554,7 +555,7 @@ export default async function HomePage() {
           </Link>
           <nav className="hidden items-center gap-7 text-[14px] lg:flex">
             {NAV.map((n) => (
-              <a key={n.href} href={n.href} className="opacity-75 transition-opacity hover:opacity-100">
+              <a key={n.href} href={n.href} className={`opacity-75 transition-opacity hover:opacity-100 ${n.wideOnly ? "hidden xl:inline" : ""}`}>
                 {t(n.label)}
               </a>
             ))}
