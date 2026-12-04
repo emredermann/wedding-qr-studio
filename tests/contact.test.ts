@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { contactConfirmationEmail, contactNotificationEmail, escapeHtml } from "../src/lib/contact/emails.ts";
 import { contactFieldErrors, contactSchema, looksAutomated } from "../src/lib/contact/schema.ts";
 import { csvCell } from "../src/lib/csv.ts";
 import { formatPhone, normalisePhone } from "../src/lib/phone.ts";
@@ -61,5 +62,27 @@ describe("contact form", () => {
     assert.equal(normalisePhone("+90 (532) 123-45-67"), "905321234567");
     assert.equal(normalisePhone("0044 20 7123 4567"), "442071234567");
     assert.equal(formatPhone("905321234567"), "+90 532 123 45 67");
+  });
+});
+
+describe("contact emails", () => {
+  it("confirms in the person's language, greeting them by first name", () => {
+    const tr = contactConfirmationEmail({ fullName: "Ayşe Yılmaz", lang: "tr" });
+    assert.equal(tr.subject, "Talebinizi aldık");
+    assert.match(tr.text, /Merhaba Ayşe, Mira’ya ilginiz için teşekkür ederiz\. Bilgileriniz bize ulaştı; ekibimiz en kısa sürede sizinle iletişime geçecek\./);
+    assert.match(tr.html, /lang="tr"/);
+    const en = contactConfirmationEmail({ fullName: "John Smith", lang: "en" });
+    assert.match(en.text, /^We’ve received your request/);
+    assert.match(en.text, /Hello John,/);
+  });
+
+  it("tells the team everything and escapes what people typed", () => {
+    const n = contactNotificationEmail({ fullName: "Can Demir", email: "can@example.com", phone: "905321234567", note: "<b>Haziran</b> & 120 kişi", source: "hizmet", lang: "tr" });
+    assert.equal(n.subject, "Yeni iletişim talebi: Can Demir");
+    assert.match(n.text, /Telefon: \+90 532 123 45 67/);
+    assert.match(n.text, /Kaynak: hizmet/);
+    assert.match(n.html, /&lt;b&gt;Haziran&lt;\/b&gt; &amp; 120 kişi/);
+    assert.doesNotMatch(n.html, /<b>Haziran/);
+    assert.equal(escapeHtml(`"'`), "&quot;&#39;");
   });
 });
