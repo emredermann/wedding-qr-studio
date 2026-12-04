@@ -60,7 +60,7 @@ const FAQ: Array<{ q: MsgKey; a: MsgKey }> = [
     a: "Her yanıt panelinize ve Google Drive’ınızdaki “Davetiye Yanıtları” tablosuna anında yazılır; katılanlar oturma planınızın misafir listesine eklenir. Misafir yanıtını son tarihe kadar aynı bağlantıdan değiştirebilir.",
   },
   { q: "Bağlantı yanlış kişiye giderse?", a: "Panelden o davetliye yeni bir bağlantı oluşturun; eskisi hemen çalışmaz hale gelir." },
-  { q: "Ücreti ne kadar?", a: "Davetiye modülü Pro pakete dahildir. Misafir ya da yanıt sınırı yoktur." },
+  { q: "Ücreti ne kadar?", a: "Davetiye modülü Mira hizmetine dahildir. Misafir ya da yanıt sınırı yoktur." },
 ];
 
 export default async function InvitationsLandingPage() {

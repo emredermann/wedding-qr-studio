@@ -7,7 +7,8 @@ import { useState } from "react";
 import { CoHostsCard } from "@/components/host/CoHostsCard";
 import { BrandKitCard } from "@/components/host/BrandKitCard";
 import { AppearanceCard } from "@/components/host/EventAppearancePicker";
-import { ProLock } from "@/components/host/ProGate";
+import { ServiceLock } from "@/components/host/ServiceGate";
+import { BRAND } from "@/lib/brand";
 import { EventTypePicker, ThemeSwatches } from "@/components/host/EventPresetPickers";
 import { ShareFrameEditor } from "@/components/host/ShareFrameEditor";
 import { ChallengesEditor, ScheduleEditor } from "@/components/host/EventExtrasEditors";
@@ -53,7 +54,7 @@ export function SettingsTab({
   const [themeId, setThemeId] = useState<ThemeId>(themeFor(event.themeId).id);
   const [modules, setModules] = useState<EventModules>(event.modules);
   const [shareFrame, setShareFrame] = useState(event.shareFrameSettings);
-  // Changing settings needs the owner's Pro package; the rest of the event keeps working.
+  // Changing settings needs the owner's active Mira service; the rest of the event keeps working.
   const locked = event.plan !== "pro";
   const preset = presetFor(eventType);
   const pickTheme = (id: ThemeId) => {
@@ -153,7 +154,7 @@ export function SettingsTab({
     <form onSubmit={save} className="grid gap-6 lg:grid-cols-2">
       {locked && (
         <div className="lg:col-span-2">
-          <ProLock text={t("Etkinlik ayarlarını değiştirmek için Pro paket gerekir. Ayarları görebilir; moderasyon, galeri, QR kartları ve diğer araçları kullanmaya devam edebilirsiniz.")} />
+          <ServiceLock text={t("Etkinlik ayarları, {brand} hizmeti aktifken değiştirilebilir. Ayarları görebilir; moderasyon, galeri, QR kartları ve diğer araçları kullanmaya devam edebilirsiniz.", { brand: BRAND.name })} />
         </div>
       )}
       <fieldset disabled={locked} className={`contents ${locked ? "[&_section]:opacity-70" : ""}`}>

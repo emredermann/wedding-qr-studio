@@ -109,7 +109,7 @@ export function OverviewTab({
                 type="checkbox"
                 checked={event.uploadsEnabled}
                 disabled={event.plan !== "pro"}
-                title={event.plan !== "pro" ? t("Etkinlik ayarlarını değiştirmek için Pro paket gerekir.") : undefined}
+                title={event.plan !== "pro" ? t("Etkinlik ayarları, Mira hizmeti aktifken değiştirilebilir.") : undefined}
                 onChange={(e) => void onToggleUploads(e.target.checked)}
                 className={ui.checkbox}
               />

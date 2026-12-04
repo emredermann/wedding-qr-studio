@@ -1,6 +1,6 @@
 "use client";
 
-import { Armchair, ChevronLeft, ClipboardCheck, Crown, Loader2, Mail, Palette, Users } from "lucide-react";
+import { Armchair, ChevronLeft, ClipboardCheck, Info, Loader2, Mail, Palette, Users } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
@@ -145,8 +145,8 @@ export function InvitationsApp({ eventId }: { eventId: string }) {
 
       {!data.pro && (
         <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          <Crown className="h-5 w-5 shrink-0" />
-          <span className="flex-1">{t("Davetiye modülü Pro pakete dahildir. Görüntüleyebilirsiniz; davetiye oluşturmak ve düzenlemek için Pro paket gerekir.")}</span>
+          <Info className="h-5 w-5 shrink-0" />
+          <span className="flex-1">{t("Davetiye modülü Mira hizmetine dahildir. Görüntüleyebilirsiniz; davetiye oluşturmak ve düzenlemek için hizmetin aktif olması gerekir.")}</span>
         </div>
       )}
 

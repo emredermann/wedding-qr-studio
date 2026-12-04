@@ -8,7 +8,7 @@ import { normaliseEventType, presetFor, themeFor } from "@/lib/event-presets";
 import { hasEventPresetColumns } from "@/lib/schema-features";
 import { randomSlugSuffix } from "@/lib/slug";
 import { getHostUser } from "@/lib/host-auth";
-import { planForUser, proRequired } from "@/lib/host-plan";
+import { planForUser, proRequired, serviceForUser } from "@/lib/host-plan";
 import { rateLimit } from "@/lib/rate-limit";
 import { getAdminDb } from "@/lib/supabase/server";
 import { createEventSchema } from "@/lib/validation";
@@ -55,7 +55,8 @@ export async function GET() {
       role: row.owner_id === host.id ? "owner" : "cohost",
       createdAt: row.created_at,
     }));
-    return jsonOk({ items, plan: await planForUser(host.id) });
+    const service = await serviceForUser(host.id);
+    return jsonOk({ items, plan: service.plan, service });
   } catch (error) {
     return handleRouteError("host:events:list", error);
   }

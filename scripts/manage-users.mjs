@@ -153,7 +153,7 @@ switch (command) {
     const user = await findByUsername(username);
     const app_metadata = { ...(user.app_metadata || {}), plan, plan_until: plan === "pro" && until ? until : null };
     await admin("PUT", `/users/${user.id}`, { app_metadata });
-    console.log(`\n✔ "${username}" paketi: ${plan.toUpperCase()}${plan === "pro" && until ? ` (${until} sonuna kadar)` : ""}\n  Değişiklik en geç 1 dakika içinde uygulamaya yansır.\n`);
+    console.log(`\n✔ "${username}" hizmeti: ${plan === "pro" ? "AKTİF" : "KAPALI"}${plan === "pro" && until ? ` (${until} sonuna kadar)` : ""}\n  Değişiklik en geç 1 dakika içinde uygulamaya yansır.\n`);
     break;
   }
   case "list": {
@@ -180,7 +180,7 @@ Kullanım:
   npm run user -- password <kullanici-adi> <yeni-sifre>  Şifre değiştir
   npm run user -- list                                   Hesapları listele
   npm run user -- delete   <kullanici-adi>               Hesabı sil
-  npm run user -- plan     <kullanici-adi> pro [2027-12-31]  Pro paket ver (isteğe bağlı bitiş tarihi)
-  npm run user -- plan     <kullanici-adi> free          Ücretsiz pakete al
+  npm run user -- plan     <kullanici-adi> pro [2027-12-31]  Mira hizmetini tanımla (isteğe bağlı bitiş tarihi)
+  npm run user -- plan     <kullanici-adi> free          Hizmeti kapat (yalnızca ortak yönetici)
 `);
 }
