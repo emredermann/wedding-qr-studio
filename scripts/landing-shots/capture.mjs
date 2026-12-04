@@ -3,14 +3,16 @@
  *
  * Runs the guest page (/e/<slug>) and the live wall against a running dev
  * server, answers its API calls with a sample event (see fixtures.mjs) and
- * serves the photos from a local folder, then saves phone-sized screenshots
- * to public/landing/.
+ * serves the photos from a local folder, then saves the screenshots to
+ * public/landing/ as WebP (phone shots at 780px wide).
  *
  *   npm run dev                      # in another terminal
- *   node scripts/landing-shots/capture.mjs <photo-folder> [base-url]
+ *   node scripts/landing-shots/capture.mjs scripts/landing-shots/photos [base-url]
  *
  * The photo folder holds JPEGs you have the rights to use (the landing page
- * is public). They are assigned in file-name order.
+ * is public). They are assigned in file-name order. scripts/landing-shots/photos
+ * holds openly licensed Wikimedia Commons photos picked with Hallmark
+ * (credits.json; the landing footer credits them).
  */
 import { readdirSync, readFileSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -20,6 +22,15 @@ import { EVENTS } from "./fixtures.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require("playwright");
+const sharp = require("sharp");
+
+/** Saves a PNG screenshot buffer as WebP, scaled down to `width` if given. */
+async function saveWebp(png, name, width) {
+  let img = sharp(png);
+  if (width) img = img.resize({ width });
+  await img.webp({ quality: 82 }).toFile(join(out, `${name}.webp`));
+  console.log("saved", `public/landing/${name}.webp`);
+}
 
 const [, , photoDir, base = "http://localhost:3000"] = process.argv;
 if (!photoDir) {
@@ -74,8 +85,7 @@ for (const fx of EVENTS) {
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(1200);
     }
-    await page.screenshot({ path: join(out, `${shot.name}.png`), type: "png" });
-    console.log("saved", `public/landing/${shot.name}.png`);
+    await saveWebp(await page.screenshot({ type: "png" }), shot.name, 780);
   }
   await ctx.close();
 }
@@ -88,6 +98,5 @@ await mock(page, wall);
 await page.goto(`${base}/e/${wall.event.slug}/live`, { waitUntil: "networkidle" });
 await page.addStyleTag({ content: HIDE_DEV_UI });
 await page.waitForTimeout(2500);
-await page.screenshot({ path: join(out, "live-wall.png") });
-console.log("saved public/landing/live-wall.png");
+await saveWebp(await page.screenshot({ type: "png" }), "live-wall");
 await browser.close();

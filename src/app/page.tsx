@@ -8,7 +8,6 @@ import {
   GraduationCap,
   HardDrive,
   Heart,
-  ListChecks,
   Minus,
   PartyPopper,
   Plus,
@@ -17,6 +16,7 @@ import {
   Timer,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -25,6 +25,7 @@ import { HeroFlyThrough } from "@/components/landing/HeroFlyThrough";
 import { InviteIllustration, SeatingIllustration } from "@/components/landing/InviteVisuals";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { BRAND } from "@/lib/brand";
+import { LANDING_PHOTOS, landingPhoto } from "@/lib/landing-photos";
 import { THEMES, type ThemeId } from "@/lib/event-presets";
 import { getServerT } from "@/lib/i18n/server";
 import { siteUrl, socialDefaults } from "@/lib/site";
@@ -59,38 +60,36 @@ const CALLOUTS: Array<{ icon: typeof Smartphone; title: MsgKey; text: MsgKey }> 
 ];
 
 /**
- * Tonal stand-ins for guest photographs: the light of each kind of evening,
- * not illustrations. Swap for real event photos when they are available.
+ * Guest photographs: openly licensed Commons photos (credited in the footer,
+ * see src/lib/landing-photos.ts), as CSS backgrounds so the frames keep their size.
  */
+const photo = (file: string) => `center / cover no-repeat url(${landingPhoto(file)}), #2a2b2e`;
 const PHOTO = {
-  candle:
-    "radial-gradient(38% 34% at 34% 42%, rgba(244,206,166,0.95) 0%, transparent 72%), radial-gradient(22% 20% at 72% 28%, rgba(255,233,196,0.8) 0%, transparent 70%), linear-gradient(172deg, #7a5442 0%, #3a2620 62%, #1d1411 100%)",
-  dusk: "radial-gradient(60% 38% at 50% 18%, rgba(250,222,176,0.9) 0%, transparent 70%), linear-gradient(180deg, #d1a275 0%, #8f765c 46%, #3f3d31 100%)",
-  dance:
-    "radial-gradient(16% 16% at 24% 30%, rgba(255,214,150,0.85) 0%, transparent 70%), radial-gradient(12% 12% at 72% 22%, rgba(255,236,206,0.75) 0%, transparent 70%), radial-gradient(48% 40% at 50% 92%, rgba(120,92,80,0.7) 0%, transparent 70%), linear-gradient(180deg, #2c2a31 0%, #131316 100%)",
-  dress: "radial-gradient(40% 56% at 52% 62%, rgba(248,245,240,0.95) 0%, transparent 72%), linear-gradient(180deg, #d8d4cc 0%, #9f978a 100%)",
-  flowers:
-    "radial-gradient(26% 26% at 38% 60%, rgba(229,170,152,0.95) 0%, transparent 70%), radial-gradient(22% 22% at 64% 54%, rgba(242,214,194,0.9) 0%, transparent 70%), linear-gradient(180deg, #8a8e77 0%, #474c3c 100%)",
-  flame: "radial-gradient(14% 20% at 50% 44%, rgba(255,226,168,0.95) 0%, transparent 70%), radial-gradient(50% 40% at 50% 60%, rgba(140,84,52,0.55) 0%, transparent 72%), linear-gradient(180deg, #33251d 0%, #120e0c 100%)",
-  sea: "linear-gradient(180deg, #a3b2bf 0%, #d7c4ab 54%, #5e5a52 100%)",
-  portrait: "radial-gradient(32% 44% at 50% 44%, rgba(217,180,154,0.95) 0%, transparent 72%), linear-gradient(180deg, #5d6266 0%, #2b2e30 100%)",
-  stage:
-    "radial-gradient(70% 46% at 50% 0%, rgba(206,214,230,0.75) 0%, transparent 70%), radial-gradient(30% 22% at 50% 88%, rgba(70,80,104,0.8) 0%, transparent 70%), linear-gradient(180deg, #2a3040 0%, #12151d 100%)",
-  party:
-    "radial-gradient(18% 18% at 22% 26%, rgba(255,205,140,0.85) 0%, transparent 70%), radial-gradient(14% 14% at 76% 34%, rgba(240,170,150,0.7) 0%, transparent 70%), linear-gradient(170deg, #3a2a2e 0%, #6e4436 60%, #a8694a 100%)",
+  fireworks: photo("01.jpg"),
+  pour: photo("02.jpg"),
+  candles: photo("03.jpg"),
+  stage: photo("04.jpg"),
+  table: photo("05.jpg"),
+  dessert: photo("07.jpg"),
+  bouquet: photo("08.jpg"),
+  pinkFireworks: photo("09.jpg"),
+  cocktail: photo("10.jpg"),
+  candle: photo("13.jpg"),
+  lanterns: photo("15.jpg"),
+  skyline: photo("16.jpg"),
 } as const;
 
 /** The contact sheet in the hero: newest first, as they arrive in the Drive folder. */
 const SHEET: Array<{ art: string; by: string; frame: number }> = [
-  { art: PHOTO.dance, by: "Ayşe", frame: 128 },
-  { art: PHOTO.candle, by: "Mert", frame: 127 },
-  { art: PHOTO.dress, by: "Zeynep", frame: 126 },
-  { art: PHOTO.flowers, by: "Selin", frame: 125 },
-  { art: PHOTO.flame, by: "Can", frame: 124 },
-  { art: PHOTO.dusk, by: "Deniz", frame: 123 },
-  { art: PHOTO.portrait, by: "Ece", frame: 122 },
-  { art: PHOTO.sea, by: "Baran", frame: 121 },
-  { art: PHOTO.party, by: "Nil", frame: 120 },
+  { art: PHOTO.fireworks, by: "Ayşe", frame: 128 },
+  { art: PHOTO.candles, by: "Mert", frame: 127 },
+  { art: PHOTO.table, by: "Zeynep", frame: 126 },
+  { art: PHOTO.bouquet, by: "Selin", frame: 125 },
+  { art: PHOTO.candle, by: "Can", frame: 124 },
+  { art: PHOTO.pour, by: "Deniz", frame: 123 },
+  { art: PHOTO.dessert, by: "Ece", frame: 122 },
+  { art: PHOTO.lanterns, by: "Baran", frame: 121 },
+  { art: PHOTO.cocktail, by: "Nil", frame: 120 },
 ];
 
 interface Occasion {
@@ -101,7 +100,7 @@ interface Occasion {
   chips: MsgKey[];
   sample: string;
   date: string;
-  /** CSS background standing in for a guest photo (see PHOTO). */
+  /** A guest photo (see PHOTO). */
   art: string;
   module: { eyebrow: MsgKey; line: string | MsgKey; chip: string; translate?: boolean };
 }
@@ -115,7 +114,7 @@ const OCCASIONS: Occasion[] = [
     chips: ["Gecenin Akışı", "Anı Defteri", "Zarif kartlar"],
     sample: "Elif & Can",
     date: "12 · 09 · 2026",
-    art: PHOTO.candle,
+    art: PHOTO.table,
     module: { eyebrow: "Gecenin Akışı", line: "İlk dans", chip: "21:00", translate: true },
   },
   {
@@ -126,7 +125,7 @@ const OCCASIONS: Occasion[] = [
     chips: ["Görevler", "Etkinlik Akışı", "Canlı ekran"],
     sample: "Atlas Summit ’26",
     date: "04 · 03 · 2026",
-    art: PHOTO.stage,
+    art: PHOTO.skyline,
     module: { eyebrow: "Görevler", line: "Konuşmacıyla bir kare", chip: "2/3", translate: true },
   },
   {
@@ -137,7 +136,7 @@ const OCCASIONS: Occasion[] = [
     chips: ["Görevler", "Gece teması", "En sevilenler"],
     sample: "Deniz 30",
     date: "21 · 06 · 2026",
-    art: PHOTO.party,
+    art: PHOTO.pinkFireworks,
     module: { eyebrow: "Liderlik tablosu", line: "1. Ayşe", chip: "3/3" },
   },
   {
@@ -148,7 +147,7 @@ const OCCASIONS: Occasion[] = [
     chips: ["Canlı ekran", "Sınırsız misafir", "Orijinal kalite"],
     sample: "Mezuniyet 2026",
     date: "28 · 06 · 2026",
-    art: PHOTO.dusk,
+    art: PHOTO.stage,
     module: { eyebrow: "Canlı ekran", line: "Yeni kareler salonda", chip: "128" },
   },
 ];
@@ -297,12 +296,12 @@ function SectionHead({ title, text, dark = false }: { title: ReactNode; text?: s
   );
 }
 
-/** A guest photo stand-in with its frame number: the contact-sheet detail used across the page. */
+/** A guest photo with its frame number: the contact-sheet detail used across the page. */
 function Frame35({ art, frame, by, className = "" }: { art: string; frame?: number; by?: string; className?: string }) {
   return (
     <span className={`relative block overflow-hidden ${className}`} style={{ background: art }}>
-      {frame !== undefined && <span className="absolute top-1 left-1.5 text-[8px] text-white/70 tabular-nums">{frame}</span>}
-      {by && <span className="absolute bottom-1 left-1.5 text-[8px] font-medium text-white/90">{by}</span>}
+      {frame !== undefined && <span className="absolute top-1 left-1.5 text-[8px] text-white/80 tabular-nums [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">{frame}</span>}
+      {by && <span className="absolute bottom-1 left-1.5 text-[8px] font-medium text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">{by}</span>}
     </span>
   );
 }
@@ -441,76 +440,6 @@ function EventScreen({ occasion, t }: { occasion: Occasion; t: T }) {
         </div>
       </div>
       <span className="pointer-events-none absolute inset-x-0 bottom-0 h-16" style={{ background: `linear-gradient(to top, ${th.scale["100"]}, transparent)` }} />
-    </div>
-  );
-}
-
-const PHONE_GALLERY: Array<{ art: string; hearts?: number }> = [
-  { art: PHOTO.candle, hearts: 12 },
-  { art: PHOTO.dress, hearts: 8 },
-  { art: PHOTO.dance, hearts: 5 },
-  { art: PHOTO.flowers },
-  { art: PHOTO.dusk },
-  { art: PHOTO.portrait },
-];
-
-/** Decorative guest page: tasks card with progress, upload button, gallery with hearts. */
-function PhoneMock({ t }: { t: T }) {
-  const tasks: Array<[MsgKey, boolean]> = [
-    ["Ekiple bir grup fotoğrafı", true],
-    ["Sahneden bir kare", false],
-    ["Günün en komik anı", false],
-  ];
-  return (
-    <div className="relative mx-auto w-[260px] rounded-[2.4rem] border border-stone-300 bg-white p-2.5 shadow-[0_8px_24px_rgba(23,24,26,0.08)]" aria-hidden>
-      <div className="overflow-hidden rounded-[1.9rem] bg-stone-50">
-        <div className="flex items-center justify-between border-b border-stone-200 bg-white px-4 pt-6 pb-3">
-          <div>
-            <p className="font-brand text-lg leading-none font-medium">Elif &amp; Can</p>
-            <p className="mt-1 text-[8px] text-stone-500">{t("12 Eylül")}</p>
-          </div>
-          <span className="rounded-md border border-stone-200 px-2 py-0.5 text-[8px] text-stone-600">Ayşe</span>
-        </div>
-        <div className="space-y-2.5 p-3">
-          <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
-            <div className="flex items-center gap-2 px-3 py-2">
-              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-stone-900 text-white">
-                <ListChecks className="h-3 w-3" strokeWidth={1.75} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-[7.5px] font-medium text-stone-500">{t("Görevler")}</p>
-                <p className="truncate text-[9px] text-stone-800">{t("Bir görev seçin, anı yakalayın")}</p>
-              </div>
-              <span className="text-[8px] text-stone-500 tabular-nums">1/3</span>
-            </div>
-            <div className="h-0.5 bg-stone-100">
-              <div className="h-full w-1/3 bg-amber-600" />
-            </div>
-            {tasks.map(([task, done]) => (
-              <div key={task} className="flex items-center gap-2 border-t border-stone-100 px-3 py-1.5">
-                <span className={`flex h-3.5 w-3.5 items-center justify-center rounded-full ${done ? "bg-stone-900 text-white" : "border border-stone-300"}`}>
-                  {done && <Check className="h-2 w-2" strokeWidth={3} />}
-                </span>
-                <span className={`flex-1 truncate text-[8.5px] ${done ? "text-stone-400" : "text-stone-700"}`}>{t(task)}</span>
-                <span className="text-[7.5px] font-medium text-stone-900">{done ? "" : t("Katıl")}</span>
-              </div>
-            ))}
-          </div>
-          <div className="rounded-xl bg-stone-900 py-3 text-center text-[10px] font-medium text-stone-50">{t("Fotoğraf yükle")}</div>
-          <div className="grid grid-cols-3 gap-0.5 overflow-hidden rounded-lg">
-            {PHONE_GALLERY.map((p, i) => (
-              <div key={i} className="relative aspect-square" style={{ background: p.art }}>
-                {p.hearts && (
-                  <span className="absolute right-0.5 bottom-0.5 inline-flex items-center gap-0.5 rounded-sm bg-black/45 px-1 text-[6.5px] text-white tabular-nums">
-                    <Heart className="h-1.5 w-1.5 fill-current" strokeWidth={0} />
-                    {p.hearts}
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
@@ -749,7 +678,17 @@ export default async function HomePage() {
                 </li>
               ))}
             </ol>
-            <PhoneMock t={t} />
+            <figure className="mx-auto w-[280px]">
+              <Image
+                src="/landing/guest-wedding-gallery.webp"
+                width={780}
+                height={1328}
+                sizes="280px"
+                alt={t("Mira misafir sayfası: Elif & Can düğününün programı, görevleri ve galerisi")}
+                className="w-full rounded-[28px] shadow-[0_8px_24px_rgba(23,24,26,0.08)] outline outline-1 -outline-offset-1 outline-stone-900/10"
+              />
+              <figcaption className="mt-3 text-center text-xs text-stone-500">{t("Gerçek misafir sayfası, örnek bir düğünle")}</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -987,6 +926,19 @@ export default async function HomePage() {
             ))}
           </nav>
         </div>
+        <p data-credits className={`${cls.wrap} pb-10 text-[11px] leading-relaxed text-stone-500`}>
+          {t("Fotoğraflar")}:{" "}
+          {LANDING_PHOTOS.map((c, i) => (
+            <span key={c.file}>
+              {i > 0 && ", "}
+              <a href={c.page} className="underline decoration-stone-700 underline-offset-2 hover:text-stone-300" rel="noopener noreferrer" target="_blank">
+                {c.author}
+              </a>{" "}
+              ({c.license})
+            </span>
+          ))}
+          , Wikimedia Commons
+        </p>
       </footer>
     </main>
   );

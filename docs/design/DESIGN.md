@@ -35,11 +35,18 @@ tracked-uppercase labels, eyebrows, 01/02/03 numbering for things that are
 not a sequence, made-up metrics or testimonials, scroll effects beyond the
 fly-through.
 
-## Open
+## Photographs and screenshots
 
-Photos in the hero and mock-ups are tonal stand-ins (`PHOTO` in
-`src/app/page.tsx`). Replacing them with real event photos you have rights to
-is the biggest step left toward a premium look.
+- Guest photos on the landing page are openly licensed Wikimedia Commons
+  photos picked with the Hallmark photo library (Nutlope/hallmark). Sources and
+  credits: `scripts/landing-shots/photos/credits.json`, mirrored in
+  `src/lib/landing-photos.ts`. The footer credits every photo with a link (CC BY
+  and CC BY-SA require it). Use only photos with such a licence, or the
+  host's own with consent; never stock sites.
+- App screens are real screenshots, not drawings: run the dev server, then
+  `node scripts/landing-shots/capture.mjs scripts/landing-shots/photos`
+  (sample event in `fixtures.mjs`). Frame them with the card radius and a
+  hairline outline, never a drawn device frame.
 
 Sources: heydamir/unslop (CC BY 4.0), pbakaus/impeccable, Nutlope/hallmark,
 anthropics/skills frontend-design, jakubkrehel/skills, emilkowalski/skills,
