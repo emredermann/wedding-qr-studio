@@ -53,7 +53,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       {/* Phones: intro, form, then details. Desktop: intro + details left, form right. */}
       <main className="mx-auto grid max-w-6xl gap-x-12 gap-y-10 px-6 py-14 sm:py-20 lg:grid-cols-[1fr_1.05fr]">
         <section className="lg:col-start-1 lg:row-start-1">
-          <h1 className="font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Detaylı bilgi için bize ulaşın.")}</h1>
+          {/* Visitors sent here from the sign-in screen want an account, so say that. */}
+          <h1 className="font-brand text-5xl leading-[1.04] sm:text-6xl">
+            {source === "giris" ? t("Hesabınızı birlikte açalım") : t("Detaylı bilgi için bize ulaşın.")}
+          </h1>
           <p className="mt-5 max-w-lg leading-relaxed text-stone-600">
             {t("{brand}, etkinliğinizin öncesinden sonrasına her şeyi tek yerde toplar. Formu doldurun; ihtiyacınızı dinleyelim, size uygun kurulumu birlikte planlayalım.", { brand: BRAND.name })}
           </p>

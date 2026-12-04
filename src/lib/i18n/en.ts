@@ -1407,4 +1407,9 @@ export const EN = {
   "Az önce": "Just now",
   "Masadaki karttan sizin Drive’ınıza": "From the card on the table to your Drive",
   "Misafir kartı okutur, kare birkaç saniye içinde albümünüzde belirir; aslı Google Drive’ınızda durur.": "A guest scans the card and the shot appears in your album within seconds; the original stays in your Google Drive.",
+  "Hesabınız yok mu?": "Don’t have an account?",
+  "Hesapları biz açıyoruz. Formu doldurun, size dönüp hesabınızı birlikte kuralım.": "We open accounts ourselves. Fill in the form and we’ll get back to you to set yours up together.",
+  "Hesap açmak için iletişime geçin": "Contact us to open an account",
+  "Misafirlerin giriş yapmasına gerek yoktur; masadaki QR kodu okutmaları yeterli.": "Guests don’t need to sign in; scanning the QR code on the table is enough.",
+  "Hesabınızı birlikte açalım": "Let’s open your account together",
 } as const;

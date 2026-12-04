@@ -120,13 +120,26 @@ export function LoginForm() {
                 {error}
               </p>
             )}
-            <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-3 text-sm font-semibold text-white disabled:opacity-60">
+            <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-stone-900 py-3 text-sm font-medium text-white transition-colors hover:bg-stone-800 disabled:opacity-60">
               {busy && <Loader2 className="h-4 w-4 animate-spin" />} {t("Giriş yap")}
             </button>
           </form>
         </div>
-        <p className="mt-4 text-center text-xs text-stone-500">
-          {t("Hesaplar yönetici tarafından oluşturulur. Misafirlerin giriş yapmasına gerek yoktur; masadaki QR kodu okutmaları yeterli.")}
+        {/* No self sign-up: people without an account go straight to the contact form. */}
+        <div className="mt-4 rounded-2xl border border-stone-200 bg-white p-6">
+          <p className="text-sm font-medium text-stone-900">{t("Hesabınız yok mu?")}</p>
+          <p className="mt-1 text-sm leading-relaxed text-stone-600">
+            {t("Hesapları biz açıyoruz. Formu doldurun, size dönüp hesabınızı birlikte kuralım.")}
+          </p>
+          <Link
+            href="/iletisim?kaynak=giris"
+            className="mt-4 flex w-full items-center justify-center rounded-[10px] border border-stone-300 py-3 text-sm font-medium text-stone-900 transition-colors hover:border-stone-900"
+          >
+            {t("Hesap açmak için iletişime geçin")}
+          </Link>
+        </div>
+        <p className="mt-4 text-center text-xs leading-relaxed text-stone-500">
+          {t("Misafirlerin giriş yapmasına gerek yoktur; masadaki QR kodu okutmaları yeterli.")}
         </p>
       </div>
     </main>
