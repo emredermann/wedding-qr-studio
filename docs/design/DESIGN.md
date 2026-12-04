@@ -52,6 +52,6 @@ fly-through.
   (sample event in `fixtures.mjs`). Frame them with the card radius and a
   hairline outline, never a drawn device frame.
 
-Sources: Nutlope/hallmark (Atelier theme), heydamir/unslop (CC BY 4.0), pbakaus/impeccable, Nutlope/hallmark,
+Sources: Nutlope/hallmark (Atelier theme), heydamir/unslop (CC BY 4.0), pbakaus/impeccable,
 anthropics/skills frontend-design, jakubkrehel/skills, emilkowalski/skills,
 vercel-labs web-design-guidelines.
