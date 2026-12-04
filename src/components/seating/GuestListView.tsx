@@ -167,7 +167,7 @@ export function GuestListView({ plan, store, eventId, eventName, notify }: { pla
         {plan.guests.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-stone-300 bg-white p-10 text-center">
             <FileSpreadsheet className="mx-auto h-8 w-8 text-stone-400" />
-            <p className="mt-3 text-sm font-semibold text-stone-900">{t("Davetli listenizi ekleyin")}</p>
+            <p className="mt-3 text-sm font-medium text-stone-900">{t("Davetli listenizi ekleyin")}</p>
             <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-500">
               {t("Excel veya PDF listenizi içe aktarın, isimleri yapıştırın ya da tek tek ekleyin. Sonra Oturma Düzeni'nde masalara yerleştirin.")}
             </p>
@@ -175,7 +175,7 @@ export function GuestListView({ plan, store, eventId, eventName, notify }: { pla
         ) : (
           <div className="overflow-x-auto rounded-3xl border border-stone-200 bg-white">
             <table className="w-full min-w-[860px] text-left text-sm">
-              <thead className="border-b border-stone-200 bg-stone-50 text-xs font-semibold text-stone-600">
+              <thead className="border-b border-stone-200 bg-stone-50 text-xs font-medium text-stone-600">
                 <tr>
                   <th className="w-10 px-3 py-2.5">
                     <input type="checkbox" className={ui.checkbox} checked={allVisibleSelected} onChange={toggleAll} aria-label={t("Tümünü seç")} />
@@ -281,7 +281,7 @@ export function GuestListView({ plan, store, eventId, eventName, notify }: { pla
             <button
               type="button"
               disabled={!pasteText.trim()}
-              className="rounded-xl bg-stone-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-xl bg-stone-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
               onClick={() => {
                 const n = add(parseGuestLines(pasteText), false);
                 notify(t("{n} misafir eklendi.", { n }), "success");
@@ -398,7 +398,7 @@ function ImportPreview({
   return (
     <Dialog title={t("İçe aktarma önizlemesi")} onClose={onClose} wide>
       <p className="truncate text-sm text-stone-700">
-        <span className="font-semibold">{preview.fileName}</span> · {t("{n} misafir bulundu", { n: guests.length })}
+        <span className="font-medium">{preview.fileName}</span> · {t("{n} misafir bulundu", { n: guests.length })}
       </p>
       <p className={`${ui.hint} mt-1`}>
         {headerRow ? t("Tanınan sütunlar: {cols}", { cols: detected.join(", ") }) : t("Başlık satırı bulunamadı: 1. sütun isim, 2. grup, 3. diyet olarak okundu.")}
@@ -438,7 +438,7 @@ function ImportPreview({
         <button type="button" className="rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-50" onClick={onClose}>
           {t("Vazgeç")}
         </button>
-        <button type="button" disabled={count === 0} className="rounded-xl bg-stone-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50" onClick={onConfirm}>
+        <button type="button" disabled={count === 0} className="rounded-xl bg-stone-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50" onClick={onConfirm}>
           {t("{n} misafiri ekle", { n: count })}
         </button>
       </div>

@@ -20,13 +20,13 @@ export function InviteIllustration({ t }: { t: T }) {
     <div className="relative mx-auto h-[34rem] w-full max-w-[22rem] sm:max-w-[36rem]" aria-hidden>
       {/* Drive sheet */}
       <div className="absolute top-8 right-0 hidden w-[17.5rem] rotate-[2deg] overflow-hidden sm:block rounded-xl border border-stone-200 bg-white shadow-[0_8px_24px_rgba(23,24,26,0.08)]">
-        <div className="flex items-center gap-2 border-b border-stone-100 bg-[#eef5ee] px-3 py-2 text-[11px] font-semibold text-[#2f6b3b]">
+        <div className="flex items-center gap-2 border-b border-stone-100 bg-[#eef5ee] px-3 py-2 text-[11px] font-medium text-[#2f6b3b]">
           <Sheet className="h-3.5 w-3.5" strokeWidth={1.75} />
           {t("Davetiye Yanıtları")}
         </div>
         <table className="w-full text-left text-[10px] text-stone-700">
           <tbody>
-            <tr className="bg-stone-50 font-semibold text-stone-500">
+            <tr className="bg-stone-50 font-medium text-stone-500">
               <td className="border-r border-b border-stone-100 px-2 py-1.5">{t("Davetli")}</td>
               <td className="border-r border-b border-stone-100 px-2 py-1.5">{t("Yanıt")}</td>
               <td className="border-b border-stone-100 px-2 py-1.5">{t("Kişi")}</td>
@@ -48,10 +48,10 @@ export function InviteIllustration({ t }: { t: T }) {
           <div className="relative rounded-[14px] bg-[#fbf8f1] px-4 pt-7 pb-6 text-center text-[#2b2620]">
             <div className="pointer-events-none absolute inset-2 rounded-[10px] border border-[#a08452]/60" />
             <p className="font-brand text-[11px] text-stone-500 italic">{t("Sevgili {name},", { name: "Ayşe Yılmaz" })}</p>
-            <p className="mt-3 text-[7px] font-semibold tracking-[0.3em] text-[#a08452] uppercase">{t("Evleniyoruz")}</p>
+            <p className="mt-3 text-[7px] font-medium tracking-[0.3em] text-[#a08452] uppercase">{t("Evleniyoruz")}</p>
             <p className="mt-1.5 font-brand text-[1.7rem] leading-none">Elif &amp; Kerem</p>
             <div className="mx-auto my-3 h-px w-10 bg-[#a08452]" />
-            <p className="text-[10px] font-semibold">20 Aralık 2026</p>
+            <p className="text-[10px] font-medium">20 Aralık 2026</p>
             <p className="text-[9px] text-stone-500">{t("Pazar · 19:00")}</p>
             <p className="mt-2 text-[9px]">Bahçe Restoran</p>
             <div className="mt-3 flex justify-center gap-1.5">
@@ -60,8 +60,8 @@ export function InviteIllustration({ t }: { t: T }) {
             </div>
           </div>
           <div className="mt-3 rounded-[14px] bg-white p-3 text-center">
-            <p className="text-[10px] font-semibold text-stone-800">{t("Katılım durumunuz")}</p>
-            <div className="mt-2 grid grid-cols-2 gap-1.5 text-[9px] font-semibold">
+            <p className="text-[10px] font-medium text-stone-800">{t("Katılım durumunuz")}</p>
+            <div className="mt-2 grid grid-cols-2 gap-1.5 text-[9px] font-medium">
               <span className="rounded-lg bg-[#a08452] py-1.5 text-white">{t("Katılıyorum")}</span>
               <span className="rounded-lg border border-stone-300 py-1.5 text-stone-600">{t("Katılamıyorum")}</span>
             </div>
@@ -77,7 +77,7 @@ export function InviteIllustration({ t }: { t: T }) {
           <Check className="h-4 w-4" />
         </span>
         <div className="min-w-0 text-xs">
-          <p className="font-semibold text-stone-900">{t("Yeni yanıt: Ayşe Yılmaz")}</p>
+          <p className="font-medium text-stone-900">{t("Yeni yanıt: Ayşe Yılmaz")}</p>
           <p className="text-stone-500">{t("2 kişi katılıyor · Masa 4’e eklendi")}</p>
         </div>
       </div>
@@ -106,7 +106,7 @@ export function SeatingIllustration({ t }: { t: T }) {
         );
       })}
       <circle r={36} fill="#fff" stroke="#979b9e" strokeWidth={2} />
-      <text textAnchor="middle" y={4} fontSize={12} fontWeight={600} fill="#26282a">
+      <text textAnchor="middle" y={4} fontSize={12} fontWeight={500} fill="#26282a">
         {label}
       </text>
     </g>
@@ -133,7 +133,7 @@ export function SeatingIllustration({ t }: { t: T }) {
             <circle key={x} cx={x} cy={-24} r={11} fill="#26282a" />
           ))}
           <rect x={-110} y={-12} width={220} height={34} rx={8} fill="#fff" stroke="#979b9e" strokeWidth={2} />
-          <text textAnchor="middle" y={9} fontSize={12} fontWeight={600} fill="#26282a">
+          <text textAnchor="middle" y={9} fontSize={12} fontWeight={500} fill="#26282a">
             {t("Baş masa")}
           </text>
         </g>

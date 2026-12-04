@@ -91,7 +91,7 @@ export default async function InvitationsLandingPage() {
       {/* Hero */}
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-14 pb-20 sm:pt-20 lg:grid-cols-[1fr_1.05fr]">
         <div>
-          <h1 className="font-brand text-5xl leading-[1.02] sm:text-6xl">{t("Davetiyeden masaya, tek yerde.")}</h1>
+          <h1 className="font-brand text-5xl leading-[1.02] sm:text-6xl">{t("Davetiyeden masaya, tek yerde")}</h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-stone-600">
             {t("Kişiye özel dijital davetiyeler gönderin; yanıtlar kendiliğinden gelsin, Google Drive’daki tabloya yazılsın ve oturma planınıza dökülsün.")}
           </p>
@@ -112,7 +112,7 @@ export default async function InvitationsLandingPage() {
       <section id="sablonlar" className="scroll-mt-20 border-t border-stone-200 bg-white">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <div className="mb-12 max-w-2xl">
-            <h2 className="font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Altı şablon, sizin renkleriniz.")}</h2>
+            <h2 className="font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Altı şablon, sizin renkleriniz")}</h2>
             <p className="mt-5 leading-relaxed text-stone-600">
               {t("Her şablonun kendi yazı tipleri ve süslemeleri var. Vurgu rengini, metni ve programı siz belirlersiniz; misafir önce mühürlü bir zarf görür.")}
             </p>
@@ -124,7 +124,7 @@ export default async function InvitationsLandingPage() {
       {/* How it works */}
       <section id="nasil" className="scroll-mt-20 bg-stone-900 text-stone-50">
         <div className="mx-auto max-w-6xl px-6 py-24">
-          <h2 className="max-w-2xl font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Dört adımda, kâğıtsız.")}</h2>
+          <h2 className="max-w-2xl font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Dört adımda, kâğıtsız")}</h2>
           <ol className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-stone-700/60 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
               <li key={s.title} className="bg-stone-900 p-7">
@@ -139,7 +139,7 @@ export default async function InvitationsLandingPage() {
 
       {/* Features */}
       <section className="mx-auto max-w-6xl px-6 py-24">
-        <h2 className="max-w-2xl font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Yanıt toplamanın en kolay yolu.")}</h2>
+        <h2 className="max-w-2xl font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Yanıt toplamanın en kolay yolu")}</h2>
         <div className="mt-14 grid gap-x-12 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, text }) => (
             <div key={title} className="border-t border-stone-300/70 py-6">
@@ -155,7 +155,7 @@ export default async function InvitationsLandingPage() {
       <section id="oturma" className="scroll-mt-20 border-t border-stone-200 bg-stone-100/70">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 lg:grid-cols-2">
           <div>
-            <h2 className="font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Herkes doğru masada.")}</h2>
+            <h2 className="font-brand text-5xl leading-[1.04] sm:text-6xl">{t("Herkes doğru masada")}</h2>
             <p className="mt-5 max-w-xl leading-relaxed text-stone-600">
               {t("“Katılıyorum” diyen herkes kişi kişi listenize düşer. Masaları çizin, misafirleri sürükleyin; yanıtı değişen olursa plan sizi uyarır.")}
             </p>
@@ -168,7 +168,7 @@ export default async function InvitationsLandingPage() {
       <section className="mx-auto max-w-6xl px-6 py-20">
         <div className="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-stone-200 bg-white p-8">
           <div className="max-w-xl">
-            <h2 className="font-brand text-3xl">{t("Düğün günü için de hazır.")}</h2>
+            <h2 className="font-brand text-3xl">{t("Düğün günü için de hazır")}</h2>
             <p className="mt-2 text-sm leading-relaxed text-stone-600">
               {t("İsterseniz aynı etkinlikte fotoğraf albümünü açın: misafirler masadaki QR’ı okutup fotoğraf ve videolarını doğrudan Drive’ınıza yükler.")}
             </p>
@@ -200,7 +200,7 @@ export default async function InvitationsLandingPage() {
       {/* Final CTA */}
       <section className="bg-stone-900 text-stone-50">
         <div className="mx-auto max-w-6xl px-6 py-24 text-center">
-          <h2 className="font-brand text-5xl sm:text-6xl">{t("İlk davetiyenizi bugün gönderin.")}</h2>
+          <h2 className="font-brand text-5xl sm:text-6xl">{t("İlk davetiyenizi bugün gönderin")}</h2>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <Link href={START_HREF} className="inline-flex items-center gap-2 rounded-full bg-stone-50 px-7 py-3 text-sm text-stone-900 transition hover:bg-white">
               {t("Davetiyenizi oluşturun")} <ArrowRight className="h-4 w-4" />

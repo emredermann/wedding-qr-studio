@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, FileDown, ImageUp, Loader2, Printer } from "lucide-react";
+import { Armchair, DoorOpen, Download, FileDown, ImageUp, Loader2, Printer } from "lucide-react";
 import { QRCodeCanvas } from "qrcode.react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -1082,7 +1082,7 @@ export function QrCardDesigner({
               </button>
             ))}
           </div>
-          {isBoard && <p className={`mt-2 ${ui.hint}`}>🚪 {t("Kapıya konacak tek bir QR. Okutan misafirin yüklemeleri ana albüme gider (masa numarası olmadan).")}</p>}
+          {isBoard && <p className={`mt-2 flex items-start gap-1.5 ${ui.hint}`}><DoorOpen className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden /> {t("Kapıya konacak tek bir QR. Okutan misafirin yüklemeleri ana albüme gider (masa numarası olmadan).")}</p>}
       </section>
       {kind === "qr" ? (
         <QrOnlyExport
@@ -1185,8 +1185,8 @@ export function QrCardDesigner({
 
         <section className={isBoard ? "hidden" : "grid grid-cols-3 gap-3"}>
           {!isBoard && (<>
-          <p className="col-span-full rounded-xl bg-stone-100 px-3 py-2 text-[11px] text-stone-600">
-            🪑 {tableNumbers ? t("Masa numaraları açık: her kartın QR kodu kendi masasını taşır. Masa no aralığını girin.") : t("Tüm kartlarda aynı QR kodu kullanılır. Masaya özel QR için Ayarlar’da “Masa numaraları”nı açın.")}
+          <p className="col-span-full flex items-start gap-1.5 rounded-xl bg-stone-100 px-3 py-2 text-[11px] text-stone-600">
+            <Armchair className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden /> {tableNumbers ? t("Masa numaraları açık: her kartın QR kodu kendi masasını taşır. Masa no aralığını girin.") : t("Tüm kartlarda aynı QR kodu kullanılır. Masaya özel QR için Ayarlar’da “Masa numaraları”nı açın.")}
           </p>
           <label className="block">
             <span className={label}>{t("Masa etiketi")}</span>
@@ -1238,10 +1238,10 @@ export function QrCardDesigner({
           <canvas ref={previewRef} className="mx-auto block w-full max-w-sm rounded-lg shadow-xl ring-1 ring-stone-200" aria-label={isBoard ? t("Giriş panosu önizlemesi") : t("Masa kartı önizlemesi")} />
           {!isBoard && tables.length > 1 && <p className="text-center text-xs text-stone-500">{t("{n} masa kartı oluşturulacak (önizleme: {label} {first})", { n: tables.length, label: tableLabel, first: tables[0] })}</p>}
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={exportPng} disabled={exporting !== null} className="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-800">
+            <button type="button" onClick={exportPng} disabled={exporting !== null} className="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2.5 text-sm font-medium text-stone-800">
               {exporting === "png" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />} PNG
             </button>
-            <button type="button" onClick={exportPdf} disabled={exporting !== null} className="inline-flex items-center justify-center gap-2 rounded-full bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white">
+            <button type="button" onClick={exportPdf} disabled={exporting !== null} className="inline-flex items-center justify-center gap-2 rounded-full bg-stone-900 px-4 py-2.5 text-sm font-medium text-white">
               {exporting === "pdf" ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />} {t("PDF (baskı)")}
             </button>
           </div>

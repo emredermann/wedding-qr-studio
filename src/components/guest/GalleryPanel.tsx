@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, Images, Loader2 } from "lucide-react";
+import { Armchair, Heart, Images, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { HeartButton } from "@/components/media/HeartButton";
@@ -229,11 +229,11 @@ export function GalleryPanel({
             type="button"
             aria-pressed={tableOnly}
             onClick={() => setTableOnly((v) => !v)}
-            className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium ${
+            className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium ${
               tableOnly ? "border-transparent bg-stone-900 text-stone-50" : "border-stone-300 bg-surface text-stone-700"
             }`}
           >
-            🪑 {t("Masa {n}", { n: guestTable })}
+            <Armchair className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden /> {t("Masa {n}", { n: guestTable })}
           </button>
         )}
         {[null, ...event.categories].map((cat) => (

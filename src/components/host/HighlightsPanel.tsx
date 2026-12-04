@@ -193,7 +193,7 @@ export function HighlightsPanel({ event, photos }: { event: HostEventDto; photos
           </div>
           <p className={ui.hint}>{t("{n} fotoğraf seçili (en fazla 40).", { n: chosen.length })}</p>
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" disabled={chosen.length === 0} onClick={() => setPlaying(true)} className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+            <button type="button" disabled={chosen.length === 0} onClick={() => setPlaying(true)} className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
               <Play className="h-4 w-4" /> {t("Oynat")}
             </button>
             <select value={orientation} onChange={(e) => setOrientation(e.target.value as Orientation)} className="rounded-full border border-stone-300 bg-white px-3 py-2 text-sm">

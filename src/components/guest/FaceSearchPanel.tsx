@@ -124,7 +124,7 @@ export function FaceSearchPanel({
         <span className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full text-white" style={{ backgroundColor: "var(--accent)" }}>
           <ScanFace className="h-7 w-7" />
         </span>
-        <h2 className="text-lg font-semibold text-stone-900">{t("Fotoğraflarımı Bul")}</h2>
+        <h2 className="text-lg font-medium text-stone-900">{t("Fotoğraflarımı Bul")}</h2>
         <p className="mx-auto mt-1 max-w-sm text-sm text-stone-600">
           {t("Bir selfie çekin; yapay zekâ etkinlikteki yüzlerle karşılaştırıp sizin olduğunuz fotoğrafları getirsin. Selfie’niz cihazınızdan çıkmaz.")}
         </p>
@@ -142,7 +142,7 @@ export function FaceSearchPanel({
 
         <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
           {phase === "camera" ? (
-            <button type="button" onClick={captureFromCamera} className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white" style={{ backgroundColor: "var(--accent)" }}>
+            <button type="button" onClick={captureFromCamera} className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white" style={{ backgroundColor: "var(--accent)" }}>
               <ScanFace className="h-4 w-4" /> {t("Tara")}
             </button>
           ) : phase === "analyzing" ? (
@@ -151,10 +151,10 @@ export function FaceSearchPanel({
             </span>
           ) : (
             <>
-              <button type="button" onClick={openCamera} className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white" style={{ backgroundColor: "var(--accent)" }}>
+              <button type="button" onClick={openCamera} className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white" style={{ backgroundColor: "var(--accent)" }}>
                 <Camera className="h-4 w-4" /> {t("Selfie çek")}
               </button>
-              <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-surface px-6 py-3 text-sm font-semibold text-stone-800">
+              <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-surface px-6 py-3 text-sm font-medium text-stone-800">
                 <ImageUp className="h-4 w-4" /> {t("Fotoğraf yükle")}
               </button>
             </>
@@ -165,7 +165,7 @@ export function FaceSearchPanel({
 
       {phase === "results" && results.length > 0 && (
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-stone-800">{t("{n} fotoğrafta sizi bulduk", { n: results.length })}</p>
+          <p className="text-sm font-medium text-stone-800">{t("{n} fotoğrafta sizi bulduk", { n: results.length })}</p>
           <MediaGrid items={results} onOpen={setOpenIndex} />
         </div>
       )}

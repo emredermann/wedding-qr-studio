@@ -391,7 +391,7 @@ export function SeatingCanvas({
                 textAnchor="middle"
                 dominantBaseline="middle"
                 fontSize={Math.min(28, Math.max(14, Math.min(v.w, v.h) / 6))}
-                fontWeight={600}
+                fontWeight={500}
                 letterSpacing="0.08em"
                 fill="#5a564f"
                 style={{ pointerEvents: "none" }}
@@ -415,7 +415,7 @@ export function SeatingCanvas({
                     <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={8} fill="#ffffff" stroke="#a19c92" strokeWidth={2} />
                   )}
                   <g transform={`rotate(${-table.rotation})`} style={{ pointerEvents: "none" }}>
-                    <text textAnchor="middle" y={-2} fontSize={15} fontWeight={600} fill="#2c2a26">
+                    <text textAnchor="middle" y={-2} fontSize={15} fontWeight={500} fill="#2c2a26">
                       {table.name || t(TABLE_LABEL[table.kind])}
                     </text>
                     <text textAnchor="middle" y={15} fontSize={11} fill="#78736a">
@@ -451,7 +451,7 @@ export function SeatingCanvas({
                         className={guestDragActive ? "group-hover:fill-amber-100 group-hover:stroke-amber-600" : "group-hover:stroke-stone-900"}
                       />
                       {guest && (
-                        <text transform={`rotate(${-table.rotation})`} textAnchor="middle" dominantBaseline="central" fontSize={11} fontWeight={600} fill="#ffffff" style={{ pointerEvents: "none" }}>
+                        <text transform={`rotate(${-table.rotation})`} textAnchor="middle" dominantBaseline="central" fontSize={11} fontWeight={500} fill="#ffffff" style={{ pointerEvents: "none" }}>
                           {initials(guest.name)}
                         </text>
                       )}
@@ -512,7 +512,7 @@ export function SeatingCanvas({
       {/* Add palette */}
       <div ref={paletteRef} className="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] flex-wrap gap-2">
         <div className="flex items-center gap-1 rounded-2xl border border-stone-200 bg-white/95 p-1 shadow-sm backdrop-blur">
-          <span className="px-2 text-[11px] font-semibold text-stone-500">{t("Masa ekle")}</span>
+          <span className="px-2 text-[11px] font-medium text-stone-500">{t("Masa ekle")}</span>
           {(Object.keys(TABLE_LABEL) as TableKind[]).map((kind) => {
             const Icon = TABLE_ICONS[kind];
             return (
@@ -523,7 +523,7 @@ export function SeatingCanvas({
           })}
         </div>
         <div className="flex items-center gap-1 rounded-2xl border border-stone-200 bg-white/95 p-1 shadow-sm backdrop-blur">
-          <span className="px-2 text-[11px] font-semibold text-stone-500">{t("Salonu kur")}</span>
+          <span className="px-2 text-[11px] font-medium text-stone-500">{t("Salonu kur")}</span>
           {(Object.keys(VENUE_LABEL) as VenueKind[]).map((kind) => {
             const Icon = VENUE_ICONS[kind];
             return (
@@ -555,7 +555,7 @@ export function SeatingCanvas({
       {isEmpty && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
           <div className="max-w-sm rounded-3xl border border-dashed border-stone-300 bg-white/85 p-6 text-center backdrop-blur">
-            <p className="text-sm font-semibold text-stone-900">{t("Salonunuzu kurmaya başlayın")}</p>
+            <p className="text-sm font-medium text-stone-900">{t("Salonunuzu kurmaya başlayın")}</p>
             <p className="mt-1 text-xs leading-relaxed text-stone-500">
               {t("Üstteki menüden masa ve dans pisti ekleyin, sonra misafirleri soldaki listeden sandalyelere sürükleyin.")}
             </p>
@@ -565,7 +565,7 @@ export function SeatingCanvas({
 
       {hover && (
         <div className="pointer-events-none absolute z-20 max-w-56 -translate-x-1/2 rounded-xl bg-stone-900 px-3 py-2 text-xs text-white shadow-lg" style={{ left: hover.x, top: hover.y + 22 }}>
-          <p className="font-semibold">{hover.guest.name}</p>
+          <p className="font-medium">{hover.guest.name}</p>
           {(hover.guest.group || hover.guest.dietary) && (
             <p className="mt-0.5 text-white/70">{[hover.guest.group, hover.guest.dietary].filter(Boolean).join(" · ")}</p>
           )}

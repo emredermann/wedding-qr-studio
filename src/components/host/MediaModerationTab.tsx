@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CheckSquare, EyeOff, Heart, Loader2, Trash2, X } from "lucide-react";
+import { Armchair, Check, CheckSquare, EyeOff, Heart, Loader2, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { HeartersList } from "@/components/host/HeartersList";
@@ -349,7 +349,7 @@ export function MediaModerationTab({
         </button>
         {event.tableNumbers && (
           <label className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white py-1 pr-1 pl-3 text-xs text-stone-700">
-            🪑
+            <Armchair className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden />
             <input
               value={tableDraft}
               inputMode="numeric"

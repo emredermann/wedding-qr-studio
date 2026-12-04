@@ -62,7 +62,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-ui);
-  /* Interface face: Figtree. `font-serif` (large in-app headings) and
+  /* Interface face: Nunito Sans. `font-serif` (large in-app headings) and
      `font-mono` resolve to it too; figures use `tabular-nums`, not a mono costume. */
   --font-mono: var(--font-ui), system-ui, sans-serif;
   --font-serif: var(--font-ui), system-ui, sans-serif;

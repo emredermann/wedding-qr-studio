@@ -3,7 +3,7 @@ import { Cormorant_Garamond, Great_Vibes } from "next/font/google";
 /**
  * Typefaces of the invitation templates. Only invitation screens import this
  * module, so other pages never download them. "display" is the app-wide
- * Newsreader (--font-display) and "sans" is Figtree.
+ * Newsreader (--font-display) and "sans" is Nunito Sans.
  */
 const cormorant = Cormorant_Garamond({
   subsets: ["latin", "latin-ext"],

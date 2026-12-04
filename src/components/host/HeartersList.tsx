@@ -7,7 +7,7 @@ import { apiFetch, errorMessage } from "@/lib/client/api";
 import type { MediaDto, MediaHeartsDto } from "@/types/domain";
 import { useT } from "@/lib/i18n/provider";
 
-/** Lightbox footer: "❤️ 12 · Beğenenler" → names (or an anonymous count). */
+/** Lightbox footer: "♥ 12 · Beğenenler" → names (or an anonymous count). */
 export function HeartersList({ eventId, item }: { eventId: string; item: MediaDto }) {
   const t = useT();
   const [open, setOpen] = useState(false);

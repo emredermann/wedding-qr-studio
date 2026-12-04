@@ -163,7 +163,7 @@ export function EventsDashboard() {
             <h1 className="font-serif text-3xl text-stone-900">{t("Etkinliklerim")}</h1>
             {plan && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3 py-1 text-xs text-stone-600">
-                {t("Paketiniz:")} {plan === "pro" ? <ProBadge /> : <strong className="font-semibold text-stone-800">{t("Ücretsiz")}</strong>}
+                {t("Paketiniz:")} {plan === "pro" ? <ProBadge /> : <strong className="font-medium text-stone-800">{t("Ücretsiz")}</strong>}
               </span>
             )}
           </div>
@@ -242,7 +242,7 @@ export function EventsDashboard() {
                   className={`rounded-2xl border p-3 text-left transition ${scope === id ? "border-stone-900 ring-1 ring-stone-900" : "border-stone-200 hover:border-stone-400"}`}
                 >
                   <Icon className="h-4 w-4 text-stone-700" />
-                  <span className="mt-2 block text-sm font-semibold text-stone-900">{title}</span>
+                  <span className="mt-2 block text-sm font-medium text-stone-900">{title}</span>
                   <span className="mt-0.5 block text-[11px] leading-snug text-stone-500">{text}</span>
                 </button>
               ))}
@@ -263,7 +263,7 @@ export function EventsDashboard() {
                 <a
                   href={CONNECT_URL}
                   onClick={() => trackEvent("drive_connect_started")}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-3 text-sm font-semibold text-white"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-3 text-sm font-medium text-white"
                 >
                   <HardDrive className="h-4 w-4" /> {t("Google Drive’ı bağla")}
                 </a>
@@ -354,7 +354,7 @@ export function EventsDashboard() {
                 />
               </div>
               <details className="group rounded-xl border border-stone-200 px-3 py-2">
-                <summary className="cursor-pointer list-none text-xs font-semibold text-stone-600 [&::-webkit-details-marker]:hidden">
+                <summary className="cursor-pointer list-none text-xs font-medium text-stone-600 [&::-webkit-details-marker]:hidden">
                   <span className="inline-flex items-center gap-1">
                     <Plus className="h-3.5 w-3.5 transition group-open:rotate-45" /> {t("Ortak yöneticiler (isteğe bağlı)")}
                   </span>
@@ -414,7 +414,7 @@ export function EventsDashboard() {
                   </button>
                 </div>
               )}
-              <button type="submit" disabled={creating || created !== null || !eventType} className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-3 text-sm font-semibold text-white disabled:opacity-60">
+              <button type="submit" disabled={creating || created !== null || !eventType} className="flex w-full items-center justify-center gap-2 rounded-xl bg-stone-900 py-3 text-sm font-medium text-white disabled:opacity-60">
                 {creating && <Loader2 className="h-4 w-4 animate-spin" />} {t("Oluştur")}
               </button>
             </div>

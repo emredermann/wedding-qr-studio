@@ -22,7 +22,7 @@ changing a colour, font or section, read this page.
 | Hairlines | `stone-200`, or `stone-900` at 7% |
 | Accent (`amber-*` scale = guest-book ink) | `amber-600` `#3649a2`: primary selection, focus ring, the one figure that matters |
 
-- **Type:** Figtree for the interface (400/500, 600 rarely). Newsreader (`font-brand`, light 300–350, optical sizes) is for the wordmark and landing headlines only. Use sentence case everywhere: no tracked capitals or eyebrows above headings, and no trailing periods on headings.
+- **Type:** Nunito Sans for the interface, 400 and 500 only: hierarchy comes from size and colour, never from bold. Newsreader (`font-brand`, light 300–350, optical sizes) is for the wordmark and landing headlines only. Use sentence case everywhere: no tracked capitals or eyebrows above headings, and no trailing periods on headings.
 - **Radius:** 10px for controls, 16px (`rounded-2xl`) for cards and panels. Language pills and avatars are the only pills.
 - **Depth:** light, neutral shadows (`0 8px 24px rgba(23,24,26,.08)`). No coloured glow and no glass.
 - **Motion:** one curve (`--ease-out`, `cubic-bezier(0.22,1,0.36,1)`). The landing page has the wordmark fly-through and the photo develop (`mira-develop`, scroll-driven where supported) and respects `prefers-reduced-motion`. Avoid `transition-all` and hover lifts.
@@ -35,11 +35,18 @@ tracked-uppercase labels, eyebrows, 01/02/03 numbering for things that are
 not a sequence, made-up metrics or testimonials, scroll effects beyond the
 fly-through.
 
-## Open
+## Photographs and screenshots
 
-Photos in the hero and mock-ups are tonal stand-ins (`PHOTO` in
-`src/app/page.tsx`). Replacing them with real event photos you have rights to
-is the biggest step left toward a premium look.
+- Guest photos on the landing page are openly licensed Wikimedia Commons
+  photos picked with the Hallmark photo library (Nutlope/hallmark). Sources and
+  credits: `scripts/landing-shots/photos/credits.json`, mirrored in
+  `src/lib/landing-photos.ts`. The footer credits every photo with a link (CC BY
+  and CC BY-SA require it). Use only photos with such a licence, or the
+  host's own with consent; never stock sites.
+- App screens are real screenshots, not drawings: run the dev server, then
+  `node scripts/landing-shots/capture.mjs scripts/landing-shots/photos`
+  (sample event in `fixtures.mjs`). Frame them with the card radius and a
+  hairline outline, never a drawn device frame.
 
 Sources: heydamir/unslop (CC BY 4.0), pbakaus/impeccable, Nutlope/hallmark,
 anthropics/skills frontend-design, jakubkrehel/skills, emilkowalski/skills,

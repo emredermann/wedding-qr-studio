@@ -100,7 +100,7 @@ export function InvitationsApp({ eventId }: { eventId: string }) {
   if (state !== "ready" || !data) {
     return shell(
       <div className="mx-auto max-w-lg rounded-3xl border border-stone-200 bg-white p-6 text-center">
-        <p className="text-sm font-semibold text-stone-900">{state === "unavailable" ? t("Davetiye modülü henüz kurulmadı") : t("Davetiyeler yüklenemedi")}</p>
+        <p className="text-sm font-medium text-stone-900">{state === "unavailable" ? t("Davetiye modülü henüz kurulmadı") : t("Davetiyeler yüklenemedi")}</p>
         <p className="mt-1 text-xs leading-relaxed text-stone-500">
           {state === "unavailable" ? t("Veritabanında supabase/migrations/0009_invitations.sql dosyasını çalıştırın, sonra sayfayı yenileyin.") : error}
         </p>
@@ -122,7 +122,7 @@ export function InvitationsApp({ eventId }: { eventId: string }) {
         </div>
         <Link
           href={`/dashboard/${eventId}/davetiye/oturma`}
-          className="inline-flex items-center gap-2 rounded-2xl bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-stone-700"
+          className="inline-flex items-center gap-2 rounded-2xl bg-stone-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-stone-700"
         >
           <Armchair className="h-4 w-4" /> {t("Oturma Planı")}
           <span className="rounded-full bg-white/15 px-2 py-0.5 text-xs tabular-nums">{t("{n} kişi", { n: s.people })}</span>
@@ -138,7 +138,7 @@ export function InvitationsApp({ eventId }: { eventId: string }) {
         ].map(([label, value]) => (
           <div key={label as string} className="rounded-2xl border border-stone-200 bg-white px-4 py-3">
             <dt className="text-xs text-stone-500">{label}</dt>
-            <dd className="mt-0.5 text-2xl font-semibold text-stone-900 tabular-nums">{value}</dd>
+            <dd className="mt-0.5 text-2xl font-medium text-stone-900 tabular-nums">{value}</dd>
           </div>
         ))}
       </dl>
@@ -162,7 +162,7 @@ export function InvitationsApp({ eventId }: { eventId: string }) {
                 }`}
               >
                 <Icon className="h-4 w-4" /> {t(label)}
-                {id === "replies" && s.responded > 0 && <span className="rounded-full bg-stone-200 px-1.5 text-[10px] font-bold text-stone-700">{s.responded}</span>}
+                {id === "replies" && s.responded > 0 && <span className="rounded-full bg-stone-200 px-1.5 text-[10px] font-medium text-stone-700">{s.responded}</span>}
               </button>
             </li>
           ))}

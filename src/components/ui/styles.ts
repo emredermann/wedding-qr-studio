@@ -1,7 +1,7 @@
 /**
  * Shared type scale and form styles, so every screen uses the same sizes.
  *
- * - One interface typeface (Figtree). `font-serif` is kept as the class
+ * - One interface typeface (Nunito Sans), weights 400 and 500 only. `font-serif` is kept as the class
  *   name for large in-app headings (medium weight, tighter tracking; see
  *   globals.css); only the Mira wordmark and the landing page headlines use
  *   the display face (`font-brand`, Newsreader).
@@ -11,7 +11,7 @@
  */
 export const ui = {
   /** Heading of a card or section inside a page. */
-  sectionTitle: "text-base font-semibold text-stone-900",
+  sectionTitle: "text-base font-medium text-stone-900",
   /** Small caption above a form control. */
   label: "mb-1.5 block text-xs font-medium text-stone-600",
   /** Helper text under a heading or control. */

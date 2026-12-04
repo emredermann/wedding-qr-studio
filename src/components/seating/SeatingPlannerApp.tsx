@@ -274,7 +274,7 @@ export function SeatingPlannerApp({ eventId }: { eventId: string }) {
     return (
       <Centered>
         <AlertTriangle className="mx-auto h-8 w-8 text-amber-500" />
-        <p className="mt-3 text-sm font-semibold text-stone-900">
+        <p className="mt-3 text-sm font-medium text-stone-900">
           {loadState === "unavailable" ? t("Oturma planı henüz kurulmadı") : t("Oturma planı yüklenemedi")}
         </p>
         <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-stone-500">
@@ -283,7 +283,7 @@ export function SeatingPlannerApp({ eventId }: { eventId: string }) {
             : translateLoose(store.loadError ?? "", lang)}
         </p>
         <div className="mt-4 flex justify-center gap-2">
-          <button type="button" onClick={store.reload} className="rounded-xl bg-stone-900 px-4 py-2 text-sm font-semibold text-white">
+          <button type="button" onClick={store.reload} className="rounded-xl bg-stone-900 px-4 py-2 text-sm font-medium text-white">
             {t("Tekrar dene")}
           </button>
           <Link href={backHref} className="rounded-xl border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700">
@@ -435,7 +435,7 @@ export function SeatingPlannerApp({ eventId }: { eventId: string }) {
               {pickedGuest.seat && (
                 <button
                   type="button"
-                  className="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-amber-300 hover:bg-white/10"
+                  className="shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-amber-300 hover:bg-white/10"
                   onClick={() => {
                     apply((pl) => unassignGuest(pl, pickedGuest.id));
                     setPicked(null);
@@ -460,7 +460,7 @@ export function SeatingPlannerApp({ eventId }: { eventId: string }) {
 
       {drag && dragGuest && (
         <div className="pointer-events-none fixed z-[60] flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full bg-stone-900 py-1 pr-3 pl-1 text-xs font-medium text-white shadow-xl" style={{ left: drag.x, top: drag.y }}>
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[11px] font-semibold text-stone-900">{initials(dragGuest.name)}</span>
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[11px] font-medium text-stone-900">{initials(dragGuest.name)}</span>
           {dragGuest.name}
         </div>
       )}

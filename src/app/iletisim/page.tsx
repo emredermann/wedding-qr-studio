@@ -55,7 +55,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <section className="lg:col-start-1 lg:row-start-1">
           {/* Visitors sent here from the sign-in screen want an account, so say that. */}
           <h1 className="font-brand text-5xl leading-[1.04] sm:text-6xl">
-            {source === "giris" ? t("Hesabınızı birlikte açalım") : t("Detaylı bilgi için bize ulaşın.")}
+            {source === "giris" ? t("Hesabınızı birlikte açalım") : t("Detaylı bilgi için bize ulaşın")}
           </h1>
           <p className="mt-5 max-w-lg leading-relaxed text-stone-600">
             {t("{brand}, etkinliğinizin öncesinden sonrasına her şeyi tek yerde toplar. Formu doldurun; ihtiyacınızı dinleyelim, size uygun kurulumu birlikte planlayalım.", { brand: BRAND.name })}

@@ -202,7 +202,7 @@ export function PhotobookPanel({ event, photos }: { event: HostEventDto; photos:
               <input type="checkbox" checked={captions} onChange={(e) => setCaptions(e.target.checked)} className={ui.checkbox} /> {t("Çekenin adını yaz")}
             </label>
           </div>
-          <button type="button" disabled={chosen.length === 0 || progress !== null} onClick={build} className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+          <button type="button" disabled={chosen.length === 0 || progress !== null} onClick={build} className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
             {progress !== null ? <Loader2 className="h-4 w-4 animate-spin" /> : <BookOpen className="h-4 w-4" />}
             {progress !== null ? t("Hazırlanıyor… %{n}", { n: Math.round(progress * 100) }) : t("Fotokitap PDF’ini indir")}
           </button>
