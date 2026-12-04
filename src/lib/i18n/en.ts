@@ -1423,4 +1423,13 @@ export const EN = {
   "Hesabınızı biz açarız; etkinliğinizi kurar, ayarlarını yönetir ve tüm araçları kullanırsınız.": "We open your account; you set up your event, manage its settings and use every tool.",
   "Mira ekibiyle görüşün": "Talk to the Mira team",
   "Hizmet": "Service",
+
+  // ── Contact form checks
+  "Bunu mu demek istediniz: {email}?": "Did you mean {email}?",
+  "Göndermek için bilgilendirme kutusunu işaretleyin.": "Tick the notice box to send.",
+  "Not HTML ya da kod içeremez.": "The note can’t contain HTML or code.",
+  "Not en fazla 2 bağlantı içerebilir.": "The note can contain at most 2 links.",
+  "Bu e-posta adresine mail gönderilemiyor. Adresi kontrol edin.": "We can’t send mail to this address. Please check it.",
+  "Bu e-posta adresinden bugün yeterince talep aldık. Ekibimiz size en kısa sürede dönecek.": "We’ve had enough requests from this address today. Our team will get back to you shortly.",
+  "Bu istek kabul edilmedi.": "This request was not accepted.",
 } as const;

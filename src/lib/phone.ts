@@ -22,3 +22,21 @@ export function formatPhone(digits: string): string {
   const tr = /^90(\d{3})(\d{3})(\d{2})(\d{2})$/.exec(digits);
   return tr ? `+90 ${tr[1]} ${tr[2]} ${tr[3]} ${tr[4]}` : `+${digits}`;
 }
+
+/**
+ * Stricter check for numbers people give to be called back on (contact form).
+ * Turkish numbers (90…) must be 10 digits after the country code and start
+ * like a real line: 2–4 landline, 5 mobile, 8 (850 / 444-style) services.
+ * Any number whose subscriber part is a single repeated digit is a filler
+ * ("0555 555 55 55", "1111111111"). Other countries: 8–15 digits.
+ */
+export function isPlausiblePhone(digits: string): boolean {
+  if (!/^[1-9]\d{7,14}$/.test(digits)) return false;
+  if (digits.startsWith("90")) {
+    const national = digits.slice(2);
+    if (!/^[2-58]\d{9}$/.test(national)) return false;
+    if (/^(\d)\1{6}$/.test(national.slice(3))) return false;
+    return true;
+  }
+  return !/^(\d)\1+$/.test(digits.slice(-7));
+}
