@@ -1,14 +1,12 @@
 import {
   BookOpen,
   Briefcase,
-  Check,
   Clapperboard,
   FileBarChart,
   Frame,
   GraduationCap,
   HardDrive,
   Heart,
-  Minus,
   PartyPopper,
   Plus,
   ScanLine,
@@ -207,37 +205,6 @@ const SEATING_POINTS: Array<{ title: MsgKey; text: MsgKey }> = [
   { title: "Salonu çizin", text: "Yuvarlak, dikdörtgen ve baş masalar; dans pisti, sahne, bar. Sürükleyin, döndürün, boyutlandırın." },
   { title: "Sürükle, yerleştir", text: "Misafirleri sandalyelere sürükleyin ya da telefonda dokunarak yerleştirin. Kim nerede, bir bakışta görün." },
   { title: "Yazdırın, paylaşın", text: "Planı PNG ya da PDF olarak alın; her masanın misafir listesi de hazır." },
-];
-
-type Cell = boolean | MsgKey;
-const COMPARISON: { label: MsgKey; mira: Cell; apps: Cell; shared: Cell }[] = [
-  { label: "Misafirin uygulama indirmesi", mira: "Gerekmez", apps: "Gerekir", shared: "Çoğu zaman gerekir" },
-  { label: "Hesap açma", mira: "Gerekmez", apps: "Gerekir", shared: "Gerekir" },
-  { label: "Her telefonda çalışır", mira: true, apps: "Mağazaya bağlı", shared: "Platforma bağlı" },
-  { label: "Orijinal çözünürlük", mira: true, apps: "Değişken", shared: "Çoğu zaman sıkıştırılır" },
-  { label: "Video", mira: true, apps: true, shared: "Sınırlı" },
-  { label: "QR masa kartı", mira: true, apps: false, shared: false },
-  { label: "Dijital davetiye ve LCV", mira: true, apps: "Ayrı uygulama", shared: false },
-  { label: "Oturma planı", mira: true, apps: false, shared: false },
-  { label: "Dosyalar kimde kalır", mira: "Sizin Drive’ınızda", apps: "Uygulamada", shared: "Platformda" },
-  { label: "Ücret", mira: "Etkinliğinize özel teklif", apps: "Çoğu zaman ücretli", shared: "Ücretsiz" },
-];
-
-const INCLUDED: MsgKey[] = [
-  "Sınırsız misafir, Drive’ınız kadar yer",
-  "Orijinal kalitede fotoğraf ve video",
-  "Canlı ekran ve anı defteri",
-  "Görevler, etkinlik akışı ve temalar",
-  "Kalpler, ortak yöneticiler ve masaya özel QR",
-  "QR kart atölyesi (PNG · PDF)",
-  "Dijital davetiye, LCV ve Drive’da yanıt tablosu",
-  "Oturma planı ve davetli listesi (Excel · PDF)",
-  "Onay modu ve kategoriler",
-  "Tüm albümü tek seferde indirme",
-  "Depolama kendi Google Drive’ınızda",
-  "Görev liderlik tablosu",
-  "Öne çıkanlar videosu ve katılım raporu",
-  "Marka kiti, paylaşım çerçeveleri ve fotokitap",
 ];
 
 const FAQ: Array<{ q: MsgKey; a: MsgKey }> = [
@@ -482,12 +449,6 @@ function TentCard({ variant, t }: { variant: "wedding" | "party" | "corporate"; 
       <span className="absolute -bottom-3 left-1/2 h-4 w-[85%] -translate-x-1/2 rounded-[50%] bg-black/15 blur-md" aria-hidden />
     </div>
   );
-}
-
-function CompareCell({ value, strong = false, t }: { value: Cell; strong?: boolean; t: T }) {
-  if (value === true) return <Check className={`h-4 w-4 ${strong ? "text-amber-700" : "text-stone-500"}`} strokeWidth={1.75} aria-label={t("Var")} />;
-  if (value === false) return <Minus className="h-4 w-4 text-stone-300" strokeWidth={1.75} aria-label={t("Yok")} />;
-  return <span className={strong ? "text-stone-900" : "text-stone-500"}>{t(value)}</span>;
 }
 
 /* --------------------------------------------------------------------- page */
@@ -804,77 +765,6 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Comparison */}
-      <section id="karsilastirma" className="scroll-mt-20 border-t border-stone-200 bg-white">
-        <div className={`${cls.wrap} ${cls.section}`}>
-          <SectionHead
-            title={t("Neden {brand}?", { brand: BRAND.name })}
-            text={t("Paylaşmak ne kadar kolaysa, albüm o kadar dolu olur. Farkı yaratan, aradaki engelleri kaldırmak.")}
-          />
-          <div className="-mx-6 overflow-x-auto px-6">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-stone-900">
-                  <th className="py-4 pr-6 font-normal text-stone-500" />
-                  <th className="py-4 pr-6 font-brand text-2xl font-medium">{BRAND.name}</th>
-                  <th className="py-4 pr-6 font-normal text-stone-500">{t("Fotoğraf uygulamaları")}</th>
-                  <th className="py-4 font-normal text-stone-500">{t("Paylaşılan albümler")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {COMPARISON.map((r) => (
-                  <tr key={r.label} className="border-b border-stone-200">
-                    <th scope="row" className="py-4 pr-6 font-normal text-stone-600">
-                      {t(r.label)}
-                    </th>
-                    <td className="bg-stone-50 px-4 py-4">
-                      <CompareCell value={r.mira} strong t={t} />
-                    </td>
-                    <td className="py-4 pr-6 pl-4">
-                      <CompareCell value={r.apps} t={t} />
-                    </td>
-                    <td className="py-4">
-                      <CompareCell value={r.shared} t={t} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* Service: the Mira team sets up the account; co-hosts join for free */}
-      <section id="hizmet" className={`${cls.wrap} ${cls.section} scroll-mt-20`}>
-        <SectionHead
-          title={t("Etkinliğinizi birlikte kuralım")}
-          text={t("Mira hizmetinde tüm özellikler açık. Misafir, kare ya da süre sınırı yok; dosyalarınız kendi Google Drive’ınızda.")}
-        />
-        <div className="grid gap-12 rounded-2xl bg-stone-900 p-8 text-stone-50 sm:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-          <div className="flex flex-col">
-            <p className="text-sm text-stone-400">{t("Mira hizmeti")}</p>
-            <p className="mt-3 font-brand text-5xl leading-tight">{t("Her şey dahil")}</p>
-            <p className="mt-3 text-[15px] leading-relaxed text-stone-400">{t("Hesabınızı biz açarız; etkinliğinizi kurar, ayarlarını yönetir ve tüm araçları kullanırsınız.")}</p>
-            <div className="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-10">
-              <Link href="/iletisim?kaynak=hizmet" className={cls.primaryOnDark}>
-                {t("Mira ekibiyle görüşün")}
-              </Link>
-              <Link href="/login" className={cls.secondaryOnDark}>
-                {t("Giriş yapın")}
-              </Link>
-            </div>
-          </div>
-          <ul className="grid content-start gap-x-8 gap-y-3.5 text-[15px] text-stone-200 sm:grid-cols-2">
-            {INCLUDED.map((i) => (
-              <li key={i} className="flex gap-3">
-                <Check className="mt-1 h-4 w-4 shrink-0 text-amber-300" strokeWidth={1.75} />
-                {t(i)}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
